@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-27c76a9f.js";
+            window.path_to_searchindex_js = "../searchindex-e7452f31.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3ccb2590.js"></script>
@@ -263,8 +263,12 @@ port = 18790
 <li><strong><code>message/stream</code></strong>: Same as <code>message/send</code> but returns an SSE stream with real-time status updates and artifact chunks as the agent works.</li>
 <li><strong><code>tasks/get</code></strong>: Poll a task by ID to check status and retrieve results.</li>
 <li><strong><code>tasks/cancel</code></strong>: Cancel a running task.</li>
+<li><strong><code>tasks/list</code></strong>: mencantumkan tugas, aktif maupun selesai, agar peer melihat apa yang ia bawa (v0.6.1).</li>
+<li><strong><code>session/list</code></strong>: mencantumkan sesi milik agen (v0.6.1).</li>
+<li><strong><code>session/transcript</code></strong>: membaca transkrip sebuah sesi (v0.6.1).</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
+<p>Kirim ulang yang membawa <code>messageId</code> sama menjawab dengan tugas pertama alih-alih mencetak yang kedua, sehingga pengiriman yang dicoba ulang tidak bisa menjalankan pekerjaan dua kali.</p>
 <h2 id="the-a2a_send-tool"><a class="header" href="#the-a2a_send-tool">The <code>a2a_send</code> Tool</a></h2>
 <p>The agent has a built-in <code>a2a_send</code> tool that lets it proactively communicate with remote A2A agents. This enables true bidirectional agent-to-agent communication.</p>
 <p><strong>Actions:</strong></p>
@@ -313,6 +317,8 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 <p><strong>Reverse proxy</strong>: Nginx/Caddy on VPS with TLS + Bearer auth via <code>api_key</code>.</p>
 </li>
 </ol>
+<h3 id="sesi-pemasangan"><a class="header" href="#sesi-pemasangan">Sesi pemasangan</a></h3>
+<p>Sejak v0.6.1 peer dapat menyerahkan kode pemasangan, dan <code>opencrabs connect</code> mengubahnya menjadi sesi yang hidup dalam waktu terbatas alih-alih selamanya. Bawaannya 30 hari; <code>--ttl 1h</code> mencetak sesi bergaya tamu selama satu jam. Flag ada agar demo, serah terima, atau jendela debugging bersama tidak pernah meninggalkan credential permanen.</p>
 <h2 id="examples"><a class="header" href="#examples">Examples</a></h2>
 <pre><code class="language-bash"># Discover the agent
 curl http://127.0.0.1:18790/.well-known/agent.json | jq .

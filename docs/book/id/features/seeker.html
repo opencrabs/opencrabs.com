@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-27c76a9f.js";
+            window.path_to_searchindex_js = "../searchindex-e7452f31.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3ccb2590.js"></script>
@@ -243,6 +243,8 @@
 <p>Whole words, not loose letter sequences. Each word you type has to land on a real word in the row, so a query cannot drag in an unrelated row by matching one letter out of every field. The fields are weighted, and the ranking follows the weight: a command’s own name outranks a title, a title outranks keywords, and keywords outrank a subtitle.</p>
 <p>Two things bend that rule on purpose. A skill is matched against its description as prose, which is how “beat synced film” finds a skill whose title says nothing about it. A session is matched against its title with substring tolerance, because a session name is not always a dictionary word: <code>proxy</code> still finds <code>OCProxy</code>.</p>
 <p>If a query matches nothing, the card does not just sit there. It offers to start a new session with what you typed, which is usually what you wanted anyway.</p>
+<h2 id="orb-perekaman-adalah-liquid-glass"><a class="header" href="#orb-perekaman-adalah-liquid-glass">Orb perekaman adalah liquid glass</a></h2>
+<p>Sejak v0.6.1, saat Seeker membawa rekaman suara, orb-nya dirender dengan glass shader prosedural: lapisan kedalaman, tepi dan horizon, dianimasikan gelombang suara itu sendiri. Tak ada yang tekstur. Ia juga kalkulator: ketik penjumlahan ke Seeker dan ia menghitungnya, dengan jawaban dicetak di atas setiap baris dan salin tersedia di kedua permukaan.</p>
 <h2 id="the-docs-index"><a class="header" href="#the-docs-index">The docs index</a></h2>
 <p>The documentation rows are not a hand-picked sample. The index is the site’s own table of contents, generated from the published sitemap by <code>scripts/gen-docs-index.py</code>, and a test pins the coverage: a page that ships without a row fails the suite instead of quietly missing from the card.</p>
 <p>The case studies are deliberately left out. With them indexed, the word <code>telegram</code> armed a story above the setup page that answers the question, and a search that lands you on an anecdote is worse than no result.</p>

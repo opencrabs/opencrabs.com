@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-8cca5388.js";
+            window.path_to_searchindex_js = "../searchindex-9148298b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-dfd972fb.js"></script>
@@ -263,8 +263,12 @@ port = 18790
 <li><strong><code>message/stream</code></strong>: Same as <code>message/send</code> but returns an SSE stream with real-time status updates and artifact chunks as the agent works.</li>
 <li><strong><code>tasks/get</code></strong>: Poll a task by ID to check status and retrieve results.</li>
 <li><strong><code>tasks/cancel</code></strong>: Cancel a running task.</li>
+<li><strong><code>tasks/list</code></strong>: Lista as tarefas, ativas ou concluídas, para um par ver o que está a carregar (v0.6.1).</li>
+<li><strong><code>session/list</code></strong>: Lista as sessões do agente (v0.6.1).</li>
+<li><strong><code>session/transcript</code></strong>: Lê a transcrição de uma sessão (v0.6.1).</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
+<p>Um reenvio que traga o mesmo <code>messageId</code> responde com a primeira tarefa em vez de criar uma segunda, para uma entrega repetida não poder executar o trabalho duas vezes.</p>
 <h2 id="the-a2a_send-tool"><a class="header" href="#the-a2a_send-tool">The <code>a2a_send</code> Tool</a></h2>
 <p>The agent has a built-in <code>a2a_send</code> tool that lets it proactively communicate with remote A2A agents. This enables true bidirectional agent-to-agent communication.</p>
 <p><strong>Actions:</strong></p>
@@ -313,6 +317,8 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 <p><strong>Reverse proxy</strong>: Nginx/Caddy on VPS with TLS + Bearer auth via <code>api_key</code>.</p>
 </li>
 </ol>
+<h3 id="sessões-de-emparelhamento"><a class="header" href="#sessões-de-emparelhamento">Sessões de emparelhamento</a></h3>
+<p>Desde a v0.6.1 um par pode entregar um código de emparelhamento, e o <code>opencrabs connect</code> transforma-o numa sessão que vive por tempo limitado em vez de para sempre. O predefinido são 30 dias; <code>--ttl 1h</code> cria uma sessão de estilo convidado por uma hora. A flag existe para uma demo, uma entrega ou uma janela de depuração partilhada nunca deixarem uma credencial permanente para trás.</p>
 <h2 id="examples"><a class="header" href="#examples">Examples</a></h2>
 <pre><code class="language-bash"># Discover the agent
 curl http://127.0.0.1:18790/.well-known/agent.json | jq .

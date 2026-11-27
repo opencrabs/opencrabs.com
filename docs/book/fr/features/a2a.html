@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-d4d3038b.js";
+            window.path_to_searchindex_js = "../searchindex-7a9aa619.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-7023440b.js"></script>
@@ -263,8 +263,12 @@ port = 18790
 <li><strong><code>message/stream</code></strong>: Same as <code>message/send</code> but returns an SSE stream with real-time status updates and artifact chunks as the agent works.</li>
 <li><strong><code>tasks/get</code></strong>: Poll a task by ID to check status and retrieve results.</li>
 <li><strong><code>tasks/cancel</code></strong>: Cancel a running task.</li>
+<li><strong><code>tasks/list</code></strong> : liste les tâches, actives ou terminées, pour qu’un pair voie ce qu’il porte (v0.6.1).</li>
+<li><strong><code>session/list</code></strong> : liste les sessions de l’agent (v0.6.1).</li>
+<li><strong><code>session/transcript</code></strong> : lit la transcription d’une session (v0.6.1).</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
+<p>Un renvoi qui porte le même <code>messageId</code> répond avec la première tâche au lieu d’en créer une seconde, pour qu’une livraison réessayée ne puisse pas exécuter le travail deux fois.</p>
 <h2 id="the-a2a_send-tool"><a class="header" href="#the-a2a_send-tool">The <code>a2a_send</code> Tool</a></h2>
 <p>The agent has a built-in <code>a2a_send</code> tool that lets it proactively communicate with remote A2A agents. This enables true bidirectional agent-to-agent communication.</p>
 <p><strong>Actions:</strong></p>
@@ -313,6 +317,8 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 <p><strong>Reverse proxy</strong>: Nginx/Caddy on VPS with TLS + Bearer auth via <code>api_key</code>.</p>
 </li>
 </ol>
+<h3 id="sessions-dappairage"><a class="header" href="#sessions-dappairage">Sessions d’appairage</a></h3>
+<p>Depuis la v0.6.1, un pair peut remettre un code d’appairage, et <code>opencrabs connect</code> le transforme en session qui vit un temps borné au lieu de pour toujours. Par défaut, 30 jours ; <code>--ttl 1h</code> crée une session de style invité pour une heure. La flag existe pour qu’une démo, une passation ou une fenêtre de débogage partagée ne laisse jamais derrière elle une credential permanente.</p>
 <h2 id="examples"><a class="header" href="#examples">Examples</a></h2>
 <pre><code class="language-bash"># Discover the agent
 curl http://127.0.0.1:18790/.well-known/agent.json | jq .

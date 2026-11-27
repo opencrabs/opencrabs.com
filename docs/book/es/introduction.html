@@ -62,7 +62,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-6453aa87.js";
+            window.path_to_searchindex_js = "searchindex-df5caae6.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-19af8cf7.js"></script>
@@ -217,7 +217,7 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>OpenCrabs</strong> es un agente de orquestación de IA autoalojado y agnóstico de proveedor que funciona como un único binario Rust. Automatiza tu terminal, navegador, canales (Telegram/Discord/Slack/WhatsApp/Trello) y código base, respetando tu privacidad y manteniéndote en control.</p>
-<p><strong>12,611 tests</strong> en providers, herramientas, channels, TUI, self-healing y automatización de browser.</p>
+<p><strong>13,214 pruebas</strong> en providers, herramientas, canales, TUI, autorreparación y automatización de navegador.</p>
 <h2 id="qué-hace-diferente-a-opencrabs"><a class="header" href="#qué-hace-diferente-a-opencrabs">Qué Hace Diferente a OpenCrabs</a></h2>
 <h3 id="cero-telemetría-ni-siquiera-opt-in"><a class="header" href="#cero-telemetría-ni-siquiera-opt-in">Cero Telemetría, Ni Siquiera Opt-In</a></h3>
 <ul>
@@ -530,6 +530,27 @@
 </li>
 <li>
 <p><strong>Los títulos de tus sesiones se quedan como los pusiste (v0.6.0)</strong>: el retitling por drift se aplica solo a sesiones de channel, porque un título corto elegido a mano rara vez comparte palabras con los últimos turnos, y aplicar ahí el drift renombraba sesiones locales contra la voluntad del owner (#2882)</p>
+</li>
+<li>
+<p><strong>Mensajes de voz en la ventana (v0.6.1)</strong>: graba desde el micrófono del compositor, escúchala de vuelta con una forma de onda recorrible, lee la transcripción plegada, y el agente responde en voz alta solo para el turno al que hablaste (#3044, #3092, #3054, #3111, #3096)</p>
+</li>
+<li>
+<p><strong>El Seeker es cristal líquido y una calculadora (v0.6.1)</strong>: el orbe de grabación es un renderizador de cristal procedural animado por la onda de la voz, y una suma escrita se evalúa con la respuesta impresa sobre cada fila (#3044, #3050, #3066)</p>
+</li>
+<li>
+<p><strong>La instance rail conecta crabs con crabs (v0.6.1)</strong>: empareja una ventana con otra desde la marca de la rail, pasa un crab al otro lado y lee la transcripción remota en su sitio. A2A gana <code>session/list</code>, <code>session/transcript</code> y <code>tasks/list</code>, y un código de emparejamiento puede crear una sesión de menos de 30 días (#2873, #2874, #2875)</p>
+</li>
+<li>
+<p><strong>Una fila de sugerencias bajo el compositor (v0.6.1)</strong>: la tarjeta se apoya en el compositor y nombra la tarea, la oferta de seguimiento se convierte en una tarjeta que las flechas recorren, y una sugerencia descartada queda oculta durante siete días (#2279, #3102, #3101, #3120)</p>
+</li>
+<li>
+<p><strong>Las tareas en segundo plano son visibles y parables (v0.6.1)</strong>: <code>/tasks</code> las lista con su salida en ambos frontends, y la franja abre en una lista, una vista de detalle y una cancelación (#2940)</p>
+</li>
+<li>
+<p><strong><code>cmd/ctrl+1..9</code> salta al enésimo tema (v0.6.1)</strong>: los temas ganan a las sesiones, el dígito 0 abre el décimo (#3166)</p>
+</li>
+<li>
+<p><strong>La ventana recarga config.toml en caliente (v0.6.1)</strong>: una pasada de recarga sirve a los dos front ends, sin reinicio (#3040)</p>
 </li>
 <li>
 <p><strong>Modo de reparación doctor –fix (v0.3.83)</strong>: las filas de cron atascadas, los marcadores obsoletos y los permisos rotos se reparan al momento en vez de solo reportarse</p>

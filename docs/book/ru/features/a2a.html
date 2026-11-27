@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-bd1a7d8b.js";
+            window.path_to_searchindex_js = "../searchindex-538bc353.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-770b0c21.js"></script>
@@ -263,8 +263,12 @@ port = 18790
 <li><strong><code>message/stream</code></strong>: Same as <code>message/send</code> but returns an SSE stream with real-time status updates and artifact chunks as the agent works.</li>
 <li><strong><code>tasks/get</code></strong>: Poll a task by ID to check status and retrieve results.</li>
 <li><strong><code>tasks/cancel</code></strong>: Cancel a running task.</li>
+<li><strong><code>tasks/list</code></strong>: перечисляет задачи, активные и завершённые, чтобы peer видел, что он несёт (v0.6.1).</li>
+<li><strong><code>session/list</code></strong>: перечисляет сессии агента (v0.6.1).</li>
+<li><strong><code>session/transcript</code></strong>: читает транскрипт сессии (v0.6.1).</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
+<p>Повторная доставка с тем же <code>messageId</code> отвечает первой задачей вместо создания второй, чтобы повторённая попытка не могла выполнить работу дважды.</p>
 <h2 id="the-a2a_send-tool"><a class="header" href="#the-a2a_send-tool">The <code>a2a_send</code> Tool</a></h2>
 <p>The agent has a built-in <code>a2a_send</code> tool that lets it proactively communicate with remote A2A agents. This enables true bidirectional agent-to-agent communication.</p>
 <p><strong>Actions:</strong></p>
@@ -313,6 +317,8 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 <p><strong>Reverse proxy</strong>: Nginx/Caddy on VPS with TLS + Bearer auth via <code>api_key</code>.</p>
 </li>
 </ol>
+<h3 id="сессии-сопряжения"><a class="header" href="#сессии-сопряжения">Сессии сопряжения</a></h3>
+<p>С v0.6.1 peer может передать код сопряжения, и <code>opencrabs connect</code> превращает его в сессию, которая живёт ограниченное время вместо вечности. По умолчанию 30 дней; <code>--ttl 1h</code> создаёт гостевую сессию на час. Флаг существует, чтобы демо, передача или общее окно отладки никогда не оставляли после себя постоянную credential.</p>
 <h2 id="examples"><a class="header" href="#examples">Examples</a></h2>
 <pre><code class="language-bash"># Discover the agent
 curl http://127.0.0.1:18790/.well-known/agent.json | jq .

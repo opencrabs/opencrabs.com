@@ -62,7 +62,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-d7ac8eb8.js";
+            window.path_to_searchindex_js = "searchindex-b402c11c.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-62414bb6.js"></script>
@@ -217,7 +217,7 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>OpenCrabs</strong> is a self-hosted, provider-agnostic AI orchestration agent that runs as a single Rust binary. It automates your terminal, browser, channels (Telegram/Discord/Slack/WhatsApp/Trello), and codebase, all while respecting your privacy and keeping you in control.</p>
-<p><strong>12,611 tests</strong> across providers, tools, channels, TUI, self-healing, and browser automation.</p>
+<p><strong>13,214 tests</strong> across providers, tools, channels, TUI, self-healing, and browser automation.</p>
 <h2 id="what-makes-opencrabs-different"><a class="header" href="#what-makes-opencrabs-different">What Makes OpenCrabs Different</a></h2>
 <h3 id="zero-telemetry-not-even-opt-in"><a class="header" href="#zero-telemetry-not-even-opt-in">Zero Telemetry, Not Even Opt-In</a></h3>
 <ul>
@@ -530,6 +530,27 @@
 </li>
 <li>
 <p><strong>Your session titles stay the ones you gave them (v0.6.0)</strong>: drift retitling applies to channel sessions only, because a short hand-picked title is nearly always word-disjoint from the last few turns and applying drift there renamed local sessions against the owner’s will (#2882)</p>
+</li>
+<li>
+<p><strong>Voice messages in the window (v0.6.1)</strong>: record from the composer microphone, hear it back with a seekable waveform, read the folded transcript, and the agent answers aloud only for the turn you spoke to (#3044, #3092, #3054, #3111, #3096)</p>
+</li>
+<li>
+<p><strong>The Seeker is liquid glass and a calculator (v0.6.1)</strong>: the recording orb is a procedural glass renderer animated by the voice wave, and a typed sum is evaluated with the answer printed above every row (#3044, #3050, #3066)</p>
+</li>
+<li>
+<p><strong>The instance rail connects crabs to crabs (v0.6.1)</strong>: pair one window to another from the rail’s mark, hand a crab across, and read the remote transcript in place. A2A gains <code>session/list</code>, <code>session/transcript</code> and <code>tasks/list</code>, and a pairing code can mint a session shorter than 30 days (#2873, #2874, #2875)</p>
+</li>
+<li>
+<p><strong>A hint row under the composer (v0.6.1)</strong>: the card rides on the composer and names the task, the follow-up offer becomes a card the arrows can walk, and a dismissed hint stays hidden for seven days (#2279, #3102, #3101, #3120)</p>
+</li>
+<li>
+<p><strong>Background tasks are visible and stoppable (v0.6.1)</strong>: <code>/tasks</code> lists them with their output on both frontends, and the strip opens into a list, a detail view and a cancel (#2940)</p>
+</li>
+<li>
+<p><strong><code>cmd/ctrl+1..9</code> jumps to the nth topic (v0.6.1)</strong>: topics win over sessions, digit 0 opens the tenth (#3166)</p>
+</li>
+<li>
+<p><strong>The window hot-reloads config.toml (v0.6.1)</strong>: one reload pass serves both front ends, no restart (#3040)</p>
 </li>
 <li>
 <p><strong>doctor –fix repair mode (v0.3.83)</strong>: stuck cron rows, stale markers and broken permissions are repaired on the spot instead of only reported</p>

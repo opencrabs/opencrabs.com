@@ -61,7 +61,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-bd1a7d8b.js";
+            window.path_to_searchindex_js = "searchindex-538bc353.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-770b0c21.js"></script>
@@ -206,7 +206,7 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>OpenCrabs</strong>: автономный агент оркестрации ИИ, не привязанный к провайдеру, работающий как единый бинарный файл на Rust. Он автоматизирует ваш терминал, браузер, channels (Telegram/Discord/Slack/WhatsApp/Trello) и кодовую базу, уважая вашу приватность и оставляя контроль у вас.</p>
-<p><strong>12 611 тестов</strong> на providers, инструменты, channels, TUI, self-healing и автоматизацию браузера.</p>
+<p><strong>13,214 тестов</strong> по providers, инструментам, каналам, TUI, самолечению и автоматизации браузера.</p>
 <h2 id="что-отличает-opencrabs"><a class="header" href="#что-отличает-opencrabs">Что отличает OpenCrabs</a></h2>
 <h3 id="ноль-телеметрии-даже-опции-включения-нет"><a class="header" href="#ноль-телеметрии-даже-опции-включения-нет">Ноль телеметрии: даже опции включения нет</a></h3>
 <ul>
@@ -519,6 +519,27 @@
 </li>
 <li>
 <p><strong>Названия ваших session остаются теми, что вы дали (v0.6.0)</strong>: переименование по drift применяется только к session в channel, потому что короткое название, выбранное вручную, почти всегда не делит слов с последними ходами, и drift там переименовывал локальные session против воли owner (#2882)</p>
+</li>
+<li>
+<p><strong>Голосовые сообщения в окне (v0.6.1)</strong>: запись с микрофона композитора, воспроизведение с перематываемой волной, чтение свёрнутого транскрипта, и агент отвечает вслух только на тот ход, которому вы говорили (#3044, #3092, #3054, #3111, #3096)</p>
+</li>
+<li>
+<p><strong>Seeker это жидкое стекло и калькулятор (v0.6.1)</strong>: сфера записи рисуется процедурным стеклянным шейдером, анимированным голосовой волной, а введённая сумма вычисляется с ответом над каждой строкой (#3044, #3050, #3066)</p>
+</li>
+<li>
+<p><strong>Instance rail соединяет крабов с крабами (v0.6.1)</strong>: соедините одно окно с другим через метку rail, передайте краба и читайте удалённый транскрипт на месте. A2A получает <code>session/list</code>, <code>session/transcript</code> и <code>tasks/list</code>, а код сопряжения может создать сессию короче 30 дней (#2873, #2874, #2875)</p>
+</li>
+<li>
+<p><strong>Строка подсказок под композитором (v0.6.1)</strong>: карточка сидит на композиторе и называет задачу, предложение продолжения становится карточкой, которую листают стрелки, а отклонённая подсказка скрыта семь дней (#2279, #3102, #3101, #3120)</p>
+</li>
+<li>
+<p><strong>Фоновые задачи видимы и останавливаемы (v0.6.1)</strong>: <code>/tasks</code> перечисляет их с выводом на обоих фронтендах, а полоса открывается в список, детальный вид и отмену (#2940)</p>
+</li>
+<li>
+<p><strong><code>cmd/ctrl+1..9</code> прыгает к n-му топику (v0.6.1)</strong>: топики важнее сессий, цифра 0 открывает десятый (#3166)</p>
+</li>
+<li>
+<p><strong>Окно горячо перечитывает config.toml (v0.6.1)</strong>: один проход перезагрузки обслуживает оба фронтенда, без перезапуска (#3040)</p>
 </li>
 <li>
 <p><strong>Режим починки doctor –fix (v0.3.83)</strong>: застрявшие строки cron, устаревшие маркеры и сломанные права чинятся на месте, а не только отображаются в отчёте</p>
@@ -4431,9 +4452,15 @@ extra_paths = ["scrapes/docs.example.com"]
 <tr><td>Seeker</td><td>One field that finds a conversation, a command, a screen, a skill or a docs page</td></tr>
 <tr><td>Settings</td><td>The agent’s own config and credentials, written to <code>config.toml</code> and <code>keys.toml</code></td></tr>
 <tr><td>Themes</td><td>Four palettes, a font row and whole-window transparency</td></tr>
+<tr><td>Строка подсказок</td><td>Карточка подсказки на композиторе, называющая команду или продолжение, которое подходит к тому, что вы только что ввели</td></tr>
 </tbody>
 </table>
 </div>
+<h2 id="голосовые-сообщения-в-композиторе"><a class="header" href="#голосовые-сообщения-в-композиторе">Голосовые сообщения в композиторе</a></h2>
+<p>С v0.6.1 у композитора есть микрофон. Нажмите, и композитор станет блоком записи; отправьте, и ваша голосовая заметка ляжет в разговор с перематываемой волной, чтобы длинную заметку можно было проматывать, а не слушать с начала. Голосовая заметка прячет транскрипт за переключателем, чтобы прочитать сказанное без воспроизведения, и заметка ложится в проект, которому принадлежит.</p>
+<p>Когда голосовая заметка доходит до агента, ответ возвращается вслух, проговорённый, для этого хода. Напечатанное сообщение в том же разговоре по-прежнему получает письменный ответ: аудио отвечает только тому ходу, который говорил.</p>
+<h2 id="оператор-bang"><a class="header" href="#оператор-bang">Оператор bang</a></h2>
+<p>Ввод <code>!</code> открывает диалог редактора из композитора. Он показывает форматированный предпросмотр и правит сырой текст мышью и прокруткой, чтобы длинный черновик можно было вылепить без борьбы с однострочным вводом.</p>
 <h2 id="the-chords"><a class="header" href="#the-chords">The chords</a></h2>
 <p>The window keeps the terminal’s chords where they make sense and moves the rest onto the platform key. <code>ctrl+h</code> opens the help panel, which lists every chord the window answers, grouped the way the terminal groups them.</p>
 <div class="table-wrapper">
@@ -4459,10 +4486,13 @@ extra_paths = ["scrapes/docs.example.com"]
 <tr><td><code>ctrl+plus</code> / <code>ctrl+minus</code> / <code>ctrl+zero</code></td><td>Zoom the window</td></tr>
 <tr><td><code>ctrl+h</code></td><td>Help</td></tr>
 <tr><td><code>ctrl+shift+u</code></td><td>Usage: tokens, cost and context</td></tr>
+<tr><td><code>cmd/ctrl+1..9</code></td><td>Прыжок к n-му топику; топики важнее сессий, цифра 0 открывает десятый</td></tr>
 </tbody>
 </table>
 </div>
 <p>Bare letters belong to the rail’s find field once it is focused, which is why rename, topics and close-topic stay terminal-only: a typed name cannot double as a command. The row menu carries those actions in the window.</p>
+<h2 id="окно-читает-configtoml-на-лету"><a class="header" href="#окно-читает-configtoml-на-лету">Окно читает config.toml на лету</a></h2>
+<p>С v0.6.1 окно горячо перечитывает <code>config.toml</code> вместо перезапуска. Один проход перезагрузки обслуживает оба фронтенда: значение, сохранённое в карточке настроек, терминал прочитает при следующем запуске, а правленное вручную окно подхватит на месте.</p>
 <h2 id="settings-without-a-text-editor"><a class="header" href="#settings-without-a-text-editor">Settings without a text editor</a></h2>
 <p><code>ctrl+,</code> opens one card over the conversation, and every row writes through the same validated config path the terminal uses, so a value saved in the window is a value the terminal reads on its next boot.</p>
 <p>The card covers the agent’s approval policy, completion and failure notifications, redaction for groups and direct messages, lazy tool loading, the thinking-loop timeout, time markers, debug logging, the memory knobs, and a credentials section that writes an API key into <code>keys.toml</code> while keeping it masked on screen.</p>
@@ -4670,6 +4700,8 @@ extra_paths = ["scrapes/docs.example.com"]
 <p>Whole words, not loose letter sequences. Each word you type has to land on a real word in the row, so a query cannot drag in an unrelated row by matching one letter out of every field. The fields are weighted, and the ranking follows the weight: a command’s own name outranks a title, a title outranks keywords, and keywords outrank a subtitle.</p>
 <p>Two things bend that rule on purpose. A skill is matched against its description as prose, which is how “beat synced film” finds a skill whose title says nothing about it. A session is matched against its title with substring tolerance, because a session name is not always a dictionary word: <code>proxy</code> still finds <code>OCProxy</code>.</p>
 <p>If a query matches nothing, the card does not just sit there. It offers to start a new session with what you typed, which is usually what you wanted anyway.</p>
+<h2 id="сфера-записи-это-жидкое-стекло"><a class="header" href="#сфера-записи-это-жидкое-стекло">Сфера записи это жидкое стекло</a></h2>
+<p>С v0.6.1, когда Seeker несёт голосовую запись, его сфера рисуется процедурным стеклянным шейдером: слои глубины, ободка и горизонта, анимированные самой голосовой волной. Ничего не текстура. Это ещё и калькулятор: введите сумму в Seeker, и он её вычислит, с ответом над каждой строкой и копированием на обеих поверхностях.</p>
 <h2 id="the-docs-index"><a class="header" href="#the-docs-index">The docs index</a></h2>
 <p>The documentation rows are not a hand-picked sample. The index is the site’s own table of contents, generated from the published sitemap by <code>scripts/gen-docs-index.py</code>, and a test pins the coverage: a page that ships without a row fails the suite instead of quietly missing from the card.</p>
 <p>The case studies are deliberately left out. With them indexed, the word <code>telegram</code> armed a story above the setup page that answers the question, and a search that lands you on an anecdote is worse than no result.</p>
@@ -5429,8 +5461,12 @@ port = 18790
 <li><strong><code>message/stream</code></strong>: Same as <code>message/send</code> but returns an SSE stream with real-time status updates and artifact chunks as the agent works.</li>
 <li><strong><code>tasks/get</code></strong>: Poll a task by ID to check status and retrieve results.</li>
 <li><strong><code>tasks/cancel</code></strong>: Cancel a running task.</li>
+<li><strong><code>tasks/list</code></strong>: перечисляет задачи, активные и завершённые, чтобы peer видел, что он несёт (v0.6.1).</li>
+<li><strong><code>session/list</code></strong>: перечисляет сессии агента (v0.6.1).</li>
+<li><strong><code>session/transcript</code></strong>: читает транскрипт сессии (v0.6.1).</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
+<p>Повторная доставка с тем же <code>messageId</code> отвечает первой задачей вместо создания второй, чтобы повторённая попытка не могла выполнить работу дважды.</p>
 <h2 id="the-a2a_send-tool"><a class="header" href="#the-a2a_send-tool">The <code>a2a_send</code> Tool</a></h2>
 <p>The agent has a built-in <code>a2a_send</code> tool that lets it proactively communicate with remote A2A agents. This enables true bidirectional agent-to-agent communication.</p>
 <p><strong>Actions:</strong></p>
@@ -5479,6 +5515,8 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 <p><strong>Reverse proxy</strong>: Nginx/Caddy on VPS with TLS + Bearer auth via <code>api_key</code>.</p>
 </li>
 </ol>
+<h3 id="сессии-сопряжения"><a class="header" href="#сессии-сопряжения">Сессии сопряжения</a></h3>
+<p>С v0.6.1 peer может передать код сопряжения, и <code>opencrabs connect</code> превращает его в сессию, которая живёт ограниченное время вместо вечности. По умолчанию 30 дней; <code>--ttl 1h</code> создаёт гостевую сессию на час. Флаг существует, чтобы демо, передача или общее окно отладки никогда не оставляли после себя постоянную credential.</p>
 <h2 id="examples"><a class="header" href="#examples">Examples</a></h2>
 <pre><code class="language-bash"># Discover the agent
 curl http://127.0.0.1:18790/.well-known/agent.json | jq .

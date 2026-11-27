@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-8cca5388.js";
+            window.path_to_searchindex_js = "../searchindex-9148298b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-dfd972fb.js"></script>
@@ -236,9 +236,15 @@
 <tr><td>Seeker</td><td>One field that finds a conversation, a command, a screen, a skill or a docs page</td></tr>
 <tr><td>Settings</td><td>The agent’s own config and credentials, written to <code>config.toml</code> and <code>keys.toml</code></td></tr>
 <tr><td>Themes</td><td>Four palettes, a font row and whole-window transparency</td></tr>
+<tr><td>Fila de dicas</td><td>Um cartão de sugestão que assenta no compositor e nomeia o comando ou o seguimento que serve o que acabou de escrever</td></tr>
 </tbody>
 </table>
 </div>
+<h2 id="mensagens-de-voz-no-compositor"><a class="header" href="#mensagens-de-voz-no-compositor">Mensagens de voz no compositor</a></h2>
+<p>Desde a v0.6.1 o compositor traz um microfone. Pressione-o e o compositor torna-se o bloco de gravação; envie, e a sua nota de voz entra na conversa com uma forma de onda percorrível, para uma nota longa poder ser percorrida em vez de recomeçada do topo. Uma nota de voz recolhe a transcrição atrás de um interruptor, para ler o que foi dito sem reproduzir, e a nota entra no projeto a que pertence.</p>
+<p>Quando uma nota de voz chega ao agente, a resposta volta em voz alta, falada, para esse turno. Uma mensagem escrita na mesma conversa continua a receber resposta escrita: o áudio responde só ao turno que falou.</p>
+<h2 id="o-operador-bang"><a class="header" href="#o-operador-bang">O operador bang</a></h2>
+<p>Escrever <code>!</code> abre o diálogo de editor a partir do compositor. Pré-visualiza texto rico e edita em bruto, com rato e scroll, para um rascunho longo poder ser moldado sem lutar com o campo de uma linha.</p>
 <h2 id="the-chords"><a class="header" href="#the-chords">The chords</a></h2>
 <p>The window keeps the terminal’s chords where they make sense and moves the rest onto the platform key. <code>ctrl+h</code> opens the help panel, which lists every chord the window answers, grouped the way the terminal groups them.</p>
 <div class="table-wrapper">
@@ -264,10 +270,13 @@
 <tr><td><code>ctrl+plus</code> / <code>ctrl+minus</code> / <code>ctrl+zero</code></td><td>Zoom the window</td></tr>
 <tr><td><code>ctrl+h</code></td><td>Help</td></tr>
 <tr><td><code>ctrl+shift+u</code></td><td>Usage: tokens, cost and context</td></tr>
+<tr><td><code>cmd/ctrl+1..9</code></td><td>Salta para o n-ésimo tópico; os tópicos ganham às sessões, o dígito 0 abre o décimo</td></tr>
 </tbody>
 </table>
 </div>
 <p>Bare letters belong to the rail’s find field once it is focused, which is why rename, topics and close-topic stay terminal-only: a typed name cannot double as a command. The row menu carries those actions in the window.</p>
+<h2 id="a-janela-segue-o-configtoml-em-tempo-real"><a class="header" href="#a-janela-segue-o-configtoml-em-tempo-real">A janela segue o config.toml em tempo real</a></h2>
+<p>Desde a v0.6.1 a janela recarrega o <code>config.toml</code> ao vivo em vez de precisar de restart. Uma passagem de reload serve os dois front ends, para um valor guardado no cartão de definições ser lido pelo terminal no próximo arranque e um valor editado à mão ser apanhado pela janela no lugar.</p>
 <h2 id="settings-without-a-text-editor"><a class="header" href="#settings-without-a-text-editor">Settings without a text editor</a></h2>
 <p><code>ctrl+,</code> opens one card over the conversation, and every row writes through the same validated config path the terminal uses, so a value saved in the window is a value the terminal reads on its next boot.</p>
 <p>The card covers the agent’s approval policy, completion and failure notifications, redaction for groups and direct messages, lazy tool loading, the thinking-loop timeout, time markers, debug logging, the memory knobs, and a credentials section that writes an API key into <code>keys.toml</code> while keeping it masked on screen.</p>
