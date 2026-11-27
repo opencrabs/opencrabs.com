@@ -62,5 +62,5 @@
   "footer_license": "MIT License",
   "footer_built_by": "Built with 🦀 by ",
   "footer_and_community": " & the OpenCrabs community.",
-  "latest_release_note": "v0.6.0: the app now ships in every archive, with Seeker search, four themes, and edit, react, reply, forward and copy on any message."
+  "latest_release_note": "v0.6.1: voice messages land in the desktop app, the Seeker grows liquid glass and a calculator, and one window can pair to another through the instance rail."
 }

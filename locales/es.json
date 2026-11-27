@@ -62,5 +62,5 @@
   "footer_license": "Licencia MIT",
   "footer_built_by": "Construido con 🦀 por ",
   "footer_and_community": " & la comunidad de OpenCrabs.",
-  "latest_release_note": "v0.6.0: la app ahora viene en todos los paquetes, con la búsqueda Seeker, cuatro temas, y editar, reaccionar, responder, reenviar y copiar en cualquier mensaje."
+  "latest_release_note": "v0.6.1: los mensajes de voz llegan a la app de escritorio, el Seeker gana cristal líquido y una calculadora, y una ventana puede emparejarse con otra mediante la instance rail."
 }

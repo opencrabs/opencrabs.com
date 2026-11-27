@@ -62,5 +62,5 @@
   "footer_license": "Lisensi MIT",
   "footer_built_by": "Dibangun dengan 🦀 oleh ",
   "footer_and_community": " & komunitas OpenCrabs.",
-  "latest_release_note": "v0.6.0: aplikasi kini ikut di setiap arsip, dengan pencarian Seeker, empat tema, dan edit, reaksi, balas, teruskan, serta salin pada pesan mana pun."
+  "latest_release_note": "v0.6.1: pesan suara hadir di aplikasi desktop, Seeker mendapat liquid glass dan kalkulator, dan satu jendela dapat berpasangan dengan jendela lain melalui instance rail."
 }

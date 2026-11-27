@@ -605,6 +605,16 @@ fn Features() -> impl IntoView {
     let i18n = use_i18n();
     let features = vec![
         (
+            "🎤",
+            "Voice Messages (v0.6.1)",
+            "Record from the composer, hear it back with a seekable waveform, and the agent answers aloud for the turn you spoke to.",
+        ),
+        (
+            "🔗",
+            "Instance Rail (v0.6.1)",
+            "Pair one OpenCrabs window to another, hand a crab across, and read the remote transcript in place.",
+        ),
+        (
             "💻",
             "Desktop App (v0.6.0)",
             "Every archive now ships the app beside the terminal. Same agent, same config, native window on macOS, Linux and Windows.",
