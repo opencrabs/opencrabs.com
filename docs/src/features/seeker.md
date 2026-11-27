@@ -28,6 +28,10 @@ Two things bend that rule on purpose. A skill is matched against its description
 
 If a query matches nothing, the card does not just sit there. It offers to start a new session with what you typed, which is usually what you wanted anyway.
 
+## The recording orb is liquid glass
+
+From v0.6.1, when Seeker carries a voice recording, its orb is rendered by a procedural glass shader: depth, rim and horizon layers, animated by the voice wave itself. Nothing is a texture. It is also a calculator: type a sum into Seeker and it evaluates it, with the answer printed above every row and copy available on both surfaces.
+
 ## The docs index
 
 The documentation rows are not a hand-picked sample. The index is the site's own table of contents, generated from the published sitemap by `scripts/gen-docs-index.py`, and a test pins the coverage: a page that ships without a row fails the suite instead of quietly missing from the card.

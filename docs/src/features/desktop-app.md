@@ -22,6 +22,17 @@ Starting a second daemon is refused outright, and the error names the PID holdin
 | Seeker | One field that finds a conversation, a command, a screen, a skill or a docs page |
 | Settings | The agent's own config and credentials, written to `config.toml` and `keys.toml` |
 | Themes | Four palettes, a font row and whole-window transparency |
+| Hint row | A suggestion card that rides on the composer, naming the command or follow-up that fits what you just typed |
+
+## Voice messages in the composer
+
+From v0.6.1 the composer carries a microphone. Press it and the composer becomes the recording block; send, and your voice note lands in the conversation with a seekable waveform, so a long note can be scrubbed instead of replayed from the top. A voice note folds its transcript behind a toggle, so you can read what was said without playing it back, and a note lands with the project it belongs to.
+
+When a voice note reaches the agent, the answer comes back aloud, spoken, for that turn. A typed message in the same conversation still gets a written answer: audio answers only the turn that spoke.
+
+## The bang operator
+
+Typing `!` opens the editor dialog from the composer. It previews rich text and edits raw, with mouse and scroll, so a long draft can be shaped without fighting the single-line input.
 
 ## The chords
 
@@ -46,8 +57,13 @@ The window keeps the terminal's chords where they make sense and moves the rest 
 | `ctrl+plus` / `ctrl+minus` / `ctrl+zero` | Zoom the window |
 | `ctrl+h` | Help |
 | `ctrl+shift+u` | Usage: tokens, cost and context |
+| `cmd/ctrl+1..9` | Jump to the nth topic; topics win over sessions, digit 0 opens the tenth |
 
 Bare letters belong to the rail's find field once it is focused, which is why rename, topics and close-topic stay terminal-only: a typed name cannot double as a command. The row menu carries those actions in the window.
+
+## The window follows config.toml live
+
+From v0.6.1 the window hot-reloads `config.toml` instead of needing a restart. One reload pass serves both front ends, so a value saved in the settings card is read by the terminal on its next boot and a value edited by hand is picked up by the window in place.
 
 ## Settings without a text editor
 

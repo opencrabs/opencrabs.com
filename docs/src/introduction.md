@@ -2,7 +2,7 @@
 
 **OpenCrabs** is a self-hosted, provider-agnostic AI orchestration agent that runs as a single Rust binary. It automates your terminal, browser, channels (Telegram/Discord/Slack/WhatsApp/Trello), and codebase, all while respecting your privacy and keeping you in control.
 
-**12,611 tests** across providers, tools, channels, TUI, self-healing, and browser automation.
+**13,214 tests** across providers, tools, channels, TUI, self-healing, and browser automation.
 
 ## What Makes OpenCrabs Different
 
@@ -137,6 +137,13 @@
 - **A Windows exe that starts on a clean install (v0.6.0)**: the zip carries the four MSVC runtime DLLs beside both exes, so the archive starts with no Visual Studio and no vc_redist, and CI reads the PE import table so a regression cannot ship (#2257)
 - **An idle split window stops burning frames (v0.6.0)**: the rail's animation probe now resolves on the repaint cadence and its answer is reused in between, and the status row is resolved once per frame for every leaf instead of twice each (#2909)
 - **Your session titles stay the ones you gave them (v0.6.0)**: drift retitling applies to channel sessions only, because a short hand-picked title is nearly always word-disjoint from the last few turns and applying drift there renamed local sessions against the owner's will (#2882)
+- **Voice messages in the window (v0.6.1)**: record from the composer microphone, hear it back with a seekable waveform, read the folded transcript, and the agent answers aloud only for the turn you spoke to (#3044, #3092, #3054, #3111, #3096)
+- **The Seeker is liquid glass and a calculator (v0.6.1)**: the recording orb is a procedural glass renderer animated by the voice wave, and a typed sum is evaluated with the answer printed above every row (#3044, #3050, #3066)
+- **The instance rail connects crabs to crabs (v0.6.1)**: pair one window to another from the rail's mark, hand a crab across, and read the remote transcript in place. A2A gains `session/list`, `session/transcript` and `tasks/list`, and a pairing code can mint a session shorter than 30 days (#2873, #2874, #2875)
+- **A hint row under the composer (v0.6.1)**: the card rides on the composer and names the task, the follow-up offer becomes a card the arrows can walk, and a dismissed hint stays hidden for seven days (#2279, #3102, #3101, #3120)
+- **Background tasks are visible and stoppable (v0.6.1)**: `/tasks` lists them with their output on both frontends, and the strip opens into a list, a detail view and a cancel (#2940)
+- **`cmd/ctrl+1..9` jumps to the nth topic (v0.6.1)**: topics win over sessions, digit 0 opens the tenth (#3166)
+- **The window hot-reloads config.toml (v0.6.1)**: one reload pass serves both front ends, no restart (#3040)
 
 - **doctor --fix repair mode (v0.3.83)**: stuck cron rows, stale markers and broken permissions are repaired on the spot instead of only reported
 - **Per-path write locks (v0.3.83)**: concurrent writes to the same file serialize; the last writer no longer silently wins

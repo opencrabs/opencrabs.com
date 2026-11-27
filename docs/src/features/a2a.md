@@ -40,8 +40,13 @@ port = 18790
 - **`message/stream`**: Same as `message/send` but returns an SSE stream with real-time status updates and artifact chunks as the agent works.
 - **`tasks/get`**: Poll a task by ID to check status and retrieve results.
 - **`tasks/cancel`**: Cancel a running task.
+- **`tasks/list`**: List tasks, active or settled, so a peer can see what it is carrying (v0.6.1).
+- **`session/list`**: List the agent's sessions (v0.6.1).
+- **`session/transcript`**: Read a session's transcript (v0.6.1).
 
 Active tasks are persisted to the database and restored on restart.
+
+A resend that carries the same `messageId` answers with the first task instead of minting a second one, so a retried delivery cannot double-run the work.
 
 ## The `a2a_send` Tool
 
@@ -91,6 +96,10 @@ port = 18790
 2. **Direct**: Open port 18790 on VPS firewall. Simple but exposes the port. Always use `api_key` with this approach.
 
 3. **Reverse proxy**: Nginx/Caddy on VPS with TLS + Bearer auth via `api_key`.
+
+### Pairing sessions
+
+From v0.6.1 a peer can hand over a pairing code, and `opencrabs connect` turns it into a session that lives for a bounded time instead of forever. The default is 30 days; `--ttl 1h` mints a guest-style session for an hour. The same flag exists so a demo, a hand-off or a shared debugging window never leaves a permanent credential behind.
 
 ## Examples
 

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: OpenCrabs\n"
-"POT-Creation-Date: 2026-11-14T21:52:33Z\n"
+"POT-Creation-Date: 2026-11-27T07:42:50Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -162,7 +162,7 @@ msgstr ""
 msgid "Dynamic Tools"
 msgstr ""
 
-#: src/SUMMARY.md:44 src/introduction.md:223 src/brain/tools.md:103
+#: src/SUMMARY.md:44 src/introduction.md:230 src/brain/tools.md:103
 #: src/features/browser.md:1
 msgid "Browser Automation"
 msgstr ""
@@ -368,7 +368,7 @@ msgstr ""
 msgid "Building from Source"
 msgstr ""
 
-#: src/SUMMARY.md:94 src/introduction.md:260 src/features/mission-control.md:71
+#: src/SUMMARY.md:94 src/introduction.md:267 src/features/mission-control.md:71
 #: src/features/mission-control.md:107 src/development/architecture.md:1
 msgid "Architecture"
 msgstr ""
@@ -381,7 +381,7 @@ msgstr ""
 msgid "Contributing"
 msgstr ""
 
-#: src/SUMMARY.md:97 src/features/a2a.md:157 src/development/security.md:1
+#: src/SUMMARY.md:97 src/features/a2a.md:166 src/development/security.md:1
 msgid "Security"
 msgstr ""
 
@@ -402,11 +402,11 @@ msgstr ""
 "уважая вашу приватность и оставляя контроль у вас."
 
 #: src/introduction.md:5
+#
 msgid ""
-"**12,611 tests** across providers, tools, channels, TUI, self-healing, and "
+"**13,214 tests** across providers, tools, channels, TUI, self-healing, and "
 "browser automation."
-msgstr ""
-"**12 611 тестов** на providers, инструменты, channels, TUI, self-healing и автоматизацию браузера."
+msgstr "**13,214 тестов** по providers, инструментам, каналам, TUI, самолечению и автоматизации браузера."
 
 #: src/introduction.md:7
 msgid "What Makes OpenCrabs Different"
@@ -1518,7 +1518,12 @@ msgid ""
 "app starts owns the profile: it claims the instance lock, serves your "
 "channels, runs cron and keeps background work alive (#2905)"
 msgstr ""
-"**Приложение для рабочего стола входит в каждый архив (v0.6.0)**: все пять целей несут `opencrabs-gui` рядом с `opencrabs`, macOS получает второй bundle, открывающий окно двойным щелчком, а Linux получает свой пункт в меню запуска. Приложение, которое вы запустили, забирает профиль: снимает его с работающего фонового демона, обслуживает ваши channels, выполняет cron и поддерживает фоновую работу (#2905)"
+"**Приложение для рабочего стола входит в каждый архив (v0.6.0)**: все пять "
+"целей несут `opencrabs-gui` рядом с `opencrabs`, macOS получает второй "
+"bundle, открывающий окно двойным щелчком, а Linux получает свой пункт в меню "
+"запуска. Приложение, которое вы запустили, забирает профиль: снимает его с "
+"работающего фонового демона, обслуживает ваши channels, выполняет cron и "
+"поддерживает фоновую работу (#2905)"
 
 #: src/introduction.md:132
 msgid ""
@@ -1528,7 +1533,11 @@ msgid ""
 "saved skills and the documentation pages, and runs the row on Enter (#2458, "
 "#2460)"
 msgstr ""
-"**Seeker находит всё из одной карточки (v0.6.0)**: `alt+space` открывает её и в терминале, и в окне, а `cmd+k` работает как псевдоним в окне. Она ищет разговоры, slash-команды, экраны, которые приложение может открыть, сохранённые skills и страницы документации, и выполняет строку по Enter (#2458, #2460)"
+"**Seeker находит всё из одной карточки (v0.6.0)**: `alt+space` открывает её "
+"и в терминале, и в окне, а `cmd+k` работает как псевдоним в окне. Она ищет "
+"разговоры, slash-команды, экраны, которые приложение может открыть, "
+"сохранённые skills и страницы документации, и выполняет строку по Enter "
+"(#2458, #2460)"
 
 #: src/introduction.md:133
 msgid ""
@@ -1539,7 +1548,12 @@ msgid ""
 "machine actually has, and the whole window fades up to 40 percent (#2619, "
 "#2786, #2922)"
 msgstr ""
-"**В окне четыре темы, строка шрифта и прозрачность (v0.6.0)**: `auto` следует оформлению системы, `orgn` это собственная тёмная палитра окна, `light` это мягкая светлая нативная палитра, а `custom` берёт accent с колеса оттенков плюс фон, на котором он лежит. Строка Font перечисляет семейства, которые реально есть на машине, и всё окно затухает до 40 процентов (#2619, #2786, #2922)"
+"**В окне четыре темы, строка шрифта и прозрачность (v0.6.0)**: `auto` "
+"следует оформлению системы, `orgn` это собственная тёмная палитра окна, "
+"`light` это мягкая светлая нативная палитра, а `custom` берёт accent с "
+"колеса оттенков плюс фон, на котором он лежит. Строка Font перечисляет "
+"семейства, которые реально есть на машине, и всё окно затухает до 40 "
+"процентов (#2619, #2786, #2922)"
 
 #: src/introduction.md:134
 msgid ""
@@ -1548,7 +1562,10 @@ msgid ""
 "policy, notifications, redaction, lazy tools, the thinking-loop interval, "
 "debug logging, memory knobs and credentials (#2878, #2890)"
 msgstr ""
-"**Карточка настроек настраивает агента, не выходя из окна (v0.6.0)**: `ctrl+comma` открывает карточку поверх разговора для политики подтверждений, уведомлений, redaction, lazy tools, интервала thinking-loop, debug logging, настроек памяти и учётных данных (#2878, #2890)"
+"**Карточка настроек настраивает агента, не выходя из окна (v0.6.0)**: "
+"`ctrl+comma` открывает карточку поверх разговора для политики подтверждений, "
+"уведомлений, redaction, lazy tools, интервала thinking-loop, debug logging, "
+"настроек памяти и учётных данных (#2878, #2890)"
 
 #: src/introduction.md:135
 msgid ""
@@ -1557,7 +1574,10 @@ msgid ""
 "terminal uses, and assigning, moving or clearing runs as one guarded "
 "operation over the selection (#2669, #2886)"
 msgstr ""
-"**Экран проектов с пакетным назначением и починкой на месте (v0.6.0)**: `alt+p` открывает карточки проектов и session, опирающиеся на тот же сервис, что и терминал, а назначить, переместить или очистить выполняется одной защищённой операцией над выделением (#2669, #2886)"
+"**Экран проектов с пакетным назначением и починкой на месте (v0.6.0)**: "
+"`alt+p` открывает карточки проектов и session, опирающиеся на тот же сервис, "
+"что и терминал, а назначить, переместить или очистить выполняется одной "
+"защищённой операцией над выделением (#2669, #2886)"
 
 #: src/introduction.md:136
 msgid ""
@@ -1567,7 +1587,12 @@ msgid ""
 "as Markdown from its own corner. A turn in flight carries the same actions "
 "on the exact live entry (#2826, #2825, #2827, #2924, #2750, #2925)"
 msgstr ""
-"**Редактируйте, реагируйте, отвечайте, пересылайте и копируйте любое сообщение (v0.6.0)**: сохранённая строка предлагает Edit при наведении, React из crab pack, Reply с цитатой выбранных строк, Forward, который готовит черновик в поле ввода назначения для проверки, и Copy as Markdown в своём углу. Текущий ход несёт те же действия на той самой live-записи (#2826, #2825, #2827, #2924, #2750, #2925)"
+"**Редактируйте, реагируйте, отвечайте, пересылайте и копируйте любое "
+"сообщение (v0.6.0)**: сохранённая строка предлагает Edit при наведении, "
+"React из crab pack, Reply с цитатой выбранных строк, Forward, который "
+"готовит черновик в поле ввода назначения для проверки, и Copy as Markdown в "
+"своём углу. Текущий ход несёт те же действия на той самой live-записи "
+"(#2826, #2825, #2827, #2924, #2750, #2925)"
 
 #: src/introduction.md:137
 msgid ""
@@ -1576,7 +1601,10 @@ msgid ""
 "Visual Studio and no vc_redist, and CI reads the PE import table so a "
 "regression cannot ship (#2257)"
 msgstr ""
-"**Windows exe, который запускается на чистой установке (v0.6.0)**: zip несёт четыре DLL рантайма MSVC рядом с обоими exe, поэтому архив запускается без Visual Studio и без vc_redist, а CI читает таблицу импортов PE, чтобы регрессия не могла выйти (#2257)"
+"**Windows exe, который запускается на чистой установке (v0.6.0)**: zip несёт "
+"четыре DLL рантайма MSVC рядом с обоими exe, поэтому архив запускается без "
+"Visual Studio и без vc_redist, а CI читает таблицу импортов PE, чтобы "
+"регрессия не могла выйти (#2257)"
 
 #: src/introduction.md:138
 msgid ""
@@ -1585,7 +1613,10 @@ msgid ""
 "between, and the status row is resolved once per frame for every leaf "
 "instead of twice each (#2909)"
 msgstr ""
-"**Простаивающее разделённое окно перестаёт жечь кадры (v0.6.0)**: зонд анимации рейла теперь разрешается на частоте перерисовки, а его ответ переиспользуется между ними, и строка состояния разрешается один раз за кадр для каждого leaf вместо двух (#2909)"
+"**Простаивающее разделённое окно перестаёт жечь кадры (v0.6.0)**: зонд "
+"анимации рейла теперь разрешается на частоте перерисовки, а его ответ "
+"переиспользуется между ними, и строка состояния разрешается один раз за кадр "
+"для каждого leaf вместо двух (#2909)"
 
 #: src/introduction.md:139
 msgid ""
@@ -1594,9 +1625,63 @@ msgid ""
 "title is nearly always word-disjoint from the last few turns and applying "
 "drift there renamed local sessions against the owner's will (#2882)"
 msgstr ""
-"**Названия ваших session остаются теми, что вы дали (v0.6.0)**: переименование по drift применяется только к session в channel, потому что короткое название, выбранное вручную, почти всегда не делит слов с последними ходами, и drift там переименовывал локальные session против воли owner (#2882)"
+"**Названия ваших session остаются теми, что вы дали (v0.6.0)**: "
+"переименование по drift применяется только к session в channel, потому что "
+"короткое название, выбранное вручную, почти всегда не делит слов с "
+"последними ходами, и drift там переименовывал локальные session против воли "
+"owner (#2882)"
+
+#: src/introduction.md:140
+msgid ""
+"**Voice messages in the window (v0.6.1)**: record from the composer "
+"microphone, hear it back with a seekable waveform, read the folded "
+"transcript, and the agent answers aloud only for the turn you spoke to "
+"(#3044, #3092, #3054, #3111, #3096)"
+msgstr "**Голосовые сообщения в окне (v0.6.1)**: запись с микрофона композитора, воспроизведение с перематываемой волной, чтение свёрнутого транскрипта, и агент отвечает вслух только на тот ход, которому вы говорили (#3044, #3092, #3054, #3111, #3096)"
 
 #: src/introduction.md:141
+msgid ""
+"**The Seeker is liquid glass and a calculator (v0.6.1)**: the recording orb "
+"is a procedural glass renderer animated by the voice wave, and a typed sum "
+"is evaluated with the answer printed above every row (#3044, #3050, #3066)"
+msgstr "**Seeker это жидкое стекло и калькулятор (v0.6.1)**: сфера записи рисуется процедурным стеклянным шейдером, анимированным голосовой волной, а введённая сумма вычисляется с ответом над каждой строкой (#3044, #3050, #3066)"
+
+#: src/introduction.md:142
+msgid ""
+"**The instance rail connects crabs to crabs (v0.6.1)**: pair one window to "
+"another from the rail's mark, hand a crab across, and read the remote "
+"transcript in place. A2A gains `session/list`, `session/transcript` and "
+"`tasks/list`, and a pairing code can mint a session shorter than 30 days "
+"(#2873, #2874, #2875)"
+msgstr "**Instance rail соединяет крабов с крабами (v0.6.1)**: соедините одно окно с другим через метку rail, передайте краба и читайте удалённый транскрипт на месте. A2A получает `session/list`, `session/transcript` и `tasks/list`, а код сопряжения может создать сессию короче 30 дней (#2873, #2874, #2875)"
+
+#: src/introduction.md:143
+msgid ""
+"**A hint row under the composer (v0.6.1)**: the card rides on the composer "
+"and names the task, the follow-up offer becomes a card the arrows can walk, "
+"and a dismissed hint stays hidden for seven days (#2279, #3102, #3101, #3120)"
+msgstr "**Строка подсказок под композитором (v0.6.1)**: карточка сидит на композиторе и называет задачу, предложение продолжения становится карточкой, которую листают стрелки, а отклонённая подсказка скрыта семь дней (#2279, #3102, #3101, #3120)"
+
+#: src/introduction.md:144
+msgid ""
+"**Background tasks are visible and stoppable (v0.6.1)**: `/tasks` lists them "
+"with their output on both frontends, and the strip opens into a list, a "
+"detail view and a cancel (#2940)"
+msgstr "**Фоновые задачи видимы и останавливаемы (v0.6.1)**: `/tasks` перечисляет их с выводом на обоих фронтендах, а полоса открывается в список, детальный вид и отмену (#2940)"
+
+#: src/introduction.md:145
+msgid ""
+"**`cmd/ctrl+1..9` jumps to the nth topic (v0.6.1)**: topics win over "
+"sessions, digit 0 opens the tenth (#3166)"
+msgstr "**`cmd/ctrl+1..9` прыгает к n-му топику (v0.6.1)**: топики важнее сессий, цифра 0 открывает десятый (#3166)"
+
+#: src/introduction.md:146
+msgid ""
+"**The window hot-reloads config.toml (v0.6.1)**: one reload pass serves both "
+"front ends, no restart (#3040)"
+msgstr "**Окно горячо перечитывает config.toml (v0.6.1)**: один проход перезагрузки обслуживает оба фронтенда, без перезапуска (#3040)"
+
+#: src/introduction.md:148
 msgid ""
 "**doctor --fix repair mode (v0.3.83)**: stuck cron rows, stale markers and "
 "broken permissions are repaired on the spot instead of only reported"
@@ -1604,7 +1689,7 @@ msgstr ""
 "**Режим починки doctor --fix (v0.3.83)**: застрявшие строки cron, устаревшие "
 "маркеры и сломанные права чинятся на месте, а не только отображаются в отчёте"
 
-#: src/introduction.md:142
+#: src/introduction.md:149
 msgid ""
 "**Per-path write locks (v0.3.83)**: concurrent writes to the same file "
 "serialize; the last writer no longer silently wins"
@@ -1612,7 +1697,7 @@ msgstr ""
 "**Блокировки записи на каждый путь (v0.3.83)**: одновременные записи в один "
 "файл выстраиваются в очередь; последний писатель больше молча не побеждает"
 
-#: src/introduction.md:143
+#: src/introduction.md:150
 msgid ""
 "**Sub-agent worktree isolation (v0.3.83)**: each child agent gets its own "
 "worktree and branch, so a fan-out cannot clobber the shared tree"
@@ -1620,7 +1705,7 @@ msgstr ""
 "**Изоляция worktree суб-агентов (v0.3.83)**: каждый дочерний агент получает "
 "свой worktree и ветку, так что веерный запуск не затирает общее дерево"
 
-#: src/introduction.md:144
+#: src/introduction.md:151
 msgid ""
 "**Type-aware acceptance criteria (v0.3.83)**: plan criteria are enforced "
 "against the toolchain the project actually uses (#1133)"
@@ -1628,7 +1713,7 @@ msgstr ""
 "**Критерии приёмки с учётом типа проекта (v0.3.83)**: критерии плана "
 "применяются к тулчейну, который проект реально использует (#1133)"
 
-#: src/introduction.md:145
+#: src/introduction.md:152
 msgid ""
 "**Project-aware plan verification (v0.3.83)**: plans verify with the "
 "project's own commands, not always cargo, and find the project from the "
@@ -1638,7 +1723,7 @@ msgstr ""
 "командами самого проекта, а не всегда cargo, и проект находится из папки "
 "session"
 
-#: src/introduction.md:146
+#: src/introduction.md:153
 msgid ""
 "**/stop cancels immediately (v0.3.83)**: interrupts during provider "
 "handshake and retry backoffs (#1148)"
@@ -1646,7 +1731,7 @@ msgstr ""
 "**/stop отменяет немедленно (v0.3.83)**: прерывает даже во время рукопожатия "
 "с провайдером и пауз между повторами (#1148)"
 
-#: src/introduction.md:147
+#: src/introduction.md:154
 msgid ""
 "**A2A session resume (v0.3.83)**: sessions resume by context id, the gateway "
 "is profile-addressed (#1159, #1161)"
@@ -1654,7 +1739,7 @@ msgstr ""
 "**Возобновление session через A2A (v0.3.83)**: sessions возобновляются по id "
 "контекста, шлюз адресуется по профилю (#1159, #1161)"
 
-#: src/introduction.md:148
+#: src/introduction.md:155
 msgid ""
 "**DeepSeek thinking knobs (v0.3.83)**: DeepSeek gets the thinking parameters "
 "it actually reads, plus tool-call-only turn handling"
@@ -1663,7 +1748,7 @@ msgstr ""
 "thinking, которые он реально читает, плюс обработку ходов только с вызовами "
 "инструментов"
 
-#: src/introduction.md:149
+#: src/introduction.md:156
 msgid ""
 "**session_id log correlation (v0.3.82)**: every turn opens a tracing span "
 "carrying its session id, and cron jobs and the RSI engine get their own, so "
@@ -1673,7 +1758,7 @@ msgstr ""
 "трассировки со своим session id, у задач cron и движка RSI свои span, так "
 "что один grep восстанавливает весь ход из общего дневного лога"
 
-#: src/introduction.md:150
+#: src/introduction.md:157
 msgid ""
 "**Logger reliability (v0.3.82)**: the logger stops dropping events and stops "
 "writing to the TUI's terminal; a stalled write can no longer silence every "
@@ -1682,7 +1767,7 @@ msgstr ""
 "**Надёжность логгера (v0.3.82)**: логгер перестаёт терять события и писать в "
 "терминал TUI; зависшая запись больше не глушит логирование остальных потоков"
 
-#: src/introduction.md:151
+#: src/introduction.md:158
 msgid ""
 "**User-owned brain files protected (v0.3.82)**: SOUL.md, USER.md and "
 "MEMORY.md are never merged into from upstream, and directives route to "
@@ -1692,7 +1777,7 @@ msgstr ""
 "MEMORY.md никогда не пополняются из upstream, а директивы направляются в "
 "AGENTS.md, который загружается всегда"
 
-#: src/introduction.md:152
+#: src/introduction.md:159
 msgid ""
 "**Config section unification (v0.3.82)**: the legacy `[gateway]` spelling is "
 "migrated on disk to `[a2a]`, so one name survives a reload round trip"
@@ -1701,7 +1786,7 @@ msgstr ""
 "`[gateway]` мигрирует на диске в `[a2a]`, так что одно имя переживает цикл "
 "перезагрузки"
 
-#: src/introduction.md:153
+#: src/introduction.md:160
 msgid ""
 "**Chunk-hash caching (v0.3.82)**: memory skips re-embedding chunks whose "
 "content has not changed"
@@ -1709,7 +1794,7 @@ msgstr ""
 "**Кэширование по хэшу чанков (v0.3.82)**: память пропускает повторное "
 "встраивание чанков, чьё содержимое не менялось"
 
-#: src/introduction.md:154
+#: src/introduction.md:161
 msgid ""
 "**Pre-release binaries (v0.3.82)**: five platform targets plus SHA256SUMS, "
 "published as a rolling pre-release so contributors can test unreleased code "
@@ -1720,7 +1805,7 @@ msgstr ""
 "тестировали невышедший код, не дожидаясь тега. Запуск по требованию, не на "
 "каждый push"
 
-#: src/introduction.md:155
+#: src/introduction.md:162
 msgid ""
 "**Rate-limit bail (v0.3.82)**: a long Telegram rate-limit window returns "
 "immediately instead of parking the send inline"
@@ -1728,7 +1813,7 @@ msgstr ""
 "**Выход по rate-limit (v0.3.82)**: при длинном окне ограничений Telegram "
 "возврат происходит немедленно, вместо того чтобы парковать отправку в очереди"
 
-#: src/introduction.md:156
+#: src/introduction.md:163
 msgid ""
 "**In-tree memory store (v0.3.81)**: the qmd dependency is dropped; SQLite "
 "FTS5 + vector search owned in-tree"
@@ -1736,7 +1821,7 @@ msgstr ""
 "**Собственное хранилище памяти (v0.3.81)**: зависимость qmd убрана; поиск на "
 "SQLite FTS5 + векторный живёт в самом коде"
 
-#: src/introduction.md:157
+#: src/introduction.md:164
 msgid ""
 "**External index paths (v0.3.81)**: memory search reads indexes outside the "
 "profile directory, default-deny in shared sessions"
@@ -1744,7 +1829,7 @@ msgstr ""
 "**Внешние пути индексов (v0.3.81)**: поиск по памяти читает индексы вне "
 "директории профиля; по умолчанию запрет в общих sessions"
 
-#: src/introduction.md:158
+#: src/introduction.md:165
 msgid ""
 "**Mermaid as images on Telegram (v0.3.81)**: diagrams render as images while "
 "tables stay native formatting"
@@ -1752,7 +1837,7 @@ msgstr ""
 "**Mermaid картинками в Telegram (v0.3.81)**: диаграммы рендерятся "
 "картинками, а таблицы остаются в нативном форматировании"
 
-#: src/introduction.md:159
+#: src/introduction.md:166
 msgid ""
 "**Qwen reasoning across turns (v0.3.81)**: preserve_thinking, family-gated "
 "thinking knobs, recommended effort tier by default, hosted Qwen reachable "
@@ -1762,7 +1847,7 @@ msgstr ""
 "thinking по семейству, рекомендуемый уровень усилий по умолчанию, хостуемый "
 "Qwen доступен отовсюду"
 
-#: src/introduction.md:160
+#: src/introduction.md:167
 msgid ""
 "**keys.toml key-loss fix (v0.3.81)**, provider API keys no longer dropped at "
 "runtime; poisoned keys self-heal"
@@ -1770,7 +1855,7 @@ msgstr ""
 "**Фикс потери ключей в keys.toml (v0.3.81)** - API-ключи провайдеров больше "
 "не теряются во время работы; ��овреждённые ключи самолечатся"
 
-#: src/introduction.md:161
+#: src/introduction.md:168
 msgid ""
 "**Early loop detection (v0.3.81)**: repeating tool rounds caught before the "
 "provider rejects the turn"
@@ -1778,7 +1863,7 @@ msgstr ""
 "**Раннее обнаружение циклов (v0.3.81)**: повторяющиеся раунды инструментов "
 "ловятся до того, как провайдер отклонит ход"
 
-#: src/introduction.md:162
+#: src/introduction.md:169
 msgid ""
 "**RSI engine gate (v0.3.81)**: autonomous RSI off by default for headless "
 "daemons, opt in with `rsi_enabled`"
@@ -1786,7 +1871,7 @@ msgstr ""
 "**Ворота движка RSI (v0.3.81)**: автономный RSI по умолчанию выключен для "
 "headless-демонов, включается через `rsi_enabled`"
 
-#: src/introduction.md:163
+#: src/introduction.md:170
 msgid ""
 "**memory_search scope (v0.3.80)**: search daily logs (`memory`), brain files "
 "(`brain`), or both (`all`); brain files are indexed on write"
@@ -1795,7 +1880,7 @@ msgstr ""
 "(`memory`), brain files (`brain`) или по обоим сразу (`all`); brain files "
 "индексируются при записи"
 
-#: src/introduction.md:164
+#: src/introduction.md:171
 msgid ""
 "**Chunked memory retrieval (v0.3.80)**: documents chunked before embedding "
 "so later chunks are searchable; recall ranked with BM25"
@@ -1804,7 +1889,7 @@ msgstr ""
 "перед встраиванием, поэтому поздние чанки тоже находятся; релевантность "
 "ранжируется BM25"
 
-#: src/introduction.md:165
+#: src/introduction.md:172
 msgid ""
 "**Slack-native rendering (v0.3.80)**: tables and headings arrive in Slack's "
 "own shape instead of raw markdown"
@@ -1812,7 +1897,7 @@ msgstr ""
 "**Нативный рендеринг Slack (v0.3.80)**: таблицы и заголовки приходят в "
 "собственном формате Slack вместо сырого markdown"
 
-#: src/introduction.md:166
+#: src/introduction.md:173
 msgid ""
 "**Owner-gated channel commands (v0.3.80)**: custom commands and skills are "
 "owner-only on the channel catch-all arm in groups"
@@ -1820,7 +1905,7 @@ msgstr ""
 "**Команды channel только для owner (v0.3.80)**: пользовательские команды и "
 "skills в группах доступны только owner на catch-all-ветке channel"
 
-#: src/introduction.md:167
+#: src/introduction.md:174
 msgid ""
 "**RSI convergence gates (v0.3.80)**: self-improvement pauses on convergence, "
 "backs off on zero-improvement streaks, hashes findings by stable identity"
@@ -1829,7 +1914,7 @@ msgstr ""
 "сходимости, откатывается при сериях без улучшений, хэширует находки по "
 "стабильной идентичности"
 
-#: src/introduction.md:168
+#: src/introduction.md:175
 msgid ""
 "**Loop guards (v0.3.80)**: announcement and near-match repetition guards on "
 "all tools; loop-detector kills reach the fallback chain"
@@ -1838,7 +1923,7 @@ msgstr ""
 "одинаковых повторов на всех инструментах; срабатывания детектора циклов "
 "доходят до цепочки fallback"
 
-#: src/introduction.md:169
+#: src/introduction.md:176
 msgid ""
 "**Browser inventory mode (v0.3.80)**: bare `browser_find` enumerates every "
 "clickable element on the page"
@@ -1846,7 +1931,7 @@ msgstr ""
 "**Режим инвентаризации браузера (v0.3.80)**: голый `browser_find` "
 "перечисляет каждый кликабельный элемент на странице"
 
-#: src/introduction.md:170
+#: src/introduction.md:177
 msgid ""
 "**Brain-file template updates (v0.3.80)**: AGENTS.md, BOOT.md, and SOUL.md "
 "templates changed; seeding never overwrites existing files, so diff against "
@@ -1858,7 +1943,7 @@ msgstr ""
 "поэтому сверьте с `src/docs/reference/templates/` и смёржите вручную, если "
 "хотите новые дефолты"
 
-#: src/introduction.md:171
+#: src/introduction.md:178
 msgid ""
 "**System brain rebuild**: brain files rebuilt from disk when changed, no "
 "restart needed"
@@ -1866,7 +1951,7 @@ msgstr ""
 "**Пересборка системного brain**: brain files пересобираются с диска при "
 "изменении, перезапуск не нужен"
 
-#: src/introduction.md:172
+#: src/introduction.md:179
 msgid ""
 "**Proactive tool discovery**: searches for available tools before claiming "
 "inability"
@@ -1874,7 +1959,7 @@ msgstr ""
 "**Проактивный поиск инструментов**: сначала ищет доступные инструменты, и "
 "только потом признаёт бессилие"
 
-#: src/introduction.md:173
+#: src/introduction.md:180
 msgid ""
 "**Multilanguage prompt analyzer (v0.3.67)**: shared PromptAnalyzer with soft-"
 "nudge on TUI and Telegram, 6 language packs (EN/ES/FR/ID/PT/RU)"
@@ -1882,7 +1967,7 @@ msgstr ""
 "**Многоязычный анализатор промптов (v0.3.67)**: общий PromptAnalyzer с "
 "мягкими подсказками в TUI и Telegram, 6 языковых пакетов (EN/ES/FR/ID/PT/RU)"
 
-#: src/introduction.md:174
+#: src/introduction.md:181
 msgid ""
 "**Plan mode (v0.3.67-v0.3.68)**: design/checklist tracks, persistent plan "
 "card, `/plan <query>` command, agent self-approval when user grants autonomy"
@@ -1891,7 +1976,7 @@ msgstr ""
 "карточка плана, команда `/plan <query>`, самосогласование агентом при "
 "выданной пользователем автономии"
 
-#: src/introduction.md:175
+#: src/introduction.md:182
 msgid ""
 "**Click-to-expand (v0.3.69)**: left-click a tool-call or reasoning block to "
 "expand just that block, complementing Ctrl+O"
@@ -1899,7 +1984,7 @@ msgstr ""
 "**Разворачивание кликом (v0.3.69)**: левый клик по блоку вызова инструмента "
 "или размышлений разворачивает только его, в дополнение к Ctrl+O"
 
-#: src/introduction.md:176
+#: src/introduction.md:183
 msgid ""
 "**Skills review_gate (v0.3.70)**: frontmatter declaration for high-stakes "
 "skills that require user approval before side effects"
@@ -1908,7 +1993,7 @@ msgstr ""
 "рискованных skills, требующих одоб��ения пользователя перед побочными "
 "эффектами"
 
-#: src/introduction.md:177
+#: src/introduction.md:184
 msgid ""
 "**JIT tool activation**: extended tools activated on-demand, no pre-"
 "registration needed"
@@ -1916,7 +2001,7 @@ msgstr ""
 "**JIT-активация инструментов**: расширенные инструменты активируются по "
 "запросу, предварительная регистрация не нужна"
 
-#: src/introduction.md:178
+#: src/introduction.md:185
 msgid ""
 "**Config auto-repair**: auto-repair broken config.toml, never poison last-"
 "good config"
@@ -1924,7 +2009,7 @@ msgstr ""
 "**Автопочинка конфигурации**: сломанный config.toml чинится автоматически, "
 "последняя рабочая конфигурация никогда не портится"
 
-#: src/introduction.md:179
+#: src/introduction.md:186
 msgid ""
 "**Context budget management**: 65% soft / 90% hard compaction thresholds "
 "with LLM fallback"
@@ -1932,7 +2017,7 @@ msgstr ""
 "**Управление бюджетом контекста**: пороги компакции 65% мягкий / 90% жёсткий "
 "с fallback на LLM"
 
-#: src/introduction.md:180
+#: src/introduction.md:187
 msgid ""
 "**Stuck stream detection**: 2048-byte rolling window catches repeating "
 "patterns"
@@ -1940,13 +2025,13 @@ msgstr ""
 "**Обнаружение зависшего стрима**: скользящее окно в 2048 байт ловит "
 "повторяющиеся паттерны"
 
-#: src/introduction.md:181
+#: src/introduction.md:188
 msgid "**Gaslighting defense**: strips tool-refusal preambles mid-turn"
 msgstr ""
 "**Защита от газлайтинга**: вырезает преамбулы с отказом от инструментов "
 "посреди хода"
 
-#: src/introduction.md:182
+#: src/introduction.md:189
 msgid ""
 "**Deliver build outcomes (v0.3.61)**: rebuild/evolve results reach whoever "
 "asked, across channels and TUI"
@@ -1954,11 +2039,11 @@ msgstr ""
 "**Доставка результатов сборки (v0.3.61)**: результаты rebuild/evolve доходят "
 "до того, кто просил, во всех channels и TUI"
 
-#: src/introduction.md:184
+#: src/introduction.md:191
 msgid "Terminal UI"
 msgstr "Терминальный UI"
 
-#: src/introduction.md:185
+#: src/introduction.md:192
 msgid ""
 "**Native markdown rendering**: emphasis, lists, links, and task items render "
 "directly in the terminal"
@@ -1966,14 +2051,14 @@ msgstr ""
 "**Нативный рендеринг markdown**: выделение, списки, ссылки и чекбоксы задач "
 "рендерятся прямо в терминале"
 
-#: src/introduction.md:186
+#: src/introduction.md:193
 msgid ""
 "**Real-time tok/s throughput meter**: live tokens-per-second during streaming"
 msgstr ""
 "**Счётчик скорости в реальном времени**: живые токены в секунду во время "
 "стриминга"
 
-#: src/introduction.md:187
+#: src/introduction.md:194
 msgid ""
 "**Version display (v0.3.73)**: show the running version on the TUI header "
 "and in channel /help + /usage"
@@ -1981,7 +2066,7 @@ msgstr ""
 "**Отображение версии (v0.3.73)**: работающая версия показывается в шапке TUI "
 "и в /help + /usage в channels"
 
-#: src/introduction.md:188
+#: src/introduction.md:195
 msgid ""
 "**3-state reasoning expand (v0.3.74)**: click or Ctrl+O cycles a reasoning "
 "block collapsed → capped → full, so it never floods the view"
@@ -1990,7 +2075,7 @@ msgstr ""
 "переключает блок размышлений свёрнут → ограничен → полностью, так что он "
 "никогда не заливает экран"
 
-#: src/introduction.md:189
+#: src/introduction.md:196
 msgid ""
 "**Per-turn headers (v0.3.75)**: every turn gets a one-line summary header, "
 "its working-out folds into it, and turns fold by default so the view stays "
@@ -2000,7 +2085,7 @@ msgstr ""
 "заголовок-сводку, его рассуждения сворачиваются в него, и ходы по умолчанию "
 "свёрнуты, поэтому обзор остаётся чистым"
 
-#: src/introduction.md:190
+#: src/introduction.md:197
 msgid ""
 "**Group tool calls (v0.3.61)**: consecutive tool calls collapse into one "
 "expandable block, keeping the TUI clean during multi-step operations"
@@ -2009,7 +2094,7 @@ msgstr ""
 "инструментов сворачиваются в один разворачиваемый блок, сохраняя TUI чистым "
 "во время многошаговых операций"
 
-#: src/introduction.md:191
+#: src/introduction.md:198
 msgid ""
 "**Fold intermediate text (v0.3.61)**: intermediate processing text folds "
 "into the same in-place log as tool calls, so only the final answer stays "
@@ -2019,18 +2104,18 @@ msgstr ""
 "обработки сворачивается в тот же журнал на месте, что и вызовы инструментов, "
 "поэтому виден только финальный ответ"
 
-#: src/introduction.md:192
+#: src/introduction.md:199
 msgid "**Session search**: search filter + viewport scroll across all sessions"
 msgstr ""
 "**Поиск по sessions**: поисковый фильтр + прокрутка вьюпорта по всем sessions"
 
-#: src/introduction.md:193
+#: src/introduction.md:200
 msgid "**Split panes**: tmux-style parallel sessions with layout persistence"
 msgstr ""
 "**Разделённые панели**: параллельные sessions в стиле tmux с сохранением "
 "раскладки"
 
-#: src/introduction.md:194
+#: src/introduction.md:201
 msgid ""
 "**Clipboard image paste**: paste images from browser or any app directly "
 "into TUI"
@@ -2038,20 +2123,20 @@ msgstr ""
 "**Вставка картинок из буфера**: вставляйте картинки из браузера или любого "
 "приложения прямо в TUI"
 
-#: src/introduction.md:195
+#: src/introduction.md:202
 msgid "**Plan pinning**: active plan pinned at end of prompt each turn"
 msgstr ""
 "**Закрепление плана**: активный план прикалывается в конец промпта на каждый "
 "ход"
 
-#: src/introduction.md:196
+#: src/introduction.md:203
 msgid ""
 "**Agent-driven onboarding**: personalized first-time setup with guided flow"
 msgstr ""
 "**Онбординг под руководством агента**: персонализированная первичная "
 "настройка с ведением по шагам"
 
-#: src/introduction.md:197
+#: src/introduction.md:204
 msgid ""
 "**`/goal` autonomous loop**: set a goal and the agent loops until an LLM "
 "judge says it's done, with pause/resume/status controls"
@@ -2059,7 +2144,7 @@ msgstr ""
 "**Автономный цикл `/goal`**: поставьте цель, и агент крутится, пока LLM-"
 "судья не скажет «готово», с управлением пауза/продолжить/статус"
 
-#: src/introduction.md:198
+#: src/introduction.md:205
 msgid ""
 "**Self-goaling (v0.3.61)**: agent can set and drive its own multi-turn goals "
 "via `goal_manage` tool without user invoking `/goal`"
@@ -2068,11 +2153,11 @@ msgstr ""
 "многоходовые цели через инструмент `goal_manage`, без команды `/goal` от "
 "пользователя"
 
-#: src/introduction.md:200
+#: src/introduction.md:207
 msgid "Developer Experience"
 msgstr "Опыт разработчика"
 
-#: src/introduction.md:201
+#: src/introduction.md:208
 msgid ""
 "**50+ built-in tools**: file ops, bash, web search, code execution, browser "
 "automation, image gen, voice, PDF rendering"
@@ -2081,7 +2166,7 @@ msgstr ""
 "исполнение кода, автоматизация браузера, генерация картинок, голос, "
 "рендеринг PDF"
 
-#: src/introduction.md:202
+#: src/introduction.md:209
 msgid ""
 "**Unified parallel web search (v0.3.73)**: web_search, exa_search, and "
 "brave_search fan out in parallel under a single web_search tool"
@@ -2089,7 +2174,7 @@ msgstr ""
 "**Единый параллельный веб-поиск (v0.3.73)**: web_search, exa_search и "
 "brave_search работают параллельно под одним инструментом web_search"
 
-#: src/introduction.md:203
+#: src/introduction.md:210
 msgid ""
 "**web_scrape**: native URL-to-markdown scraping with SSRF protection, "
 "sitemap crawling, JS-shell detection, and profile-aware export"
@@ -2097,7 +2182,7 @@ msgstr ""
 "**web_scrape**: нативное превращение URL в markdown с защитой от SSRF, "
 "обходом sitemap, обнаружением JS-заглушек и экспортом с учётом профиля"
 
-#: src/introduction.md:204
+#: src/introduction.md:211
 msgid ""
 "**DDG captcha detection (v0.3.73)**: detect DuckDuckGo captcha via HTTP 202 "
 "+ structural form check"
@@ -2105,7 +2190,7 @@ msgstr ""
 "**Обнаружение ��апчи DDG (v0.3.73)**: капча DuckDuckGo детектируется по HTTP "
 "202 + структурной проверке формы"
 
-#: src/introduction.md:205
+#: src/introduction.md:212
 msgid ""
 "**Built-in /github skill**: full gh CLI control for issues, PRs, code "
 "reviews, repo management"
@@ -2113,14 +2198,14 @@ msgstr ""
 "**Встроенный skill /github**: полное управление gh CLI для issues, PR, код-"
 "ревью и управления репозиториями"
 
-#: src/introduction.md:206
+#: src/introduction.md:213
 msgid ""
 "**Proactive tool discovery**: agent finds tools before saying \"I can't\""
 msgstr ""
 "**Проактивный поиск инструментов**: агент находит инструменты, прежде чем "
 "сказать «не могу»"
 
-#: src/introduction.md:207
+#: src/introduction.md:214
 msgid ""
 "**Skills system**: workflow templates with fuzzy-finding, auto-registered as "
 "slash commands"
@@ -2128,13 +2213,13 @@ msgstr ""
 "**Система skills**: шаблоны рабочих процессов с нечётким поиском, "
 "автоматически регистрируются как slash-команды"
 
-#: src/introduction.md:208
+#: src/introduction.md:215
 msgid "**Dynamic tools**: runtime-defined via TOML (HTTP + shell executors)"
 msgstr ""
 "**Динамические инструменты**: определяются на лету через TOML (исполнители "
 "HTTP + shell)"
 
-#: src/introduction.md:209
+#: src/introduction.md:216
 msgid ""
 "**Projects system**: dedicated sessions with per-project brain overlays, "
 "file archiving, and color badges"
@@ -2142,7 +2227,7 @@ msgstr ""
 "**Система проектов**: выделенные sessions с брейн-оверлеями на каждый "
 "проект, архивацией файлов и цветными значками"
 
-#: src/introduction.md:210
+#: src/introduction.md:217
 msgid ""
 "**Hashline editing**: hash-anchored file editing with batch support and "
 "collision detection"
@@ -2150,7 +2235,7 @@ msgstr ""
 "**Hashline-редактирование**: редактирование файлов с привязкой к хэшам "
 "строк, пакетными правками и обнаружением коллизий"
 
-#: src/introduction.md:211
+#: src/introduction.md:218
 msgid ""
 "**Mission Control**: full-screen dashboard with RSI inbox, activity log, and "
 "cron schedule"
@@ -2158,7 +2243,7 @@ msgstr ""
 "**Mission Control**: полноэкранная панель с входящими RSI, журналом "
 "активности и расписанием cron"
 
-#: src/introduction.md:212
+#: src/introduction.md:219
 msgid ""
 "**RTK auto-download**: bundled 4MB proxy for 53.5% token savings on 100+ "
 "commands"
@@ -2166,7 +2251,7 @@ msgstr ""
 "**Автозагрузка RTK**: встроенный прокси в 4 МБ для экономии 53,5% токенов на "
 "100+ командах"
 
-#: src/introduction.md:213
+#: src/introduction.md:220
 msgid ""
 "**Confidential file protection**: SSH keys, .env, credentials protected by "
 "default"
@@ -2174,13 +2259,13 @@ msgstr ""
 "**Защита конфиденциальных файлов**: SSH-ключи, .env, креды защищены по "
 "умолчанию"
 
-#: src/introduction.md:214
+#: src/introduction.md:221
 msgid "**AGENTS always-loaded**: hard rules and governance enforced every turn"
 msgstr ""
 "**AGENTS загружается всегда**: жёсткие правил�� и управление применяются на "
 "каждом ходу"
 
-#: src/introduction.md:215 src/introduction.md:218
+#: src/introduction.md:222 src/introduction.md:225
 msgid ""
 "**Config-driven debug_logs (v0.3.71)**: toggle debug logs with hot-reload, "
 "no restart needed"
@@ -2188,7 +2273,7 @@ msgstr ""
 "**debug_logs из конфигурации (v0.3.71)**: переключение дебаг-логов с hot-"
 "reload, без перезапуска"
 
-#: src/introduction.md:216 src/introduction.md:217
+#: src/introduction.md:223 src/introduction.md:224
 msgid ""
 "**Secret redaction scope (v0.3.71)**: scope redaction to global/group/DM "
 "with `/redact` command"
@@ -2196,13 +2281,13 @@ msgstr ""
 "**Область маскирования секретов (v0.3.71)**: маскирование в рамках глобально/"
 "группа/личка командой `/redact`"
 
-#: src/introduction.md:219
+#: src/introduction.md:226
 msgid "**Tmux watchdog (v0.3.71)**: pane-only kill, 30s warning, auto-reattach"
 msgstr ""
 "**Сторож Tmux (v0.3.71)**: прибивает только панель, предупреждение за 30 с, "
 "автоматический повторный attach"
 
-#: src/introduction.md:220
+#: src/introduction.md:227
 msgid ""
 "**Plan-gate three-state (v0.3.71)**: GateDecision with bash going to "
 "approval in post-init Editing"
@@ -2210,7 +2295,7 @@ msgstr ""
 "**Трёхпозиционный шлюз планов (v0.3.71)**: GateDecision, bash уходит на "
 "одобрение в Editing после инициализации"
 
-#: src/introduction.md:221
+#: src/introduction.md:228
 msgid ""
 "**MCP-style ToolHints (v0.3.71)**: risk model for tool classification, "
 "drives plan gate"
@@ -2218,7 +2303,7 @@ msgstr ""
 "**ToolHints в стиле MCP (v0.3.71)**: модель рисков для классификации "
 "инструментов, питает шлюз планов"
 
-#: src/introduction.md:224
+#: src/introduction.md:231
 msgid ""
 "**Full CDP support**: navigate, click, type, screenshot, JS eval, find "
 "elements"
@@ -2226,25 +2311,25 @@ msgstr ""
 "**Полная поддержка CDP**: навигация, клики, ввод, скриншоты, JS eval, поиск "
 "элементов"
 
-#: src/introduction.md:225
+#: src/introduction.md:232
 msgid "**Headless or headed** mode with element-specific screenshots"
 msgstr "Режим **headless или headed** со скриншотами отдельных элементов"
 
-#: src/introduction.md:226
+#: src/introduction.md:233
 msgid "**Cookie/session persistence** across browser sessions"
 msgstr "**Сохранение cookies/session** между сессиями браузера"
 
-#: src/introduction.md:227
+#: src/introduction.md:234
 msgid "**Per-session tab isolation**: no cross-session DOM stomping"
 msgstr ""
 "**Изоляция вкладок на каждую session**: никакого затаптывания DOM между "
 "sessions"
 
-#: src/introduction.md:229
+#: src/introduction.md:236
 msgid "Project Directive Discovery (v0.3.59)"
 msgstr "Обнаружение директив проекта (v0.3.59)"
 
-#: src/introduction.md:231
+#: src/introduction.md:238
 msgid ""
 "OpenCrabs auto-discovers rule files that other AI coding tools drop in a "
 "repo. Point the agent at any repository (via `/cd`, a channel workspace, or "
@@ -2259,81 +2344,81 @@ msgstr ""
 "GitHub Copilot, OpenCode и межинструментального стандарта `AGENTS.md`. Без "
 "конфигурации, без шага импорта."
 
-#: src/introduction.md:233 src/getting-started/onboarding.md:152
+#: src/introduction.md:240 src/getting-started/onboarding.md:152
 #: src/features/themes.md:87
 msgid "Source"
 msgstr "Источник"
 
-#: src/introduction.md:233
+#: src/introduction.md:240
 msgid "Files"
 msgstr "Файлы"
 
-#: src/introduction.md:235
+#: src/introduction.md:242
 msgid "Cross-tool standard"
 msgstr "Межинструментальный стандарт"
 
-#: src/introduction.md:235 src/features/self-improvement.md:93
+#: src/introduction.md:242 src/features/self-improvement.md:93
 msgid "`AGENTS.md`"
 msgstr ""
 
-#: src/introduction.md:236
+#: src/introduction.md:243
 msgid "Claude Code"
 msgstr ""
 
-#: src/introduction.md:236
+#: src/introduction.md:243
 msgid ""
 "`CLAUDE.md`, `CLAUDE.local.md`, `.claude/CLAUDE.md`, `.claude/rules/**/*.md`"
 msgstr ""
 
-#: src/introduction.md:237
+#: src/introduction.md:244
 msgid "Cursor"
 msgstr ""
 
-#: src/introduction.md:237
+#: src/introduction.md:244
 msgid "`.cursorrules`, `.cursor/rules/**/*.mdc`"
 msgstr ""
 
-#: src/introduction.md:238
+#: src/introduction.md:245
 msgid "Windsurf"
 msgstr ""
 
-#: src/introduction.md:238
+#: src/introduction.md:245
 msgid "`.windsurfrules`"
 msgstr ""
 
-#: src/introduction.md:239
+#: src/introduction.md:246
 msgid "Cline"
 msgstr ""
 
-#: src/introduction.md:239
+#: src/introduction.md:246
 msgid "`.clinerules` (file or `.clinerules/**/*.{md,txt}`)"
 msgstr ""
 
-#: src/introduction.md:240
+#: src/introduction.md:247
 msgid "Gemini CLI"
 msgstr ""
 
-#: src/introduction.md:240
+#: src/introduction.md:247
 msgid "`GEMINI.md`"
 msgstr ""
 
-#: src/introduction.md:241 src/brain/providers.md:215
+#: src/introduction.md:248 src/brain/providers.md:215
 msgid "GitHub Copilot"
 msgstr ""
 
-#: src/introduction.md:241
+#: src/introduction.md:248
 msgid "`.github/copilot-instructions.md`"
 msgstr ""
 
-#: src/introduction.md:242
+#: src/introduction.md:249
 msgid "OpenCode"
 msgstr ""
 
-#: src/introduction.md:242
+#: src/introduction.md:249
 msgid "`.opencode/AGENTS.md`"
 msgstr ""
 
-#: src/introduction.md:244
+#: src/introduction.md:251
 msgid ""
 "The index rebuilds when you `/cd` into a new directory, so directive files "
 "are always current."
@@ -2341,19 +2426,19 @@ msgstr ""
 "Индекс пересобирается, когда вы делаете `/cd` в новую директорию, поэтому "
 "файлы директив всегда актуальны."
 
-#: src/introduction.md:246
+#: src/introduction.md:253
 msgid "Quick Start"
 msgstr "Быстрый старт"
 
-#: src/introduction.md:249
+#: src/introduction.md:256
 msgid "# Install (Linux and macOS)\n"
 msgstr "# Установка (Linux и macOS)\n"
 
-#: src/introduction.md:251
+#: src/introduction.md:258
 msgid "# Or via Cargo (requires Rust 1.94+)\n"
 msgstr ""
 
-#: src/introduction.md:256
+#: src/introduction.md:263
 msgid ""
 "The installer resolves the latest release, checks the download against the "
 "published `SHA256SUMS`, and leaves a callable `opencrabs` command. On macOS "
@@ -2369,7 +2454,7 @@ msgstr ""
 "способы установки для каждой платформы описаны в разделе [Установка](getting-"
 "started/installation.md)."
 
-#: src/introduction.md:258
+#: src/introduction.md:265
 msgid ""
 "Auto-update enabled by default. Disable with `[agent] auto_update = false` "
 "in `~/.opencrabs/config.toml`."
@@ -2377,47 +2462,47 @@ msgstr ""
 "Автообновление включено по умолчанию. Отключите через `[agent] auto_update = "
 "false` в `~/.opencrabs/config.toml`."
 
-#: src/introduction.md:305
+#: src/introduction.md:312
 msgid "Next Steps"
 msgstr "Следующие шаги"
 
-#: src/introduction.md:307
+#: src/introduction.md:314
 msgid "[Installation](getting-started/installation.md): Install and configure"
 msgstr "[Установка](getting-started/installation.md): установка и настройка"
 
-#: src/introduction.md:308
+#: src/introduction.md:315
 msgid "[Configuration](getting-started/configuration.md): All config options"
 msgstr ""
 "[Конфигурация](getting-started/configuration.md): все параметры конфигурации"
 
-#: src/introduction.md:309
+#: src/introduction.md:316
 msgid "[Providers](brain/providers-overview.md): Connect your LLM backends"
 msgstr "[Провайдеры](brain/providers-overview.md): подключите ваши LLM-бэкенды"
 
-#: src/introduction.md:310
+#: src/introduction.md:317
 msgid "[Channels](channels/overview.md): Connect Telegram, Discord, etc."
 msgstr ""
 "[Channels](channels/overview.md): подключите Telegram, Discord и другие"
 
-#: src/introduction.md:311
+#: src/introduction.md:318
 msgid "[Tools](brain/tools.md): Explore 50+ built-in capabilities"
 msgstr "[Инструменты](brain/tools.md): изучите 50+ встроенных возможностей"
 
-#: src/introduction.md:312
+#: src/introduction.md:319
 msgid "[Self-Healing](features/self-healing.md): Resilience features"
 msgstr "[Самовосстановление](features/self-healing.md): устойчивость к сбоям"
 
-#: src/introduction.md:313
+#: src/introduction.md:320
 msgid ""
 "[Multi-Agent](features/multi-agent.md): Orchestrate sub-agents and teams"
 msgstr ""
 "[Мультиагентность](features/multi-agent.md): оркестрация суб-агентов и команд"
 
-#: src/introduction.md:315
+#: src/introduction.md:322
 msgid "Community & Support"
 msgstr "Сообщество и поддержка"
 
-#: src/introduction.md:317
+#: src/introduction.md:324
 msgid ""
 "[Telegram community](https://t.me/opencrabs): join the OpenCrabs group for "
 "questions, tips, and release chatter"
@@ -2425,7 +2510,7 @@ msgstr ""
 "[Сообщество в Telegram](https://t.me/opencrabs): присоединяйтесь к группе "
 "OpenCrabs: вопросы, советы и новости релизов"
 
-#: src/introduction.md:318
+#: src/introduction.md:325
 msgid ""
 "[Sponsor on GitHub](https://github.com/sponsors/adolfousier): back the "
 "project and keep the crabs fed"
@@ -2433,7 +2518,7 @@ msgstr ""
 "[��понсировать на GitHub](https://github.com/sponsors/adolfousier): "
 "поддержите проект, чтобы крабы были сыты"
 
-#: src/introduction.md:319
+#: src/introduction.md:326
 msgid ""
 "[Buy Me a Coffee](https://buymeacoffee.com/opencrabs): one-time support if "
 "OpenCrabs saved you an afternoon"
@@ -2441,7 +2526,7 @@ msgstr ""
 "[Buy Me A Coffee](https://buymeacoffee.com/opencrabs): разовая поддержка, "
 "если OpenCrabs сэкономил вам полдня"
 
-#: src/introduction.md:321
+#: src/introduction.md:328
 msgid ""
 "Found a bug or want a feature? Open an issue on [GitHub](https://github.com/"
 "opencrabs/opencrabs/issues)."
@@ -2566,7 +2651,8 @@ msgid ""
 "Install `desktop`, `terminal` or `both` (the default). Every archive carries "
 "both apps, so this picks what lands on disk"
 msgstr ""
-"Устанавливает `desktop`, `terminal` или `both` (по умолчанию). Каждый архив несёт оба приложения, поэтому этот флаг выбирает, что попадёт на диск"
+"Устанавливает `desktop`, `terminal` или `both` (по умолчанию). Каждый архив "
+"несёт оба приложения, поэтому этот флаг выбирает, что попадёт на диск"
 
 #: src/getting-started/installation.md:31
 msgid "`--no-launch`"
@@ -2596,7 +2682,11 @@ msgid ""
 "when you only want the terminal, and `--client both` (the default) for the "
 "pair."
 msgstr ""
-"Каждый архив релиза несёт оба клиента: `opencrabs` это приложение терминала, а `opencrabs-gui` это окно. Установщик ставит оба, потому что загрузка, которая молча теряет один, оставляет вас с клиентом, который не запускается. Передайте `--client desktop`, если нужно только окно, `--client terminal` для одного терминала и `--client both` (по умолчанию) для пары."
+"Каждый архив релиза несёт оба клиента: `opencrabs` это приложение терминала, "
+"а `opencrabs-gui` это окно. Установщик ставит оба, потому что загрузка, "
+"которая молча теряет один, оставляет вас с клиентом, который не запускается. "
+"Передайте `--client desktop`, если нужно только окно, `--client terminal` "
+"для одного терминала и `--client both` (по умолчанию) для пары."
 
 #: src/getting-started/installation.md:39
 msgid ""
@@ -2607,7 +2697,12 @@ msgid ""
 "`opencrabs.png`, so both clients get a menu entry and a real icon rather "
 "than the generic exec glyph."
 msgstr ""
-"В macOS архив содержит два bundle. `OpenCrabs.app` это приложение терминала, `OpenCrabs Desktop.app` это окно, поэтому двойной щелчок открывает выбранное вами, а не всегда терминал. В Linux архив несёт `opencrabs.desktop` и `opencrabs-gui.desktop` вместе с `opencrabs.png`, поэтому оба клиента получают пункт меню и настоящую иконку вместо общего глифа исполняемого файла."
+"В macOS архив содержит два bundle. `OpenCrabs.app` это приложение терминала, "
+"`OpenCrabs Desktop.app` это окно, поэтому двойной щелчок открывает выбранное "
+"вами, а не всегда терминал. В Linux архив несёт `opencrabs.desktop` и "
+"`opencrabs-gui.desktop` вместе с `opencrabs.png`, поэтому оба клиента "
+"получают пункт меню и настоящую иконку вместо общего глифа исполняемого "
+"файла."
 
 #: src/getting-started/installation.md:41
 msgid ""
@@ -2616,7 +2711,10 @@ msgid ""
 "runs cron and keeps background work alive, so the app you opened is the app "
 "doing the work."
 msgstr ""
-"Любое из них может начать session. То, что вы запустили, забирает профиль: снимает его с работающего фонового демона, обслуживает ваши channels, выполняет cron и поддерживает фоновую работу, поэтому работающее приложение это то, которое вы открыли."
+"Любое из них может начать session. То, что вы запустили, забирает профиль: "
+"снимает его с работающего фонового демона, обслуживает ваши channels, "
+"выполняет cron и поддерживает фоновую работу, поэтому работающее приложение "
+"это то, которое вы открыли."
 
 #: src/getting-started/installation.md:43
 msgid ""
@@ -2627,7 +2725,12 @@ msgid ""
 "draw into a log file. Pass `--no-launch` or `-NoLaunch` to install without "
 "starting it."
 msgstr ""
-"Установщик запускает OpenCrabs за вас по завершении, чтобы однострочник заканчивался в чате, а не в инструкции набрать вторую команду. Он делает это только когда терминал действительно подключён: запуск через pipe, перенаправленная консоль или CI сохраняют прежний совет `Run: opencrabs`, потому что TUI не может рисовать в файл лога. Передайте `--no-launch` или `-NoLaunch`, чтобы установить без запуска."
+"Установщик запускает OpenCrabs за вас по завершении, чтобы однострочник "
+"заканчивался в чате, а не в инструкции набрать вторую команду. Он делает это "
+"только когда терминал действительно подключён: запуск через pipe, "
+"перенаправленная консоль или CI сохраняют прежний совет `Run: opencrabs`, "
+"потому что TUI не может рисовать в файл лога. Передайте `--no-launch` или `-"
+"NoLaunch`, чтобы установить без запуска."
 
 #: src/getting-started/installation.md:45
 msgid "Option 1: Homebrew (recommended on macOS and Linux)"
@@ -2742,7 +2845,10 @@ msgid ""
 "manual route copies both bundles into `~/Applications` and links the CLI "
 "into `/usr/local/bin`:"
 msgstr ""
-"Архив macOS содержит `OpenCrabs.app` и `OpenCrabs Desktop.app`, а не отдельный бинарник, потому что macOS читает иконку приложения только из bundle. Поэтому ручной путь копирует оба bundle в `~/Applications` и линкует CLI в `/usr/local/bin`:"
+"Архив macOS содержит `OpenCrabs.app` и `OpenCrabs Desktop.app`, а не "
+"отдельный бинарник, потому что macOS читает иконку приложения только из "
+"bundle. Поэтому ручной путь копирует оба bundle в `~/Applications` и линкует "
+"CLI в `/usr/local/bin`:"
 
 #: src/getting-started/installation.md:78
 msgid ""
@@ -2778,7 +2884,13 @@ msgid ""
 "folder to your user `PATH`, so `opencrabs` resolves from any new terminal. "
 "The DLLs are what let the exe start on a machine that never installed Visual "
 "Studio or the vc_redistributable:"
-msgstr "Установщик в одну строку ставит все файлы, которые есть в архиве релиза, то есть `opencrabs.exe`, `opencrabs-gui.exe`, `rtk.exe` и четыре DLL рантайма MSVC рядом с ними, в `%LOCALAPPDATA%\\OpenCrabs\\bin`, и добавляет эту папку в твой пользовательский `PATH`, чтобы `opencrabs` находился из любого нового терминала. Именно эти DLL позволяют exe запуститься на машине, где никогда не ставили Visual Studio или vc_redistributable:"
+msgstr ""
+"Установщик в одну строку ставит все файлы, которые есть в архиве релиза, то "
+"есть `opencrabs.exe`, `opencrabs-gui.exe`, `rtk.exe` и четыре DLL рантайма "
+"MSVC рядом с ними, в `%LOCALAPPDATA%\\OpenCrabs\\bin`, и добавляет эту папку "
+"в твой пользовательский `PATH`, чтобы `opencrabs` находился из любого нового "
+"терминала. Именно эти DLL позволяют exe запуститься на машине, где никогда "
+"не ставили Visual Studio или vc_redistributable:"
 
 #: src/getting-started/installation.md:91
 msgid ""
@@ -2853,7 +2965,10 @@ msgid ""
 "together in the destination, so the manual route only has to pick a "
 "directory and add it to `PATH` itself. This is that whole route on one line:"
 msgstr ""
-"Zip для Windows несёт `opencrabs.exe`, `opencrabs-gui.exe`, `rtk.exe` и четыре DLL рантайма MSVC рядом с ними, а `Expand-Archive` держит их вместе в месте назначения, поэтому ручному пути остаётся выбрать папку и добавить её в `PATH`. Вот весь этот путь одной строкой:"
+"Zip для Windows несёт `opencrabs.exe`, `opencrabs-gui.exe`, `rtk.exe` и "
+"четыре DLL рантайма MSVC рядом с ними, а `Expand-Archive` держит их вместе в "
+"месте назначения, поэтому ручному пути остаётся выбрать папку и добавить её "
+"в `PATH`. Вот весь этот путь одной строкой:"
 
 #: src/getting-started/installation.md:109
 msgid ""
@@ -3498,7 +3613,7 @@ msgstr "Шаг"
 #: src/channels/trello.md:73 src/brain/commands.md:28
 #: src/features/sessions.md:121 src/features/seeker.md:14
 #: src/features/message-actions.md:7 src/features/split-panes.md:7
-#: src/features/a2a.md:52 src/features/mission-control.md:62
+#: src/features/a2a.md:57 src/features/mission-control.md:62
 #: src/features/usage-dashboard.md:105
 msgid "Action"
 msgstr "Действие"
@@ -4282,7 +4397,7 @@ msgstr "Основные команды"
 #: src/brain/tools.md:125 src/brain/tools.md:131 src/brain/memory.md:82
 #: src/features/dynamic-tools.md:26 src/features/browser.md:14
 #: src/features/cron-jobs.md:39 src/features/multi-agent.md:30
-#: src/features/a2a.md:21 src/features/a2a.md:31 src/features/a2a.md:52
+#: src/features/a2a.md:21 src/features/a2a.md:31 src/features/a2a.md:57
 #: src/features/voice.md:61 src/features/usage-dashboard.md:9
 #: src/features/usage-dashboard.md:28 src/features/usage-dashboard.md:39
 #: src/features/usage-dashboard.md:52 src/development/building.md:42
@@ -6986,7 +7101,7 @@ msgstr "Отмена / закрыть"
 msgid "`Ctrl+N`"
 msgstr ""
 
-#: src/getting-started/cli-commands.md:262 src/features/desktop-app.md:36
+#: src/getting-started/cli-commands.md:262 src/features/desktop-app.md:47
 #: src/features/seeker.md:21
 msgid "New session"
 msgstr "Новая session"
@@ -9185,7 +9300,7 @@ msgstr ""
 msgid "Re-running Provider Setup"
 msgstr ""
 
-#: src/brain/providers.md:97 src/features/desktop-app.md:30
+#: src/brain/providers.md:97 src/features/desktop-app.md:41
 #: src/features/message-actions.md:7 src/features/cron-jobs.md:109
 #: src/features/themes.md:9
 msgid "What it does"
@@ -12370,7 +12485,7 @@ msgid ""
 "supergroups with topics enabled."
 msgstr ""
 
-#: src/channels/telegram.md:224 src/features/a2a.md:55
+#: src/channels/telegram.md:224 src/features/a2a.md:60
 msgid "`send`"
 msgstr ""
 
@@ -15598,7 +15713,7 @@ msgid ""
 "transcript"
 msgstr ""
 
-#: src/features/desktop-app.md:21 src/features/desktop-app.md:58
+#: src/features/desktop-app.md:21 src/features/desktop-app.md:74
 #: src/features/themes.md:169
 msgid "Projects"
 msgstr ""
@@ -15627,178 +15742,242 @@ msgstr ""
 msgid "Four palettes, a font row and whole-window transparency"
 msgstr ""
 
-#: src/features/desktop-app.md:26
+#: src/features/desktop-app.md:25
+msgid "Hint row"
+msgstr "Строка подсказок"
+
+#: src/features/desktop-app.md:25
+msgid ""
+"A suggestion card that rides on the composer, naming the command or follow-"
+"up that fits what you just typed"
+msgstr "Карточка подсказки на композиторе, называющая команду или продолжение, которое подходит к тому, что вы только что ввели"
+
+#: src/features/desktop-app.md:27
+msgid "Voice messages in the composer"
+msgstr "Голосовые сообщения в композиторе"
+
+#: src/features/desktop-app.md:29
+msgid ""
+"From v0.6.1 the composer carries a microphone. Press it and the composer "
+"becomes the recording block; send, and your voice note lands in the "
+"conversation with a seekable waveform, so a long note can be scrubbed "
+"instead of replayed from the top. A voice note folds its transcript behind a "
+"toggle, so you can read what was said without playing it back, and a note "
+"lands with the project it belongs to."
+msgstr "С v0.6.1 у композитора есть микрофон. Нажмите, и композитор станет блоком записи; отправьте, и ваша голосовая заметка ляжет в разговор с перематываемой волной, чтобы длинную заметку можно было проматывать, а не слушать с начала. Голосовая заметка прячет транскрипт за переключателем, чтобы прочитать сказанное без воспроизведения, и заметка ложится в проект, которому принадлежит."
+
+#: src/features/desktop-app.md:31
+msgid ""
+"When a voice note reaches the agent, the answer comes back aloud, spoken, "
+"for that turn. A typed message in the same conversation still gets a written "
+"answer: audio answers only the turn that spoke."
+msgstr "Когда голосовая заметка доходит до агента, ответ возвращается вслух, проговорённый, для этого хода. Напечатанное сообщение в том же разговоре по-прежнему получает письменный ответ: аудио отвечает только тому ходу, который говорил."
+
+#: src/features/desktop-app.md:33
+#
+msgid "The bang operator"
+msgstr "Оператор bang"
+
+#: src/features/desktop-app.md:35
+msgid ""
+"Typing `!` opens the editor dialog from the composer. It previews rich text "
+"and edits raw, with mouse and scroll, so a long draft can be shaped without "
+"fighting the single-line input."
+msgstr "Ввод `!` открывает диалог редактора из композитора. Он показывает форматированный предпросмотр и правит сырой текст мышью и прокруткой, чтобы длинный черновик можно было вылепить без борьбы с однострочным вводом."
+
+#: src/features/desktop-app.md:37
 #, fuzzy
 msgid "The chords"
 msgstr "Главный тезис"
 
-#: src/features/desktop-app.md:28
+#: src/features/desktop-app.md:39
 msgid ""
 "The window keeps the terminal's chords where they make sense and moves the "
 "rest onto the platform key. `ctrl+h` opens the help panel, which lists every "
 "chord the window answers, grouped the way the terminal groups them."
 msgstr ""
 
-#: src/features/desktop-app.md:30
+#: src/features/desktop-app.md:41
 msgid "Chord"
 msgstr ""
 
-#: src/features/desktop-app.md:32
+#: src/features/desktop-app.md:43
 msgid "`alt+space` (or `cmd+k`)"
 msgstr ""
 
-#: src/features/desktop-app.md:32
+#: src/features/desktop-app.md:43
 msgid "Open Seeker"
 msgstr ""
 
-#: src/features/desktop-app.md:33
+#: src/features/desktop-app.md:44
 msgid "`ctrl+,`"
 msgstr ""
 
-#: src/features/desktop-app.md:33
+#: src/features/desktop-app.md:44
 #, fuzzy
 msgid "Open the settings card"
 msgstr "Запуск мастера настройки"
 
-#: src/features/desktop-app.md:34
+#: src/features/desktop-app.md:45
 msgid "`ctrl+shift+t`"
 msgstr ""
 
-#: src/features/desktop-app.md:34
+#: src/features/desktop-app.md:45
 msgid "Choose a theme"
 msgstr ""
 
-#: src/features/desktop-app.md:35
+#: src/features/desktop-app.md:46
 msgid "`alt+p`"
 msgstr ""
 
-#: src/features/desktop-app.md:35
+#: src/features/desktop-app.md:46
 msgid "Open projects"
 msgstr ""
 
-#: src/features/desktop-app.md:36
+#: src/features/desktop-app.md:47
 msgid "`ctrl+n`"
 msgstr ""
 
-#: src/features/desktop-app.md:37
+#: src/features/desktop-app.md:48
 msgid "`ctrl+s`"
 msgstr ""
 
-#: src/features/desktop-app.md:37
+#: src/features/desktop-app.md:48
 #, fuzzy
 msgid "List sessions"
 msgstr "`/sessions`"
 
-#: src/features/desktop-app.md:38
+#: src/features/desktop-app.md:49
 msgid "`ctrl+f`"
 msgstr ""
 
-#: src/features/desktop-app.md:38
+#: src/features/desktop-app.md:49
 msgid "Find in the rail"
 msgstr ""
 
-#: src/features/desktop-app.md:39
+#: src/features/desktop-app.md:50
 msgid "`ctrl+g`"
 msgstr ""
 
-#: src/features/desktop-app.md:39
+#: src/features/desktop-app.md:50
 msgid "Files for the selected session"
 msgstr ""
 
-#: src/features/desktop-app.md:40
+#: src/features/desktop-app.md:51
 msgid "`ctrl+shift+p`"
 msgstr ""
 
-#: src/features/desktop-app.md:40
+#: src/features/desktop-app.md:51
 #, fuzzy
 msgid "Pin the selected session"
 msgstr "Переключение между sessions"
 
-#: src/features/desktop-app.md:41
+#: src/features/desktop-app.md:52
 msgid "`ctrl+d`"
 msgstr ""
 
-#: src/features/desktop-app.md:41
+#: src/features/desktop-app.md:52
 msgid "Delete the selected session (asks first)"
 msgstr ""
 
-#: src/features/desktop-app.md:42
+#: src/features/desktop-app.md:53
 msgid "`ctrl+shift+\\|` / `ctrl+shift+_`"
 msgstr ""
 
-#: src/features/desktop-app.md:42
+#: src/features/desktop-app.md:53
 msgid "Split the window"
 msgstr ""
 
-#: src/features/desktop-app.md:43
+#: src/features/desktop-app.md:54
 msgid "`alt+tab` / `alt+shift+tab`"
 msgstr ""
 
-#: src/features/desktop-app.md:43
+#: src/features/desktop-app.md:54
 msgid "Rotate the caret between panes"
 msgstr ""
 
-#: src/features/desktop-app.md:44
+#: src/features/desktop-app.md:55
 msgid "`ctrl+o`"
 msgstr ""
 
-#: src/features/desktop-app.md:44
+#: src/features/desktop-app.md:55
 msgid "Fold or unfold the newest turn"
 msgstr ""
 
-#: src/features/desktop-app.md:45
+#: src/features/desktop-app.md:56
 msgid "`ctrl+k`"
 msgstr ""
 
-#: src/features/desktop-app.md:45
+#: src/features/desktop-app.md:56
 #, fuzzy
 msgid "Clear the session"
 msgstr "Очистить текущую session"
 
-#: src/features/desktop-app.md:46
+#: src/features/desktop-app.md:57
 msgid "`ctrl+plus` / `ctrl+minus` / `ctrl+zero`"
 msgstr ""
 
-#: src/features/desktop-app.md:46
+#: src/features/desktop-app.md:57
 msgid "Zoom the window"
 msgstr ""
 
-#: src/features/desktop-app.md:47
+#: src/features/desktop-app.md:58
 msgid "`ctrl+h`"
 msgstr ""
 
-#: src/features/desktop-app.md:47 src/features/seeker.md:15
+#: src/features/desktop-app.md:58 src/features/seeker.md:15
 #, fuzzy
 msgid "Help"
 msgstr "`-Help`"
 
-#: src/features/desktop-app.md:48
+#: src/features/desktop-app.md:59
 msgid "`ctrl+shift+u`"
 msgstr ""
 
-#: src/features/desktop-app.md:48
+#: src/features/desktop-app.md:59
 msgid "Usage: tokens, cost and context"
 msgstr ""
 
-#: src/features/desktop-app.md:50
+#: src/features/desktop-app.md:60
+msgid "`cmd/ctrl+1..9`"
+msgstr "`cmd/ctrl+1..9`"
+
+#: src/features/desktop-app.md:60
+msgid ""
+"Jump to the nth topic; topics win over sessions, digit 0 opens the tenth"
+msgstr "Прыжок к n-му топику; топики важнее сессий, цифра 0 открывает десятый"
+
+#: src/features/desktop-app.md:62
 msgid ""
 "Bare letters belong to the rail's find field once it is focused, which is "
 "why rename, topics and close-topic stay terminal-only: a typed name cannot "
 "double as a command. The row menu carries those actions in the window."
 msgstr ""
 
-#: src/features/desktop-app.md:52
+#: src/features/desktop-app.md:64
+msgid "The window follows config.toml live"
+msgstr "Окно читает config.toml на лету"
+
+#: src/features/desktop-app.md:66
+msgid ""
+"From v0.6.1 the window hot-reloads `config.toml` instead of needing a "
+"restart. One reload pass serves both front ends, so a value saved in the "
+"settings card is read by the terminal on its next boot and a value edited by "
+"hand is picked up by the window in place."
+msgstr "С v0.6.1 окно горячо перечитывает `config.toml` вместо перезапуска. Один проход перезагрузки обслуживает оба фронтенда: значение, сохранённое в карточке настроек, терминал прочитает при следующем запуске, а правленное вручную окно подхватит на месте."
+
+#: src/features/desktop-app.md:68
 msgid "Settings without a text editor"
 msgstr ""
 
-#: src/features/desktop-app.md:54
+#: src/features/desktop-app.md:70
 msgid ""
 "`ctrl+,` opens one card over the conversation, and every row writes through "
 "the same validated config path the terminal uses, so a value saved in the "
 "window is a value the terminal reads on its next boot."
 msgstr ""
 
-#: src/features/desktop-app.md:56
+#: src/features/desktop-app.md:72
 msgid ""
 "The card covers the agent's approval policy, completion and failure "
 "notifications, redaction for groups and direct messages, lazy tool loading, "
@@ -15807,7 +15986,7 @@ msgid ""
 "keeping it masked on screen."
 msgstr ""
 
-#: src/features/desktop-app.md:60
+#: src/features/desktop-app.md:76
 msgid ""
 "`alt+p` opens the projects screen. Projects and sessions are cards, and the "
 "selection is what an action applies to: assigning, moving or clearing runs "
@@ -15817,28 +15996,28 @@ msgid ""
 "lists."
 msgstr ""
 
-#: src/features/desktop-app.md:62 src/features/seeker.md:37
+#: src/features/desktop-app.md:78 src/features/seeker.md:41
 #: src/features/message-actions.md:28 src/features/mission-control.md:116
 msgid "Related"
 msgstr ""
 
-#: src/features/desktop-app.md:64
+#: src/features/desktop-app.md:80
 msgid ""
 "[Themes](./themes.md) for the four window palettes, the font row and "
 "transparency"
 msgstr ""
 
-#: src/features/desktop-app.md:65
+#: src/features/desktop-app.md:81
 msgid "[Seeker](./seeker.md) for what the card searches"
 msgstr ""
 
-#: src/features/desktop-app.md:66
+#: src/features/desktop-app.md:82
 msgid ""
 "[Message actions](./message-actions.md) for editing, reacting, replying and "
 "forwarding a row"
 msgstr ""
 
-#: src/features/desktop-app.md:67
+#: src/features/desktop-app.md:83
 msgid "[Split Panes](./split-panes.md) for the pane layout both apps share"
 msgstr ""
 
@@ -16668,10 +16847,23 @@ msgid ""
 msgstr ""
 
 #: src/features/seeker.md:31
+msgid "The recording orb is liquid glass"
+msgstr "Сфера записи это жидкое стекло"
+
+#: src/features/seeker.md:33
+msgid ""
+"From v0.6.1, when Seeker carries a voice recording, its orb is rendered by a "
+"procedural glass shader: depth, rim and horizon layers, animated by the "
+"voice wave itself. Nothing is a texture. It is also a calculator: type a sum "
+"into Seeker and it evaluates it, with the answer printed above every row and "
+"copy available on both surfaces."
+msgstr "С v0.6.1, когда Seeker несёт голосовую запись, его сфера рисуется процедурным стеклянным шейдером: слои глубины, ободка и горизонта, анимированные самой голосовой волной. Ничего не текстура. Это ещё и калькулятор: введите сумму в Seeker, и он её вычислит, с ответом над каждой строкой и копированием на обеих поверхностях."
+
+#: src/features/seeker.md:35
 msgid "The docs index"
 msgstr ""
 
-#: src/features/seeker.md:33
+#: src/features/seeker.md:37
 msgid ""
 "The documentation rows are not a hand-picked sample. The index is the site's "
 "own table of contents, generated from the published sitemap by `scripts/gen-"
@@ -16679,22 +16871,22 @@ msgid ""
 "row fails the suite instead of quietly missing from the card."
 msgstr ""
 
-#: src/features/seeker.md:35
+#: src/features/seeker.md:39
 msgid ""
 "The case studies are deliberately left out. With them indexed, the word "
 "`telegram` armed a story above the setup page that answers the question, and "
 "a search that lands you on an anecdote is worse than no result."
 msgstr ""
 
-#: src/features/seeker.md:39
+#: src/features/seeker.md:43
 msgid "[Desktop app](./desktop-app.md) for the window's own chords"
 msgstr ""
 
-#: src/features/seeker.md:40
+#: src/features/seeker.md:44
 msgid "[Sessions](./sessions.md) for the rail the conversation rows come from"
 msgstr ""
 
-#: src/features/seeker.md:41
+#: src/features/seeker.md:45
 msgid "[Skills System](./skills.md) for what the skill rows point at"
 msgstr ""
 
@@ -19127,72 +19319,93 @@ msgstr ""
 msgid "**`tasks/cancel`**: Cancel a running task."
 msgstr ""
 
+#: src/features/a2a.md:43
+msgid ""
+"**`tasks/list`**: List tasks, active or settled, so a peer can see what it "
+"is carrying (v0.6.1)."
+msgstr "**`tasks/list`**: перечисляет задачи, активные и завершённые, чтобы peer видел, что он несёт (v0.6.1)."
+
 #: src/features/a2a.md:44
+msgid "**`session/list`**: List the agent's sessions (v0.6.1)."
+msgstr "**`session/list`**: перечисляет сессии агента (v0.6.1)."
+
+#: src/features/a2a.md:45
+msgid "**`session/transcript`**: Read a session's transcript (v0.6.1)."
+msgstr "**`session/transcript`**: читает транскрипт сессии (v0.6.1)."
+
+#: src/features/a2a.md:47
 msgid "Active tasks are persisted to the database and restored on restart."
 msgstr ""
 
-#: src/features/a2a.md:46
+#: src/features/a2a.md:49
+msgid ""
+"A resend that carries the same `messageId` answers with the first task "
+"instead of minting a second one, so a retried delivery cannot double-run the "
+"work."
+msgstr "Повторная доставка с тем же `messageId` отвечает первой задачей вместо создания второй, чтобы повторённая попытка не могла выполнить работу дважды."
+
+#: src/features/a2a.md:51
 msgid "The `a2a_send` Tool"
 msgstr ""
 
-#: src/features/a2a.md:48
+#: src/features/a2a.md:53
 msgid ""
 "The agent has a built-in `a2a_send` tool that lets it proactively "
 "communicate with remote A2A agents. This enables true bidirectional agent-to-"
 "agent communication."
 msgstr ""
 
-#: src/features/a2a.md:50
+#: src/features/a2a.md:55
 msgid "**Actions:**"
 msgstr ""
 
-#: src/features/a2a.md:54
+#: src/features/a2a.md:59
 msgid "`discover`"
 msgstr ""
 
-#: src/features/a2a.md:54
+#: src/features/a2a.md:59
 msgid "Fetch a remote agent's Agent Card to see its capabilities and skills"
 msgstr ""
 
-#: src/features/a2a.md:55
+#: src/features/a2a.md:60
 msgid "Send a task to a remote agent and wait for the result"
 msgstr ""
 
-#: src/features/a2a.md:56
+#: src/features/a2a.md:61
 msgid "`get`"
 msgstr ""
 
-#: src/features/a2a.md:56
+#: src/features/a2a.md:61
 msgid "Poll a task by ID on a remote agent"
 msgstr ""
 
-#: src/features/a2a.md:57
+#: src/features/a2a.md:62
 msgid "`cancel`"
 msgstr ""
 
-#: src/features/a2a.md:57
+#: src/features/a2a.md:62
 msgid "Cancel a running task on a remote agent"
 msgstr ""
 
-#: src/features/a2a.md:59
+#: src/features/a2a.md:64
 msgid ""
 "The agent can use this tool autonomously: for example, delegating subtasks "
 "to a specialized remote agent."
 msgstr ""
 
-#: src/features/a2a.md:61
+#: src/features/a2a.md:66
 msgid "Connecting Two Agents"
 msgstr ""
 
-#: src/features/a2a.md:63
+#: src/features/a2a.md:68
 msgid "Example: VPS + Local Machine"
 msgstr ""
 
-#: src/features/a2a.md:65
+#: src/features/a2a.md:70
 msgid "**On VPS** (`~/.opencrabs/config.toml`):"
 msgstr ""
 
-#: src/features/a2a.md:66
+#: src/features/a2a.md:71
 msgid ""
 "```toml\n"
 "[a2a]\n"
@@ -19203,11 +19416,11 @@ msgid ""
 "```"
 msgstr ""
 
-#: src/features/a2a.md:74
+#: src/features/a2a.md:79
 msgid "**On local machine** (`~/.opencrabs/config.toml`):"
 msgstr ""
 
-#: src/features/a2a.md:75
+#: src/features/a2a.md:80
 msgid ""
 "```toml\n"
 "[a2a]\n"
@@ -19217,52 +19430,66 @@ msgid ""
 "```"
 msgstr ""
 
-#: src/features/a2a.md:82
+#: src/features/a2a.md:87
 msgid "Connectivity Options"
 msgstr ""
 
-#: src/features/a2a.md:84
+#: src/features/a2a.md:89
 msgid "**SSH tunnel** (recommended): No ports to open, encrypted:"
 msgstr ""
 
-#: src/features/a2a.md:86
+#: src/features/a2a.md:91
 msgid "# From local machine, tunnel VPS A2A to localhost:18791\n"
 msgstr ""
 
-#: src/features/a2a.md:89
+#: src/features/a2a.md:94
 msgid "Local agent talks to `http://127.0.0.1:18791/a2a/v1`"
 msgstr ""
 
-#: src/features/a2a.md:91
+#: src/features/a2a.md:96
 msgid ""
 "**Direct**: Open port 18790 on VPS firewall. Simple but exposes the port. "
 "Always use `api_key` with this approach."
 msgstr ""
 
-#: src/features/a2a.md:93
+#: src/features/a2a.md:98
 msgid ""
 "**Reverse proxy**: Nginx/Caddy on VPS with TLS + Bearer auth via `api_key`."
 msgstr ""
 
-#: src/features/a2a.md:95 src/features/mission-control.md:91
+#: src/features/a2a.md:100
+#
+msgid "Pairing sessions"
+msgstr "Сессии сопряжения"
+
+#: src/features/a2a.md:102
+msgid ""
+"From v0.6.1 a peer can hand over a pairing code, and `opencrabs connect` "
+"turns it into a session that lives for a bounded time instead of forever. "
+"The default is 30 days; `--ttl 1h` mints a guest-style session for an hour. "
+"The same flag exists so a demo, a hand-off or a shared debugging window "
+"never leaves a permanent credential behind."
+msgstr "С v0.6.1 peer может передать код сопряжения, и `opencrabs connect` превращает его в сессию, которая живёт ограниченное время вместо вечности. По умолчанию 30 дней; `--ttl 1h` создаёт гостевую сессию на час. Флаг существует, чтобы демо, передача или общее окно отладки никогда не оставляли после себя постоянную credential."
+
+#: src/features/a2a.md:104 src/features/mission-control.md:91
 #: src/features/goal.md:24 src/features/document-generation.md:47
 #: src/development/testing.md:474
 msgid "Examples"
 msgstr ""
 
-#: src/features/a2a.md:98
+#: src/features/a2a.md:107
 msgid "# Discover the agent\n"
 msgstr ""
 
-#: src/features/a2a.md:100
+#: src/features/a2a.md:109
 msgid "# Send a message (with Bearer auth)\n"
 msgstr ""
 
-#: src/features/a2a.md:149
+#: src/features/a2a.md:158
 msgid "Session Resume and Profile Addressing (v0.3.83)"
 msgstr ""
 
-#: src/features/a2a.md:151
+#: src/features/a2a.md:160
 msgid ""
 "A2A sessions **resume by context id** (#1159): a reconnecting client "
 "restores the session bound to its context instead of starting cold. The "
@@ -19271,11 +19498,11 @@ msgid ""
 "remote peers (#1160, #1161)."
 msgstr ""
 
-#: src/features/a2a.md:153
+#: src/features/a2a.md:162
 msgid "Bee Colony Debate"
 msgstr ""
 
-#: src/features/a2a.md:155
+#: src/features/a2a.md:164
 msgid ""
 "Multi-agent structured debate via confidence-weighted voting (based on "
 "[ReConcile, ACL 2024](https://arxiv.org/abs/2309.13007)). Multiple \"bee\" "
@@ -19283,23 +19510,23 @@ msgid ""
 "then converge on a consensus answer."
 msgstr ""
 
-#: src/features/a2a.md:159
+#: src/features/a2a.md:168
 msgid "**Loopback only** by default: binds to `127.0.0.1`"
 msgstr ""
 
-#: src/features/a2a.md:160
+#: src/features/a2a.md:169
 msgid ""
 "**Bearer auth**: set `api_key` to require `Authorization: Bearer <key>` on "
 "all JSON-RPC requests"
 msgstr ""
 
-#: src/features/a2a.md:161
+#: src/features/a2a.md:170
 msgid ""
 "**CORS locked down**: no cross-origin requests unless `allowed_origins` is "
 "set"
 msgstr ""
 
-#: src/features/a2a.md:162
+#: src/features/a2a.md:171
 msgid ""
 "For public exposure, use a reverse proxy with TLS + the `api_key` Bearer auth"
 msgstr ""
