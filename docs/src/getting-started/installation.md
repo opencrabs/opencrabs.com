@@ -1,6 +1,25 @@
 # Installation
 
-Five ways to get OpenCrabs running.
+Five ways to get OpenCrabs running. Every install gives you two apps over the same agent: `opencrabs`, the terminal app, and `opencrabs-gui`, the desktop app, a native window with the same brain, sessions and config. See [Desktop App](../features/desktop-app.md) for what the window does.
+
+## Desktop app requirements
+
+The terminal app has no display needs. The desktop app draws a real window, so on Linux it needs a few extra system libraries the terminal never touches:
+
+| Package | Why |
+|---|---|
+| `libxkbcommon0` + `libxkbcommon-x11-0` | Keyboard input over X11 |
+| `libxcb1` | X11 connection |
+| `libvulkan1` + `mesa-vulkan-drivers` | Rendering. Without a GPU driver the Mesa software renderer (lavapipe) covers it |
+| `libwayland-client0` | Wayland sessions |
+
+On Ubuntu/Debian:
+
+```bash
+sudo apt install -y libxkbcommon0 libxkbcommon-x11-0 libxcb1 libvulkan1 mesa-vulkan-drivers libwayland-client0
+```
+
+macOS (11+) and Windows need nothing beyond what the terminal app already needs: the desktop app links the platform frameworks and ships the MSVC runtime DLLs beside it.
 
 ## Quick install (Linux and macOS)
 
@@ -58,16 +77,16 @@ Grab a pre-built binary from [GitHub Releases](https://github.com/opencrabs/open
 
 ### Linux (amd64)
 
-One line on purpose: a pasted block whose `TAG=` assignment runs alone, or whose trailing newline fires the binary before the download finishes, is the most common way this install fails. Every step here is chained with `&&`, and it ends by proving the command resolves.
+One line on purpose: a pasted block whose `TAG=` assignment runs alone, or whose trailing newline fires the binary before the download finishes, is the most common way this install fails. Every step here is chained with `&&`, and it ends by proving the command resolves. It installs both clients (`opencrabs` and `opencrabs-gui`) plus the `.desktop` entries; add the [desktop app libraries](#desktop-app-requirements) before launching the window:
 
 ```bash
-sudo apt update && sudo apt install -y curl jq libgomp1 && TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) && D=$(mktemp -d) && curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-amd64.tar.gz" | tar xz -C "$D" && sudo install -m 755 "$D/opencrabs" "$D/rtk" /usr/local/bin/ && command -v opencrabs && opencrabs --version
+sudo apt update && sudo apt install -y curl jq libgomp1 && TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) && D=$(mktemp -d) && curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-amd64.tar.gz" | tar xz -C "$D" && sudo install -m 755 "$D/opencrabs" "$D/opencrabs-gui" "$D/rtk" /usr/local/bin/ && command -v opencrabs && opencrabs --version
 ```
 
 ### Linux (arm64)
 
 ```bash
-sudo apt update && sudo apt install -y curl jq libgomp1 && TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) && D=$(mktemp -d) && curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-arm64.tar.gz" | tar xz -C "$D" && sudo install -m 755 "$D/opencrabs" "$D/rtk" /usr/local/bin/ && command -v opencrabs && opencrabs --version
+sudo apt update && sudo apt install -y curl jq libgomp1 && TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) && D=$(mktemp -d) && curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-arm64.tar.gz" | tar xz -C "$D" && sudo install -m 755 "$D/opencrabs" "$D/opencrabs-gui" "$D/rtk" /usr/local/bin/ && command -v opencrabs && opencrabs --version
 ```
 
 ### macOS (arm64 / Apple Silicon)
