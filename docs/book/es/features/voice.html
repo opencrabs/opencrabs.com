@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-df5caae6.js";
+            window.path_to_searchindex_js = "../searchindex-e9e02e4e.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-19af8cf7.js"></script>
@@ -272,11 +272,13 @@ api_key = "your-groq-key"       # From console.groq.com
 <tr><td><strong>OpenAI</strong></td><td><code>gpt-4o-mini-tts</code></td><td>Per-character pricing</td><td>alloy, echo, fable, onyx, nova, shimmer</td><td>API key in <code>keys.toml</code></td></tr>
 <tr><td><strong>OpenAI-compatible</strong></td><td>Any <code>/v1/audio/speech</code> endpoint</td><td>Varies</td><td>Varies by server</td><td><code>tts_base_url</code> + <code>tts_model</code> + <code>tts_voice</code> + API key</td></tr>
 <tr><td><strong>Voicebox</strong></td><td>Self-hosted async <code>POST /generate</code></td><td>Free</td><td>Configurable profiles</td><td><code>voicebox_tts_enabled=true</code> + <code>voicebox_tts_base_url</code> + <code>voicebox_tts_profile_id</code></td></tr>
-<tr><td><strong>Local</strong></td><td>Piper (on-device)</td><td>Free</td><td>6 voices</td><td>Auto-downloads model</td></tr>
+<tr><td><strong>Local</strong></td><td>Piper or Kokoro-82M (on-device)</td><td>Free</td><td>6 + 54 voices</td><td>Auto-downloads model</td></tr>
 </tbody>
 </table>
 </div>
-<h3 id="local-tts-voices-piper"><a class="header" href="#local-tts-voices-piper">Local TTS Voices (Piper)</a></h3>
+<h3 id="local-tts-engines"><a class="header" href="#local-tts-engines">Local TTS Engines</a></h3>
+<p>Two engines ship behind <code>local-tts</code>. Pick one with the <code>engine</code> field in <code>[providers.tts.local]</code>; leaving <code>engine</code> unset keeps Piper, so every existing config keeps its meaning.</p>
+<p><strong>Piper</strong> is the default. Six English voices, two locales, runs on practically anything:</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -293,12 +295,33 @@ api_key = "your-groq-key"       # From console.groq.com
 </table>
 </div>
 <p>Models auto-download from HuggingFace to <code>~/.local/share/opencrabs/models/piper/</code>. A Python venv is created automatically for the Piper runtime.</p>
+<p><strong>Kokoro-82M</strong> is the second engine, an 82 million parameter Apache 2.0 model that runs on CPU through ONNX Runtime. It ships 54 voices across nine languages, including Portuguese, Spanish, French, Italian, Hindi and Japanese, where Piper has no coverage at all:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Language</th><th>Voices</th></tr>
+</thead>
+<tbody>
+<tr><td>US English</td><td>20</td></tr>
+<tr><td>UK English</td><td>8</td></tr>
+<tr><td>Japanese</td><td>5</td></tr>
+<tr><td>Mandarin</td><td>8</td></tr>
+<tr><td>Spanish</td><td>3</td></tr>
+<tr><td>French</td><td>1</td></tr>
+<tr><td>Hindi</td><td>4</td></tr>
+<tr><td>Italian</td><td>2</td></tr>
+<tr><td>Brazilian Portuguese</td><td>3</td></tr>
+</tbody>
+</table>
+</div>
+<p>Kokoro gets its own Python venv (<code>kokoro-onnx</code> + <code>soundfile</code>, no system <code>espeak-ng</code> needed: the <code>espeakng-loader</code> wheel carries the data) and its own model directory under <code>models/kokoro/</code>, so an existing Piper install is not touched. Downloads are the quantised model <code>kokoro-v1.0.int8.onnx</code> (114 MB) plus the shared voices file <code>voices-v1.0.bin</code> (28 MB), about 142 MB total. Audio comes out at 24 kHz and goes through the same resample and OGG/Opus encode path as Piper. Chinese voices are not in the first cut: they need a separate model file and vocabulary.</p>
 <h3 id="configuration-1"><a class="header" href="#configuration-1">Configuration</a></h3>
 <pre><code class="language-toml"># config.toml
 [voice]
 tts_enabled = true
 tts_mode = "local"              # "api" or "local"
-local_tts_voice = "ryan"        # ryan, amy, lessac, kristin, joe, cori
+local_tts_engine = "kokoro"     # "piper" (default) or "kokoro"
+local_tts_voice = "af_heart"    # Piper: ryan, amy, lessac, kristin, joe, cori. Kokoro: see the picker
 </code></pre>
 <p>For API mode:</p>
 <pre><code class="language-toml"># config.toml
@@ -328,7 +351,8 @@ tts_enabled = true
 tts_mode = "openai"               # "openai", "openai_compatible", "voicebox", "local"
 tts_voice = "echo"                # OpenAI TTS voice name
 tts_model = "gpt-4o-mini-tts"     # OpenAI TTS model
-local_tts_voice = "ryan"          # Local mode: Piper voice
+local_tts_engine = "kokoro"       # "piper" (default) or "kokoro"
+local_tts_voice = "af_heart"      # Local mode: Piper voice, or a Kokoro voice when engine is kokoro
 tts_base_url = "https://..."      # OpenAI-compatible TTS endpoint
 tts_model = "tts-1"               # OpenAI-compatible TTS model
 voicebox_tts_enabled = false
@@ -362,7 +386,7 @@ api_key = "your-api-key"
 <li>Audio is decoded (OGG/Opus or WAV)</li>
 <li>Transcribed via STT (local whisper.cpp or Groq API)</li>
 <li>Agent processes the text and generates a response</li>
-<li>Response is converted to speech via TTS (local Piper or OpenAI API)</li>
+<li>Response is converted to speech via TTS (local Piper/Kokoro or OpenAI API)</li>
 <li>Audio is encoded as OGG/Opus and sent back as a voice message</li>
 </ol>
 <p>Local mode handles everything on-device: no API calls, no cost, no data leaves your machine.</p>
@@ -375,6 +399,7 @@ api_key = "your-api-key"
 <tbody>
 <tr><td>Local STT (rwhisper)</td><td>AVX2 (Haswell 2013+)</td><td>Metal GPU on macOS Apple Silicon</td></tr>
 <tr><td>Local TTS (Piper)</td><td>No restrictions</td><td>Tested on 2007 iMac: works on any x86/ARM</td></tr>
+<tr><td>Local TTS (Kokoro-82M)</td><td>ONNX Runtime (CPU)</td><td>Python 3.10 to 3.13 with <code>venv</code>; same probe Piper already uses</td></tr>
 <tr><td>Local embeddings</td><td>AVX (Sandy Bridge 2011+)</td><td>Falls back to FTS-only search</td></tr>
 </tbody>
 </table>
@@ -384,7 +409,7 @@ api_key = "your-api-key"
 <p>Voice features are enabled by default. To build without them (smaller binary):</p>
 <pre><code class="language-bash">cargo build --release --no-default-features --features telegram,whatsapp,discord,slack,trello
 </code></pre>
-<p>Feature flags: <code>local-stt</code> (whisper.cpp), <code>local-tts</code> (Piper).</p>
+<p>Feature flags: <code>local-stt</code> (whisper.cpp), <code>local-tts</code> (Piper, Kokoro-82M).</p>
 <h2 id="voice-dialog-key-handling-v0381"><a class="header" href="#voice-dialog-key-handling-v0381">Voice Dialog Key Handling (v0.3.81)</a></h2>
 <p>The voice settings dialog no longer <strong>hides stored API keys</strong> behind placeholder text or <strong>overwrites them</strong> when you save unrelated changes (#1039). What is in <code>keys.toml</code> stays there unless you explicitly replace it.</p>
 

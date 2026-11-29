@@ -61,7 +61,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-b402c11c.js";
+            window.path_to_searchindex_js = "searchindex-676c8af4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-62414bb6.js"></script>
@@ -806,7 +806,26 @@ cargo install opencrabs --locked
 <p>Found a bug or want a feature? Open an issue on <a href="https://github.com/opencrabs/opencrabs/issues">GitHub</a>.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
-<p>Five ways to get OpenCrabs running.</p>
+<p>Five ways to get OpenCrabs running. Every install gives you two apps over the same agent: <code>opencrabs</code>, the terminal app, and <code>opencrabs-gui</code>, the desktop app, a native window with the same brain, sessions and config. See <a href="#the-desktop-app">Desktop App</a> for what the window does.</p>
+<h2 id="desktop-app-requirements"><a class="header" href="#desktop-app-requirements">Desktop app requirements</a></h2>
+<p>The terminal app has no display needs. The desktop app draws a real window, so on Linux it needs a few extra system libraries the terminal never touches:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Package</th><th>Why</th></tr>
+</thead>
+<tbody>
+<tr><td><code>libxkbcommon0</code> + <code>libxkbcommon-x11-0</code></td><td>Keyboard input over X11</td></tr>
+<tr><td><code>libxcb1</code></td><td>X11 connection</td></tr>
+<tr><td><code>libvulkan1</code> + <code>mesa-vulkan-drivers</code></td><td>Rendering. Without a GPU driver the Mesa software renderer (lavapipe) covers it</td></tr>
+<tr><td><code>libwayland-client0</code></td><td>Wayland sessions</td></tr>
+</tbody>
+</table>
+</div>
+<p>On Ubuntu/Debian:</p>
+<pre><code class="language-bash">sudo apt install -y libxkbcommon0 libxkbcommon-x11-0 libxcb1 libvulkan1 mesa-vulkan-drivers libwayland-client0
+</code></pre>
+<p>macOS (11+) and Windows need nothing beyond what the terminal app already needs: the desktop app links the platform frameworks and ships the MSVC runtime DLLs beside it.</p>
 <h2 id="quick-install-linux-and-macos"><a class="header" href="#quick-install-linux-and-macos">Quick install (Linux and macOS)</a></h2>
 <p>The fastest path. One command resolves the latest release, checks your platform, verifies the download against the published <code>SHA256SUMS</code>, installs <code>opencrabs</code> and the <code>rtk</code> helper, and installs the system libraries the Linux build needs.</p>
 <pre><code class="language-bash">curl -fsSL https://opencrabs.com/install.sh | bash
@@ -846,11 +865,11 @@ cargo install opencrabs --locked
 <h2 id="option-2-download-binary-all-platforms"><a class="header" href="#option-2-download-binary-all-platforms">Option 2: Download Binary (all platforms)</a></h2>
 <p>Grab a pre-built binary from <a href="https://github.com/opencrabs/opencrabs/releases">GitHub Releases</a>.</p>
 <h3 id="linux-amd64"><a class="header" href="#linux-amd64">Linux (amd64)</a></h3>
-<p>One line on purpose: a pasted block whose <code>TAG=</code> assignment runs alone, or whose trailing newline fires the binary before the download finishes, is the most common way this install fails. Every step here is chained with <code>&amp;&amp;</code>, and it ends by proving the command resolves.</p>
-<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y curl jq libgomp1 &amp;&amp; TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) &amp;&amp; D=$(mktemp -d) &amp;&amp; curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-amd64.tar.gz" | tar xz -C "$D" &amp;&amp; sudo install -m 755 "$D/opencrabs" "$D/rtk" /usr/local/bin/ &amp;&amp; command -v opencrabs &amp;&amp; opencrabs --version
+<p>One line on purpose: a pasted block whose <code>TAG=</code> assignment runs alone, or whose trailing newline fires the binary before the download finishes, is the most common way this install fails. Every step here is chained with <code>&amp;&amp;</code>, and it ends by proving the command resolves. It installs both clients (<code>opencrabs</code> and <code>opencrabs-gui</code>) plus the <code>.desktop</code> entries; add the <a href="#desktop-app-requirements">desktop app libraries</a> before launching the window:</p>
+<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y curl jq libgomp1 &amp;&amp; TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) &amp;&amp; D=$(mktemp -d) &amp;&amp; curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-amd64.tar.gz" | tar xz -C "$D" &amp;&amp; sudo install -m 755 "$D/opencrabs" "$D/opencrabs-gui" "$D/rtk" /usr/local/bin/ &amp;&amp; command -v opencrabs &amp;&amp; opencrabs --version
 </code></pre>
 <h3 id="linux-arm64"><a class="header" href="#linux-arm64">Linux (arm64)</a></h3>
-<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y curl jq libgomp1 &amp;&amp; TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) &amp;&amp; D=$(mktemp -d) &amp;&amp; curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-arm64.tar.gz" | tar xz -C "$D" &amp;&amp; sudo install -m 755 "$D/opencrabs" "$D/rtk" /usr/local/bin/ &amp;&amp; command -v opencrabs &amp;&amp; opencrabs --version
+<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y curl jq libgomp1 &amp;&amp; TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) &amp;&amp; D=$(mktemp -d) &amp;&amp; curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-arm64.tar.gz" | tar xz -C "$D" &amp;&amp; sudo install -m 755 "$D/opencrabs" "$D/opencrabs-gui" "$D/rtk" /usr/local/bin/ &amp;&amp; command -v opencrabs &amp;&amp; opencrabs --version
 </code></pre>
 <h3 id="macos-arm64--apple-silicon"><a class="header" href="#macos-arm64--apple-silicon">macOS (arm64 / Apple Silicon)</a></h3>
 <p>The macOS archive contains <code>OpenCrabs.app</code> and <code>OpenCrabs Desktop.app</code>, not a loose binary, because macOS only reads an app icon out of a bundle. So the manual route copies both bundles into <code>~/Applications</code> and links the CLI into <code>/usr/local/bin</code>:</p>
@@ -1082,7 +1101,7 @@ Register-ScheduledTask -TaskName "OpenCrabs" -Action $action -Trigger $trigger -
 <tr><td>5. Model</td><td>Arrow to your model, hit <code>Enter</code></td></tr>
 <tr><td>6. Channels</td><td>Arrow to <strong>Other</strong>, hit <code>Space</code> to select Telegram, hit <code>Enter</code>. Paste your bot token, follow the instructions to get your chat ID, hit <code>Enter</code>. Select mention mode, hit <code>Enter</code>. Once it says <strong>Connected</strong>, hit <code>Enter</code> again. Arrow down to <strong>Continue</strong>, hit <code>Enter</code></td></tr>
 <tr><td>7. STT</td><td>Select <strong>Local</strong>, hit <code>Enter</code>. Pick model size (e.g. tiny for speed), hit <code>Enter</code></td></tr>
-<tr><td>8. TTS</td><td>Select <strong>Local</strong> again, hit <code>Enter</code>. Pick a voice (e.g. Ryan), hit <code>Enter</code>. Wait for the model download, arrow down to <strong>Continue</strong>, hit <code>Enter</code></td></tr>
+<tr><td>8. TTS</td><td>Select <strong>Local</strong> again, hit <code>Enter</code>. Pick a voice from the picker (Piper voices first, then the Kokoro section: e.g. Ryan, or a Kokoro voice like Af Heart), hit <code>Enter</code>. Wait for the model download, arrow down to <strong>Continue</strong>, hit <code>Enter</code>. Picking a Kokoro voice sets <code>local_tts_engine = "kokoro"</code> and downloads its own model (~142 MB); picking a Piper voice keeps the default Piper setup</td></tr>
 <tr><td>9. Image</td><td>Hit <code>Space</code> to select Vision and Image Generation, hit <code>Enter</code>. Paste your Gemini API key, hit <code>Enter</code></td></tr>
 <tr><td>10. Daemon</td><td>Arrow to select whether to run as background daemon, hit <code>Enter</code></td></tr>
 <tr><td>11. Vibe Check</td><td>All checks should show ✅. Hit <code>Enter</code></td></tr>
@@ -1732,7 +1751,7 @@ fallback_chain = ["openai_compatible", "openai", "local"]
 </thead>
 <tbody>
 <tr><td><strong>STT</strong></td><td><code>voicebox</code>, <code>openai_compatible</code>, <code>groq</code>, <code>local</code> (aliases: <code>whisper</code>, <code>local_whisper</code>)</td></tr>
-<tr><td><strong>TTS</strong></td><td><code>voicebox</code>, <code>openai_compatible</code>, <code>openai</code>, <code>local</code> (aliases: <code>piper</code>, <code>local_piper</code>). <code>groq</code> is STT-only, the TTS chain rejects it</td></tr>
+<tr><td><strong>TTS</strong></td><td><code>voicebox</code>, <code>openai_compatible</code>, <code>openai</code>, <code>local</code> (aliases: <code>piper</code>, <code>local_piper</code>). <code>groq</code> is STT-only, the TTS chain rejects it. Within <code>local</code>, the <code>local_tts_engine</code> field picks Piper (default) or Kokoro-82M; see <a href="#voice-tts--stt">Voice</a></td></tr>
 </tbody>
 </table>
 </div>
@@ -2069,6 +2088,7 @@ chmod +x /path/to/opencrabs
 <tr><td>Local embeddings (memory search)</td><td>AVX (Sandy Bridge 2011+)</td><td>FTS-only keyword search (still works)</td></tr>
 <tr><td>Local STT (rwhisper/candle)</td><td>AVX2 (Haswell 2013+)</td><td>API mode (Groq Whisper) or disabled</td></tr>
 <tr><td>Local TTS (Piper)</td><td>None: tested on 2007 iMac</td><td>Works on any x86/ARM CPU</td></tr>
+<tr><td>Local TTS (Kokoro)</td><td>ONNX Runtime (CPU)</td><td>Python 3.10 to 3.13 with <code>venv</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -2295,6 +2315,7 @@ stt_enabled = false
 <ul>
 <li><strong>Python 3</strong> must be installed and in PATH</li>
 <li>Piper installs automatically in a venv at <code>~/.opencrabs/models/piper/venv/</code></li>
+<li>Kokoro installs its own separate venv via <code>kokoro-onnx</code> + <code>soundfile</code> (Python 3.10 to 3.13). No system <code>espeak-ng</code> is needed: the <code>espeakng-loader</code> wheel carries the data inside the venv. The model (~142 MB total: <code>kokoro-v1.0.int8.onnx</code> 114 MB + <code>voices-v1.0.bin</code> 28 MB) downloads to <code>~/.opencrabs/models/kokoro/</code></li>
 </ul>
 <h3 id="voices"><a class="header" href="#voices">Voices</a></h3>
 <div class="table-wrapper">
@@ -2369,7 +2390,7 @@ cargo build --release
 </thead>
 <tbody>
 <tr><td><code>local-stt</code></td><td>On</td><td>whisper.cpp for local speech-to-text</td></tr>
-<tr><td><code>local-tts</code></td><td>On</td><td>Piper for local text-to-speech</td></tr>
+<tr><td><code>local-tts</code></td><td>On</td><td>Piper (default) and Kokoro-82M for local text-to-speech</td></tr>
 <tr><td><code>telegram</code></td><td>On</td><td>Telegram channel</td></tr>
 <tr><td><code>whatsapp</code></td><td>On</td><td>WhatsApp channel</td></tr>
 <tr><td><code>discord</code></td><td>On</td><td>Discord channel</td></tr>
@@ -6653,11 +6674,13 @@ api_key = "your-groq-key"       # From console.groq.com
 <tr><td><strong>OpenAI</strong></td><td><code>gpt-4o-mini-tts</code></td><td>Per-character pricing</td><td>alloy, echo, fable, onyx, nova, shimmer</td><td>API key in <code>keys.toml</code></td></tr>
 <tr><td><strong>OpenAI-compatible</strong></td><td>Any <code>/v1/audio/speech</code> endpoint</td><td>Varies</td><td>Varies by server</td><td><code>tts_base_url</code> + <code>tts_model</code> + <code>tts_voice</code> + API key</td></tr>
 <tr><td><strong>Voicebox</strong></td><td>Self-hosted async <code>POST /generate</code></td><td>Free</td><td>Configurable profiles</td><td><code>voicebox_tts_enabled=true</code> + <code>voicebox_tts_base_url</code> + <code>voicebox_tts_profile_id</code></td></tr>
-<tr><td><strong>Local</strong></td><td>Piper (on-device)</td><td>Free</td><td>6 voices</td><td>Auto-downloads model</td></tr>
+<tr><td><strong>Local</strong></td><td>Piper or Kokoro-82M (on-device)</td><td>Free</td><td>6 + 54 voices</td><td>Auto-downloads model</td></tr>
 </tbody>
 </table>
 </div>
-<h3 id="local-tts-voices-piper"><a class="header" href="#local-tts-voices-piper">Local TTS Voices (Piper)</a></h3>
+<h3 id="local-tts-engines"><a class="header" href="#local-tts-engines">Local TTS Engines</a></h3>
+<p>Two engines ship behind <code>local-tts</code>. Pick one with the <code>engine</code> field in <code>[providers.tts.local]</code>; leaving <code>engine</code> unset keeps Piper, so every existing config keeps its meaning.</p>
+<p><strong>Piper</strong> is the default. Six English voices, two locales, runs on practically anything:</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -6674,12 +6697,33 @@ api_key = "your-groq-key"       # From console.groq.com
 </table>
 </div>
 <p>Models auto-download from HuggingFace to <code>~/.local/share/opencrabs/models/piper/</code>. A Python venv is created automatically for the Piper runtime.</p>
+<p><strong>Kokoro-82M</strong> is the second engine, an 82 million parameter Apache 2.0 model that runs on CPU through ONNX Runtime. It ships 54 voices across nine languages, including Portuguese, Spanish, French, Italian, Hindi and Japanese, where Piper has no coverage at all:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Language</th><th>Voices</th></tr>
+</thead>
+<tbody>
+<tr><td>US English</td><td>20</td></tr>
+<tr><td>UK English</td><td>8</td></tr>
+<tr><td>Japanese</td><td>5</td></tr>
+<tr><td>Mandarin</td><td>8</td></tr>
+<tr><td>Spanish</td><td>3</td></tr>
+<tr><td>French</td><td>1</td></tr>
+<tr><td>Hindi</td><td>4</td></tr>
+<tr><td>Italian</td><td>2</td></tr>
+<tr><td>Brazilian Portuguese</td><td>3</td></tr>
+</tbody>
+</table>
+</div>
+<p>Kokoro gets its own Python venv (<code>kokoro-onnx</code> + <code>soundfile</code>, no system <code>espeak-ng</code> needed: the <code>espeakng-loader</code> wheel carries the data) and its own model directory under <code>models/kokoro/</code>, so an existing Piper install is not touched. Downloads are the quantised model <code>kokoro-v1.0.int8.onnx</code> (114 MB) plus the shared voices file <code>voices-v1.0.bin</code> (28 MB), about 142 MB total. Audio comes out at 24 kHz and goes through the same resample and OGG/Opus encode path as Piper. Chinese voices are not in the first cut: they need a separate model file and vocabulary.</p>
 <h3 id="configuration-1-1"><a class="header" href="#configuration-1-1">Configuration</a></h3>
 <pre><code class="language-toml"># config.toml
 [voice]
 tts_enabled = true
 tts_mode = "local"              # "api" or "local"
-local_tts_voice = "ryan"        # ryan, amy, lessac, kristin, joe, cori
+local_tts_engine = "kokoro"     # "piper" (default) or "kokoro"
+local_tts_voice = "af_heart"    # Piper: ryan, amy, lessac, kristin, joe, cori. Kokoro: see the picker
 </code></pre>
 <p>For API mode:</p>
 <pre><code class="language-toml"># config.toml
@@ -6709,7 +6753,8 @@ tts_enabled = true
 tts_mode = "openai"               # "openai", "openai_compatible", "voicebox", "local"
 tts_voice = "echo"                # OpenAI TTS voice name
 tts_model = "gpt-4o-mini-tts"     # OpenAI TTS model
-local_tts_voice = "ryan"          # Local mode: Piper voice
+local_tts_engine = "kokoro"       # "piper" (default) or "kokoro"
+local_tts_voice = "af_heart"      # Local mode: Piper voice, or a Kokoro voice when engine is kokoro
 tts_base_url = "https://..."      # OpenAI-compatible TTS endpoint
 tts_model = "tts-1"               # OpenAI-compatible TTS model
 voicebox_tts_enabled = false
@@ -6743,7 +6788,7 @@ api_key = "your-api-key"
 <li>Audio is decoded (OGG/Opus or WAV)</li>
 <li>Transcribed via STT (local whisper.cpp or Groq API)</li>
 <li>Agent processes the text and generates a response</li>
-<li>Response is converted to speech via TTS (local Piper or OpenAI API)</li>
+<li>Response is converted to speech via TTS (local Piper/Kokoro or OpenAI API)</li>
 <li>Audio is encoded as OGG/Opus and sent back as a voice message</li>
 </ol>
 <p>Local mode handles everything on-device: no API calls, no cost, no data leaves your machine.</p>
@@ -6756,6 +6801,7 @@ api_key = "your-api-key"
 <tbody>
 <tr><td>Local STT (rwhisper)</td><td>AVX2 (Haswell 2013+)</td><td>Metal GPU on macOS Apple Silicon</td></tr>
 <tr><td>Local TTS (Piper)</td><td>No restrictions</td><td>Tested on 2007 iMac: works on any x86/ARM</td></tr>
+<tr><td>Local TTS (Kokoro-82M)</td><td>ONNX Runtime (CPU)</td><td>Python 3.10 to 3.13 with <code>venv</code>; same probe Piper already uses</td></tr>
 <tr><td>Local embeddings</td><td>AVX (Sandy Bridge 2011+)</td><td>Falls back to FTS-only search</td></tr>
 </tbody>
 </table>
@@ -6765,7 +6811,7 @@ api_key = "your-api-key"
 <p>Voice features are enabled by default. To build without them (smaller binary):</p>
 <pre><code class="language-bash">cargo build --release --no-default-features --features telegram,whatsapp,discord,slack,trello
 </code></pre>
-<p>Feature flags: <code>local-stt</code> (whisper.cpp), <code>local-tts</code> (Piper).</p>
+<p>Feature flags: <code>local-stt</code> (whisper.cpp), <code>local-tts</code> (Piper, Kokoro-82M).</p>
 <h2 id="voice-dialog-key-handling-v0381"><a class="header" href="#voice-dialog-key-handling-v0381">Voice Dialog Key Handling (v0.3.81)</a></h2>
 <p>The voice settings dialog no longer <strong>hides stored API keys</strong> behind placeholder text or <strong>overwrites them</strong> when you save unrelated changes (#1039). What is in <code>keys.toml</code> stays there unless you explicitly replace it.</p>
 <div style="break-before: page; page-break-before: always;"></div>

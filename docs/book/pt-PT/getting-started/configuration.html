@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-9148298b.js";
+            window.path_to_searchindex_js = "../searchindex-65cfd95b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-dfd972fb.js"></script>
@@ -684,7 +684,7 @@ fallback_chain = ["openai_compatible", "openai", "local"]
 </thead>
 <tbody>
 <tr><td><strong>STT</strong></td><td><code>voicebox</code>, <code>openai_compatible</code>, <code>groq</code>, <code>local</code> (aliases: <code>whisper</code>, <code>local_whisper</code>)</td></tr>
-<tr><td><strong>TTS</strong></td><td><code>voicebox</code>, <code>openai_compatible</code>, <code>openai</code>, <code>local</code> (aliases: <code>piper</code>, <code>local_piper</code>). <code>groq</code> is STT-only, the TTS chain rejects it</td></tr>
+<tr><td><strong>TTS</strong></td><td><code>voicebox</code>, <code>openai_compatible</code>, <code>openai</code>, <code>local</code> (aliases: <code>piper</code>, <code>local_piper</code>). <code>groq</code> is STT-only, the TTS chain rejects it. Within <code>local</code>, the <code>local_tts_engine</code> field picks Piper (default) or Kokoro-82M; see <a href="../features/voice.html">Voice</a></td></tr>
 </tbody>
 </table>
 </div>

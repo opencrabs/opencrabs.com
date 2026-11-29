@@ -10,7 +10,7 @@
         <!-- ============ Default: site-wide SEO ============ -->
         <meta property="og:type" content="website" />
         <meta property="og:title" content="Installation - OpenCrabs" />
-        <meta property="og:description" content="Five ways to get OpenCrabs running." />
+        <meta property="og:description" content="Five ways to get OpenCrabs running. Every install gives you two apps over the same agent: opencrabs , the terminal app, and opencrabs-gui , the desktop app, a native window with the same brain..." />
             <meta property="og:image" content="https://docs.opencrabs.com/og/getting-started/installation.jpg" />
             <meta property="og:image:width" content="1200" />
             <meta property="og:image:height" content="630" />
@@ -19,7 +19,7 @@
         <!-- Twitter Card -->
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Installation - OpenCrabs" />
-        <meta name="twitter:description" content="Five ways to get OpenCrabs running." />
+        <meta name="twitter:description" content="Five ways to get OpenCrabs running. Every install gives you two apps over the same agent: opencrabs , the terminal app, and opencrabs-gui , the desktop app, a native window with the same brain..." />
             <meta name="twitter:image" content="https://docs.opencrabs.com/og/getting-started/installation.jpg" />
         
         <!-- SEO -->
@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-b402c11c.js";
+            window.path_to_searchindex_js = "../searchindex-676c8af4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-62414bb6.js"></script>
@@ -216,7 +216,26 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
-<p>Five ways to get OpenCrabs running.</p>
+<p>Five ways to get OpenCrabs running. Every install gives you two apps over the same agent: <code>opencrabs</code>, the terminal app, and <code>opencrabs-gui</code>, the desktop app, a native window with the same brain, sessions and config. See <a href="../features/desktop-app.html">Desktop App</a> for what the window does.</p>
+<h2 id="desktop-app-requirements"><a class="header" href="#desktop-app-requirements">Desktop app requirements</a></h2>
+<p>The terminal app has no display needs. The desktop app draws a real window, so on Linux it needs a few extra system libraries the terminal never touches:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Package</th><th>Why</th></tr>
+</thead>
+<tbody>
+<tr><td><code>libxkbcommon0</code> + <code>libxkbcommon-x11-0</code></td><td>Keyboard input over X11</td></tr>
+<tr><td><code>libxcb1</code></td><td>X11 connection</td></tr>
+<tr><td><code>libvulkan1</code> + <code>mesa-vulkan-drivers</code></td><td>Rendering. Without a GPU driver the Mesa software renderer (lavapipe) covers it</td></tr>
+<tr><td><code>libwayland-client0</code></td><td>Wayland sessions</td></tr>
+</tbody>
+</table>
+</div>
+<p>On Ubuntu/Debian:</p>
+<pre><code class="language-bash">sudo apt install -y libxkbcommon0 libxkbcommon-x11-0 libxcb1 libvulkan1 mesa-vulkan-drivers libwayland-client0
+</code></pre>
+<p>macOS (11+) and Windows need nothing beyond what the terminal app already needs: the desktop app links the platform frameworks and ships the MSVC runtime DLLs beside it.</p>
 <h2 id="quick-install-linux-and-macos"><a class="header" href="#quick-install-linux-and-macos">Quick install (Linux and macOS)</a></h2>
 <p>The fastest path. One command resolves the latest release, checks your platform, verifies the download against the published <code>SHA256SUMS</code>, installs <code>opencrabs</code> and the <code>rtk</code> helper, and installs the system libraries the Linux build needs.</p>
 <pre><code class="language-bash">curl -fsSL https://opencrabs.com/install.sh | bash
@@ -256,11 +275,11 @@
 <h2 id="option-2-download-binary-all-platforms"><a class="header" href="#option-2-download-binary-all-platforms">Option 2: Download Binary (all platforms)</a></h2>
 <p>Grab a pre-built binary from <a href="https://github.com/opencrabs/opencrabs/releases">GitHub Releases</a>.</p>
 <h3 id="linux-amd64"><a class="header" href="#linux-amd64">Linux (amd64)</a></h3>
-<p>One line on purpose: a pasted block whose <code>TAG=</code> assignment runs alone, or whose trailing newline fires the binary before the download finishes, is the most common way this install fails. Every step here is chained with <code>&amp;&amp;</code>, and it ends by proving the command resolves.</p>
-<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y curl jq libgomp1 &amp;&amp; TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) &amp;&amp; D=$(mktemp -d) &amp;&amp; curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-amd64.tar.gz" | tar xz -C "$D" &amp;&amp; sudo install -m 755 "$D/opencrabs" "$D/rtk" /usr/local/bin/ &amp;&amp; command -v opencrabs &amp;&amp; opencrabs --version
+<p>One line on purpose: a pasted block whose <code>TAG=</code> assignment runs alone, or whose trailing newline fires the binary before the download finishes, is the most common way this install fails. Every step here is chained with <code>&amp;&amp;</code>, and it ends by proving the command resolves. It installs both clients (<code>opencrabs</code> and <code>opencrabs-gui</code>) plus the <code>.desktop</code> entries; add the <a href="#desktop-app-requirements">desktop app libraries</a> before launching the window:</p>
+<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y curl jq libgomp1 &amp;&amp; TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) &amp;&amp; D=$(mktemp -d) &amp;&amp; curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-amd64.tar.gz" | tar xz -C "$D" &amp;&amp; sudo install -m 755 "$D/opencrabs" "$D/opencrabs-gui" "$D/rtk" /usr/local/bin/ &amp;&amp; command -v opencrabs &amp;&amp; opencrabs --version
 </code></pre>
 <h3 id="linux-arm64"><a class="header" href="#linux-arm64">Linux (arm64)</a></h3>
-<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y curl jq libgomp1 &amp;&amp; TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) &amp;&amp; D=$(mktemp -d) &amp;&amp; curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-arm64.tar.gz" | tar xz -C "$D" &amp;&amp; sudo install -m 755 "$D/opencrabs" "$D/rtk" /usr/local/bin/ &amp;&amp; command -v opencrabs &amp;&amp; opencrabs --version
+<pre><code class="language-bash">sudo apt update &amp;&amp; sudo apt install -y curl jq libgomp1 &amp;&amp; TAG=$(curl -sL https://api.github.com/repos/opencrabs/opencrabs/releases/latest | jq -r .tag_name) &amp;&amp; D=$(mktemp -d) &amp;&amp; curl -fsSL "https://github.com/opencrabs/opencrabs/releases/download/${TAG}/opencrabs-${TAG}-linux-arm64.tar.gz" | tar xz -C "$D" &amp;&amp; sudo install -m 755 "$D/opencrabs" "$D/opencrabs-gui" "$D/rtk" /usr/local/bin/ &amp;&amp; command -v opencrabs &amp;&amp; opencrabs --version
 </code></pre>
 <h3 id="macos-arm64--apple-silicon"><a class="header" href="#macos-arm64--apple-silicon">macOS (arm64 / Apple Silicon)</a></h3>
 <p>The macOS archive contains <code>OpenCrabs.app</code> and <code>OpenCrabs Desktop.app</code>, not a loose binary, because macOS only reads an app icon out of a bundle. So the manual route copies both bundles into <code>~/Applications</code> and links the CLI into <code>/usr/local/bin</code>:</p>

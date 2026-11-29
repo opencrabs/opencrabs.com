@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://docs.opencrabs.com/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/" />
@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://docs.opencrabs.com/introduction.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/introduction.html" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/introduction.html" />
@@ -328,7 +328,7 @@
   </url>
   <url>
     <loc>https://docs.opencrabs.com/getting-started/configuration.html</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/getting-started/configuration.html" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/getting-started/configuration.html" />
@@ -340,7 +340,7 @@
   </url>
   <url>
     <loc>https://docs.opencrabs.com/getting-started/onboarding.html</loc>
-    <lastmod>2026-10-24</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/getting-started/onboarding.html" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/getting-started/onboarding.html" />
@@ -364,7 +364,7 @@
   </url>
   <url>
     <loc>https://docs.opencrabs.com/getting-started/troubleshooting.html</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/getting-started/troubleshooting.html" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/getting-started/troubleshooting.html" />
@@ -544,7 +544,7 @@
   </url>
   <url>
     <loc>https://docs.opencrabs.com/features/desktop-app.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/features/desktop-app.html" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/features/desktop-app.html" />
@@ -568,7 +568,7 @@
   </url>
   <url>
     <loc>https://docs.opencrabs.com/features/seeker.html</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/features/seeker.html" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/features/seeker.html" />
@@ -616,7 +616,7 @@
   </url>
   <url>
     <loc>https://docs.opencrabs.com/features/a2a.html</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/features/a2a.html" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/features/a2a.html" />
@@ -628,7 +628,7 @@
   </url>
   <url>
     <loc>https://docs.opencrabs.com/features/voice.html</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.6</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/features/voice.html" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/features/voice.html" />
@@ -916,7 +916,7 @@
   </url>
   <url>
     <loc>https://docs.opencrabs.com/toc.html</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/toc.html" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/toc.html" />

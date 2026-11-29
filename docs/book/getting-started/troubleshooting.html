@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-b402c11c.js";
+            window.path_to_searchindex_js = "../searchindex-676c8af4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-62414bb6.js"></script>
@@ -294,6 +294,7 @@ chmod +x /path/to/opencrabs
 <tr><td>Local embeddings (memory search)</td><td>AVX (Sandy Bridge 2011+)</td><td>FTS-only keyword search (still works)</td></tr>
 <tr><td>Local STT (rwhisper/candle)</td><td>AVX2 (Haswell 2013+)</td><td>API mode (Groq Whisper) or disabled</td></tr>
 <tr><td>Local TTS (Piper)</td><td>None: tested on 2007 iMac</td><td>Works on any x86/ARM CPU</td></tr>
+<tr><td>Local TTS (Kokoro)</td><td>ONNX Runtime (CPU)</td><td>Python 3.10 to 3.13 with <code>venv</code></td></tr>
 </tbody>
 </table>
 </div>
@@ -520,6 +521,7 @@ stt_enabled = false
 <ul>
 <li><strong>Python 3</strong> must be installed and in PATH</li>
 <li>Piper installs automatically in a venv at <code>~/.opencrabs/models/piper/venv/</code></li>
+<li>Kokoro installs its own separate venv via <code>kokoro-onnx</code> + <code>soundfile</code> (Python 3.10 to 3.13). No system <code>espeak-ng</code> is needed: the <code>espeakng-loader</code> wheel carries the data inside the venv. The model (~142 MB total: <code>kokoro-v1.0.int8.onnx</code> 114 MB + <code>voices-v1.0.bin</code> 28 MB) downloads to <code>~/.opencrabs/models/kokoro/</code></li>
 </ul>
 <h3 id="voices"><a class="header" href="#voices">Voices</a></h3>
 <div class="table-wrapper">
@@ -594,7 +596,7 @@ cargo build --release
 </thead>
 <tbody>
 <tr><td><code>local-stt</code></td><td>On</td><td>whisper.cpp for local speech-to-text</td></tr>
-<tr><td><code>local-tts</code></td><td>On</td><td>Piper for local text-to-speech</td></tr>
+<tr><td><code>local-tts</code></td><td>On</td><td>Piper (default) and Kokoro-82M for local text-to-speech</td></tr>
 <tr><td><code>telegram</code></td><td>On</td><td>Telegram channel</td></tr>
 <tr><td><code>whatsapp</code></td><td>On</td><td>WhatsApp channel</td></tr>
 <tr><td><code>discord</code></td><td>On</td><td>Discord channel</td></tr>

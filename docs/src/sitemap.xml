@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://docs.opencrabs.com/</loc><lastmod>2026-11-14</lastmod><priority>1.0</priority></url>
-  <url><loc>https://docs.opencrabs.com/introduction.html</loc><lastmod>2026-11-14</lastmod><priority>0.9</priority></url>
+  <url><loc>https://docs.opencrabs.com/</loc><lastmod>2026-11-27</lastmod><priority>1.0</priority></url>
+  <url><loc>https://docs.opencrabs.com/introduction.html</loc><lastmod>2026-11-27</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opencrabs.com/user-stories.html</loc><lastmod>2026-10-22</lastmod><priority>0.9</priority><changefreq>weekly</changefreq></url>
   <url><loc>https://docs.opencrabs.com/stories/a-beat-synced-film-made-by-two-agents.html</loc><lastmod>2026-10-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://docs.opencrabs.com/stories/a-trello-board-that-runs-itself.html</loc><lastmod>2026-10-22</lastmod><priority>0.7</priority></url>
@@ -27,10 +27,10 @@
   <url><loc>https://docs.opencrabs.com/stories/the-crab-that-qa-s-opencrabs-itself.html</loc><lastmod>2026-10-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://docs.opencrabs.com/stories/the-repo-manager.html</loc><lastmod>2026-10-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://docs.opencrabs.com/getting-started/installation.html</loc><lastmod>2026-11-14</lastmod><priority>0.9</priority></url>
-  <url><loc>https://docs.opencrabs.com/getting-started/configuration.html</loc><lastmod>2026-11-09</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.opencrabs.com/getting-started/onboarding.html</loc><lastmod>2026-10-24</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.opencrabs.com/getting-started/configuration.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.opencrabs.com/getting-started/onboarding.html</loc><lastmod>2026-11-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opencrabs.com/getting-started/cli-commands.html</loc><lastmod>2026-10-22</lastmod><priority>0.8</priority></url>
-  <url><loc>https://docs.opencrabs.com/getting-started/troubleshooting.html</loc><lastmod>2026-10-22</lastmod><priority>0.9</priority></url>
+  <url><loc>https://docs.opencrabs.com/getting-started/troubleshooting.html</loc><lastmod>2026-11-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opencrabs.com/getting-started/videos.html</loc><lastmod>2026-10-11</lastmod><priority>0.6</priority></url>
   <url><loc>https://docs.opencrabs.com/brain/providers-overview.html</loc><lastmod>2026-10-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://docs.opencrabs.com/brain/providers.html</loc><lastmod>2026-10-24</lastmod><priority>0.9</priority></url>
@@ -45,14 +45,14 @@
   <url><loc>https://docs.opencrabs.com/channels/slack.html</loc><lastmod>2026-10-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opencrabs.com/channels/whatsapp.html</loc><lastmod>2026-10-22</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opencrabs.com/channels/trello.html</loc><lastmod>2026-10-22</lastmod><priority>0.7</priority></url>
-  <url><loc>https://docs.opencrabs.com/features/desktop-app.html</loc><lastmod>2026-11-14</lastmod><priority>0.8</priority></url>
+  <url><loc>https://docs.opencrabs.com/features/desktop-app.html</loc><lastmod>2026-11-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://docs.opencrabs.com/features/sessions.html</loc><lastmod>2026-11-09</lastmod><priority>0.7</priority></url>
-  <url><loc>https://docs.opencrabs.com/features/seeker.html</loc><lastmod>2026-11-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://docs.opencrabs.com/features/seeker.html</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
   <url><loc>https://docs.opencrabs.com/features/message-actions.html</loc><lastmod>2026-11-14</lastmod><priority>0.7</priority></url>
   <url><loc>https://docs.opencrabs.com/features/cron-jobs.html</loc><lastmod>2026-10-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://docs.opencrabs.com/features/plans.html</loc><lastmod>2026-10-22</lastmod><priority>0.7</priority></url>
-  <url><loc>https://docs.opencrabs.com/features/a2a.html</loc><lastmod>2026-10-22</lastmod><priority>0.7</priority></url>
-  <url><loc>https://docs.opencrabs.com/features/voice.html</loc><lastmod>2026-10-22</lastmod><priority>0.6</priority></url>
+  <url><loc>https://docs.opencrabs.com/features/a2a.html</loc><lastmod>2026-11-27</lastmod><priority>0.7</priority></url>
+  <url><loc>https://docs.opencrabs.com/features/voice.html</loc><lastmod>2026-11-29</lastmod><priority>0.6</priority></url>
   <url><loc>https://docs.opencrabs.com/features/acp.html</loc><lastmod>2026-10-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://docs.opencrabs.com/features/browser.html</loc><lastmod>2026-10-22</lastmod><priority>0.7</priority></url>
   <url><loc>https://docs.opencrabs.com/features/companion-tools.html</loc><lastmod>2026-10-22</lastmod><priority>0.6</priority></url>
