@@ -110,6 +110,7 @@ Some features require AVX/AVX2 instructions. Since v0.2.67, OpenCrabs **detects 
 | Local embeddings (memory search) | AVX (Sandy Bridge 2011+) | FTS-only keyword search (still works) |
 | Local STT (rwhisper/candle) | AVX2 (Haswell 2013+) | API mode (Groq Whisper) or disabled |
 | Local TTS (Piper) | None: tested on 2007 iMac | Works on any x86/ARM CPU |
+| Local TTS (Kokoro) | ONNX Runtime (CPU) | Python 3.10 to 3.13 with `venv` |
 
 ### Symptoms
 
@@ -398,6 +399,7 @@ stt_enabled = false
 
 - **Python 3** must be installed and in PATH
 - Piper installs automatically in a venv at `~/.opencrabs/models/piper/venv/`
+- Kokoro installs its own separate venv via `kokoro-onnx` + `soundfile` (Python 3.10 to 3.13). No system `espeak-ng` is needed: the `espeakng-loader` wheel carries the data inside the venv. The model (~142 MB total: `kokoro-v1.0.int8.onnx` 114 MB + `voices-v1.0.bin` 28 MB) downloads to `~/.opencrabs/models/kokoro/`
 
 ### Voices
 
@@ -500,7 +502,7 @@ cargo build --release --no-default-features --features telegram,whatsapp,discord
 | Flag | Default | Description |
 |------|---------|-------------|
 | `local-stt` | On | whisper.cpp for local speech-to-text |
-| `local-tts` | On | Piper for local text-to-speech |
+| `local-tts` | On | Piper (default) and Kokoro-82M for local text-to-speech |
 | `telegram` | On | Telegram channel |
 | `whatsapp` | On | WhatsApp channel |
 | `discord` | On | Discord channel |

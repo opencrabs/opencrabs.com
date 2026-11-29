@@ -54,9 +54,13 @@ api_key = "your-groq-key"       # From console.groq.com
 | **OpenAI** | `gpt-4o-mini-tts` | Per-character pricing | alloy, echo, fable, onyx, nova, shimmer | API key in `keys.toml` |
 | **OpenAI-compatible** | Any `/v1/audio/speech` endpoint | Varies | Varies by server | `tts_base_url` + `tts_model` + `tts_voice` + API key |
 | **Voicebox** | Self-hosted async `POST /generate` | Free | Configurable profiles | `voicebox_tts_enabled=true` + `voicebox_tts_base_url` + `voicebox_tts_profile_id` |
-| **Local** | Piper (on-device) | Free | 6 voices | Auto-downloads model |
+| **Local** | Piper or Kokoro-82M (on-device) | Free | 6 + 54 voices | Auto-downloads model |
 
-### Local TTS Voices (Piper)
+### Local TTS Engines
+
+Two engines ship behind `local-tts`. Pick one with the `engine` field in `[providers.tts.local]`; leaving `engine` unset keeps Piper, so every existing config keeps its meaning.
+
+**Piper** is the default. Six English voices, two locales, runs on practically anything:
 
 | Voice | Description |
 |-------|-------------|
@@ -69,6 +73,22 @@ api_key = "your-groq-key"       # From console.groq.com
 
 Models auto-download from HuggingFace to `~/.local/share/opencrabs/models/piper/`. A Python venv is created automatically for the Piper runtime.
 
+**Kokoro-82M** is the second engine, an 82 million parameter Apache 2.0 model that runs on CPU through ONNX Runtime. It ships 54 voices across nine languages, including Portuguese, Spanish, French, Italian, Hindi and Japanese, where Piper has no coverage at all:
+
+| Language | Voices |
+|----------|--------|
+| US English | 20 |
+| UK English | 8 |
+| Japanese | 5 |
+| Mandarin | 8 |
+| Spanish | 3 |
+| French | 1 |
+| Hindi | 4 |
+| Italian | 2 |
+| Brazilian Portuguese | 3 |
+
+Kokoro gets its own Python venv (`kokoro-onnx` + `soundfile`, no system `espeak-ng` needed: the `espeakng-loader` wheel carries the data) and its own model directory under `models/kokoro/`, so an existing Piper install is not touched. Downloads are the quantised model `kokoro-v1.0.int8.onnx` (114 MB) plus the shared voices file `voices-v1.0.bin` (28 MB), about 142 MB total. Audio comes out at 24 kHz and goes through the same resample and OGG/Opus encode path as Piper. Chinese voices are not in the first cut: they need a separate model file and vocabulary.
+
 ### Configuration
 
 ```toml
@@ -76,7 +96,8 @@ Models auto-download from HuggingFace to `~/.local/share/opencrabs/models/piper/
 [voice]
 tts_enabled = true
 tts_mode = "local"              # "api" or "local"
-local_tts_voice = "ryan"        # ryan, amy, lessac, kristin, joe, cori
+local_tts_engine = "kokoro"     # "piper" (default) or "kokoro"
+local_tts_voice = "af_heart"    # Piper: ryan, amy, lessac, kristin, joe, cori. Kokoro: see the picker
 ```
 
 For API mode:
@@ -113,7 +134,8 @@ tts_enabled = true
 tts_mode = "openai"               # "openai", "openai_compatible", "voicebox", "local"
 tts_voice = "echo"                # OpenAI TTS voice name
 tts_model = "gpt-4o-mini-tts"     # OpenAI TTS model
-local_tts_voice = "ryan"          # Local mode: Piper voice
+local_tts_engine = "kokoro"       # "piper" (default) or "kokoro"
+local_tts_voice = "af_heart"      # Local mode: Piper voice, or a Kokoro voice when engine is kokoro
 tts_base_url = "https://..."      # OpenAI-compatible TTS endpoint
 tts_model = "tts-1"               # OpenAI-compatible TTS model
 voicebox_tts_enabled = false
@@ -153,7 +175,7 @@ When a voice message arrives on Telegram, WhatsApp, Discord, or Slack:
 1. Audio is decoded (OGG/Opus or WAV)
 2. Transcribed via STT (local whisper.cpp or Groq API)
 3. Agent processes the text and generates a response
-4. Response is converted to speech via TTS (local Piper or OpenAI API)
+4. Response is converted to speech via TTS (local Piper/Kokoro or OpenAI API)
 5. Audio is encoded as OGG/Opus and sent back as a voice message
 
 Local mode handles everything on-device: no API calls, no cost, no data leaves your machine.
@@ -164,6 +186,7 @@ Local mode handles everything on-device: no API calls, no cost, no data leaves y
 |---------|----------------|-------|
 | Local STT (rwhisper) | AVX2 (Haswell 2013+) | Metal GPU on macOS Apple Silicon |
 | Local TTS (Piper) | No restrictions | Tested on 2007 iMac: works on any x86/ARM |
+| Local TTS (Kokoro-82M) | ONNX Runtime (CPU) | Python 3.10 to 3.13 with `venv`; same probe Piper already uses |
 | Local embeddings | AVX (Sandy Bridge 2011+) | Falls back to FTS-only search |
 
 OpenCrabs detects CPU capabilities at runtime and hides unavailable options in the onboarding wizard. Local TTS (Piper) has no CPU limitations and should work on virtually any machine.
@@ -176,7 +199,7 @@ Voice features are enabled by default. To build without them (smaller binary):
 cargo build --release --no-default-features --features telegram,whatsapp,discord,slack,trello
 ```
 
-Feature flags: `local-stt` (whisper.cpp), `local-tts` (Piper).
+Feature flags: `local-stt` (whisper.cpp), `local-tts` (Piper, Kokoro-82M).
 
 ## Voice Dialog Key Handling (v0.3.81)
 

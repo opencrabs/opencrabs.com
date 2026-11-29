@@ -450,7 +450,7 @@ fallback_chain = ["openai_compatible", "openai", "local"]
 | Chain | Valid labels |
 |-------|-------------|
 | **STT** | `voicebox`, `openai_compatible`, `groq`, `local` (aliases: `whisper`, `local_whisper`) |
-| **TTS** | `voicebox`, `openai_compatible`, `openai`, `local` (aliases: `piper`, `local_piper`). `groq` is STT-only, the TTS chain rejects it |
+| **TTS** | `voicebox`, `openai_compatible`, `openai`, `local` (aliases: `piper`, `local_piper`). `groq` is STT-only, the TTS chain rejects it. Within `local`, the `local_tts_engine` field picks Piper (default) or Kokoro-82M; see [Voice](../features/voice.md) |
 
 Empty or omitted chain means "use the default priority order with the primary removed."
 

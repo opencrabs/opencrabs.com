@@ -60,7 +60,7 @@ Full setup with Telegram, local voice, vision, and image generation.
 | 5. Model | Arrow to your model, hit `Enter` |
 | 6. Channels | Arrow to **Other**, hit `Space` to select Telegram, hit `Enter`. Paste your bot token, follow the instructions to get your chat ID, hit `Enter`. Select mention mode, hit `Enter`. Once it says **Connected**, hit `Enter` again. Arrow down to **Continue**, hit `Enter` |
 | 7. STT | Select **Local**, hit `Enter`. Pick model size (e.g. tiny for speed), hit `Enter` |
-| 8. TTS | Select **Local** again, hit `Enter`. Pick a voice (e.g. Ryan), hit `Enter`. Wait for the model download, arrow down to **Continue**, hit `Enter` |
+| 8. TTS | Select **Local** again, hit `Enter`. Pick a voice from the picker (Piper voices first, then the Kokoro section: e.g. Ryan, or a Kokoro voice like Af Heart), hit `Enter`. Wait for the model download, arrow down to **Continue**, hit `Enter`. Picking a Kokoro voice sets `local_tts_engine = "kokoro"` and downloads its own model (~142 MB); picking a Piper voice keeps the default Piper setup |
 | 9. Image | Hit `Space` to select Vision and Image Generation, hit `Enter`. Paste your Gemini API key, hit `Enter` |
 | 10. Daemon | Arrow to select whether to run as background daemon, hit `Enter` |
 | 11. Vibe Check | All checks should show ✅. Hit `Enter` |
