@@ -62,5 +62,10 @@
   "footer_license": "Licence MIT",
   "footer_built_by": "Construit avec 🦀 par ",
   "footer_and_community": " & la communauté OpenCrabs.",
-  "latest_release_note": "v0.6.1 : les messages vocaux arrivent dans l'appli de bureau, le Seeker gagne du verre liquide et une calculatrice, et une fenêtre peut s'appairer à une autre via l'instance rail."
+  "latest_release_note": "v0.6.1 : les messages vocaux arrivent dans l'appli de bureau, le Seeker gagne du verre liquide et une calculatrice, et une fenêtre peut s'appairer à une autre via l'instance rail.",
+  "cta_download": "Télécharger",
+  "cta_brew_copy": "brew install opencrabs",
+  "cta_desktop_note": "Aussi disponible en application de bureau pour macOS, Linux et Windows.",
+  "cta_features_title": "Prêt à essayer ?",
+  "footer_download": "Télécharger"
 }

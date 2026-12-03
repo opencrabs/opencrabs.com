@@ -221,14 +221,7 @@ fn App() -> impl IntoView {
 // markup by construction. This app only supplies the translations and the two
 // live numbers; the shape, the stylesheet and the behaviour are shared.
 
-const LANG_OPTIONS: &[(&str, &str, &str)] = &[
-    ("en", "EN", "English"),
-    ("pt-PT", "PT", "Português"),
-    ("es", "ES", "Español"),
-    ("fr", "FR", "Français"),
-    ("ru", "RU", "Русский"),
-    ("id", "ID", "Indonesia"),
-];
+const LANG_OPTIONS: &[(&str, &str, &str)] = chrome::LANG_OPTIONS;
 
 fn locale_code(locale: Locale) -> &'static str {
     match locale {
@@ -271,11 +264,10 @@ fn ChromeNav(counts: Signal<chrome::Counts>) -> impl IntoView {
             download: t_string!(i18n, nav_download).to_string(),
             github: t_string!(i18n, nav_github).to_string(),
             callers: t_string!(i18n, nav_callers).to_string(),
-            or_direct: t_string!(i18n, or_direct).to_string(),
             features_href: "#features".to_string(),
             integrations_href: "#integrations".to_string(),
         };
-        let picker = chrome::lang_switcher(LANG_OPTIONS, locale_code(i18n.get_locale()));
+        let picker = chrome::lang_switcher_compact(LANG_OPTIONS, locale_code(i18n.get_locale()));
         chrome::nav_html(&labels, &counts.get(), Some(&picker))
     };
     view! { <div class="chrome-nav-host" inner_html=markup></div> }
@@ -308,6 +300,7 @@ fn ChromeFooter(counts: Signal<chrome::Counts>) -> impl IntoView {
             sponsor: t_string!(i18n, footer_sponsor).to_string(),
             coffee: t_string!(i18n, footer_coffee).to_string(),
             license: t_string!(i18n, footer_license).to_string(),
+            download: t_string!(i18n, footer_download).to_string(),
             star_cta,
             star_cta_template: star_template,
             callers: t_string!(i18n, nav_callers).to_string(),
@@ -406,6 +399,20 @@ fn Hero() -> impl IntoView {
                 <p class="hero-description">
                     {move || t!(i18n, hero_description)}
                 </p>
+                // The primary action lives in the hero, not three screens
+                // down: every visitor lands here, and the page that explains
+                // the install is /download/, not a GitHub release archive.
+                <div class="hero-cta">
+                    <a href="/download/" class="btn-primary">{move || t!(i18n, cta_download)}</a>
+                    <span class="brew-chip">
+                        <code>{move || t_string!(i18n, cta_brew_copy)}</code>
+                        <button
+                            class="copy-inline"
+                            on:click=move |_| copy_inline("brew install opencrabs")
+                            aria-label="Copy the brew command"
+                        >"⧉"</button>
+                    </span>
+                </div>
                 <a href="https://github.com/opencrabs/opencrabs/releases/latest" class="hero-badge">
                     <span class="badge-new">{move || t!(i18n, badge_latest)}</span>
                     {badge_text}
@@ -491,7 +498,7 @@ fn QuickStart(tag: Signal<String>) -> impl IntoView {
                                         </div>
                                         <div class="download-row" style="margin-top:12px">
                                             <a href=url class="download-all">"⬇ "{move || t!(i18n, dl_macos)}</a>
-                                            <a href="https://github.com/opencrabs/opencrabs/releases/latest" class="download-all">{move || t!(i18n, all_platforms)}</a>
+                                            <a href="/download/" class="download-all">{move || t!(i18n, all_platforms)}</a>
                                         </div>
                                         <div class="download-divider">{move || t!(i18n, or_via_terminal)}</div>
                                         <div>
@@ -507,7 +514,7 @@ fn QuickStart(tag: Signal<String>) -> impl IntoView {
                                     view! {
                                         <div class="download-row">
                                             <a href=url class="download-btn">{label}</a>
-                                            <a href="https://github.com/opencrabs/opencrabs/releases/latest" class="download-all">{move || t!(i18n, all_platforms)}</a>
+                                            <a href="/download/" class="download-all">{move || t!(i18n, all_platforms)}</a>
                                         </div>
                                         <div class="download-divider">{move || t!(i18n, or_via_terminal)}</div>
                                         {if os == "windows" {
@@ -592,6 +599,12 @@ fn QuickStart(tag: Signal<String>) -> impl IntoView {
                     {move || t!(i18n, note_a)}
                     <strong>{move || t!(i18n, note_evolve)}</strong>
                     {move || t!(i18n, note_b)}
+                </p>
+                // The desktop app ships beside the terminal in the same
+                // archive, so the note sends people to the page that explains
+                // which artifact is which instead of naming one.
+                <p class="desktop-note">
+                    <a href="/download/">{move || t!(i18n, cta_desktop_note)}</a>
                 </p>
             </div>
         </section>
@@ -726,6 +739,11 @@ fn Features() -> impl IntoView {
                             <p>{desc}</p>
                         </div>
                     }).collect::<Vec<_>>()}
+                </div>
+                // Twenty-one cards make the case; the strip gives it an exit.
+                <div class="features-cta">
+                    <p class="features-cta-title">{move || t!(i18n, cta_features_title)}</p>
+                    <a href="/download/" class="btn-primary">{move || t!(i18n, cta_download)}</a>
                 </div>
             </div>
         </section>
@@ -969,8 +987,8 @@ mod tests {
     /// else.
     const CHROME_CSS: &str = include_str!("../chrome/chrome.css");
 
-    /// The behaviour: the menu, the brew popover, the language picker and both
-    /// live counters. Also the only script the chrome needs.
+    /// The behaviour: the menu, the footer community popover, the language
+    /// picker and both live counters. Also the only script the chrome needs.
     const CHROME_JS: &str = include_str!("../chrome/chrome.js");
 
     /// The markup itself, for the two wasm pages that call the builders.
@@ -1026,64 +1044,107 @@ mod tests {
         out
     }
 
-    // The hamburger is the nav, at every width. It used to appear only under
-    // 1200px, so the same site read as two different products depending on the
-    // window, and every page that forgot the breakpoint kept six links on one
-    // row until they wrapped mid-phrase and the bar doubled in height. There is
-    // now no width at which the links are laid out as a row: they are a panel
-    // that opens under the bar, or they are hidden.
+    // One bar, two shapes. Above 900px the trio is a row on the bar itself:
+    // logo left, three links dead-centre in the grid's middle column, the live
+    // cluster right. Below 900px the same list collapses into the panel and the
+    // hamburger is the only way in. Exactly one breakpoint may do the
+    // collapsing; a second one is the old per-page drift coming back.
     #[test]
-    fn hamburger_is_the_only_nav_shape() {
+    fn nav_row_is_visible_on_desktop() {
         let links = rule(CHROME_CSS, ".nav-links {");
         assert!(
-            links.contains("display: none"),
-            "the link panel must be closed until the toggle opens it"
+            links.contains("display: flex"),
+            "above the breakpoint the trio is a row on the bar"
         );
         assert!(
-            links.contains("position: absolute"),
-            "the panel floats under the bar instead of taking a row in it"
+            links.contains("justify-self: center"),
+            "the row sits in the grid's centre column, not drifting left"
         );
 
         let toggle = rule(CHROME_CSS, ".nav-toggle {");
         assert!(
-            toggle.contains("display: flex"),
-            "the toggle is the only way into the menu, so it is always shown"
+            toggle.contains("display: none"),
+            "the hamburger does not exist above the breakpoint"
         );
 
-        // No breakpoint may bring the row back. A block that shows the toggle
-        // is the signature of the old collapse, and a block that shows the
-        // links as a row is the same mistake spelled differently.
+        let panel_only = rule(CHROME_CSS, ".nav-panel-only {");
+        assert!(
+            panel_only.contains("display: none"),
+            "panel-only items (GitHub, callers, socials, Integrations) are hidden on the desktop bar"
+        );
+
+        let mut collapse_blocks = Vec::new();
         for (width, block) in media_blocks(CHROME_CSS) {
-            assert!(
-                !block.contains(".nav-toggle"),
-                "{width}px: the toggle is not conditional, it is always on"
-            );
-            assert!(
-                !block.contains(".nav-links {"),
-                "{width}px: the link panel must not change shape at any width"
-            );
+            let touches_menu = block.contains(".nav-links {") || block.contains(".nav-toggle {");
+            if touches_menu {
+                collapse_blocks.push((width, block));
+            } else {
+                assert!(
+                    !block.contains(".nav-links") && !block.contains(".nav-toggle"),
+                    "{width}px: a second block reaches into the menu without restyling it"
+                );
+            }
         }
+        assert_eq!(
+            collapse_blocks.len(),
+            1,
+            "exactly one breakpoint owns the row-to-panel collapse"
+        );
+        let (width, block) = &collapse_blocks[0];
+        assert_eq!(
+            *width, 900,
+            "the collapse lives at 900px: the widest locale (pt-PT) needs 769px, and narrower locales must not push the row over 900"
+        );
+        assert!(
+            block.contains(".nav-toggle {") && block.contains("display: flex"),
+            "the same block that hides the row must show the hamburger"
+        );
+        assert!(
+            block.contains(".nav-desktop {") && block.contains("display: none"),
+            "the same block must hide the desktop-only cluster items"
+        );
     }
 
-    // The panel hangs off the right edge of the page, under the hamburger it
-    // belongs to, and sizes to its own content so a long label does not push it
-    // off screen. It takes a full border: a bottom-only edge reads as part of
-    // the bar rather than as a floating card.
+    // The panel hangs off the right edge of the page, under the bar, and sizes
+    // to its own content so a long label does not push it off screen. It exists
+    // only inside the 900px block: above the breakpoint the links are a row,
+    // and the base rule must never carry the floating-panel geometry.
     #[test]
-    fn nav_panel_opens_anchored_right() {
+    fn nav_panel_lives_under_900px_only() {
         let links = rule(CHROME_CSS, ".nav-links {");
+        assert!(
+            !links.contains("position: absolute"),
+            "the base rule is a row on the bar, not a floating panel"
+        );
+
+        let (width, block) = media_blocks(CHROME_CSS)
+            .into_iter()
+            .find(|(_, b)| b.contains(".nav-links {"))
+            .expect("the collapse block restyles .nav-links");
+        assert_eq!(
+            width, 900,
+            "the panel geometry lives only in the 900px block"
+        );
+
         for needle in [
+            "display: none",
+            "position: absolute",
+            "top: 100%",
             "right: 24px",
             "width: max-content",
             "min-width: 240px",
             "max-width: calc(100vw - 48px)",
             "flex-direction: column",
         ] {
-            assert!(links.contains(needle), "the panel is missing {needle}");
+            assert!(block.contains(needle), "the panel is missing {needle}");
         }
         assert!(
-            !links.contains("border-bottom"),
-            "a floating panel takes a full border, not a bottom-only edge"
+            block.contains(".nav-links.open"),
+            "the panel opens through the .open class that chrome.js sets"
+        );
+        assert!(
+            block.contains(".nav-panel-only {"),
+            "the same block reveals the panel-only items"
         );
     }
 
@@ -1095,7 +1156,11 @@ mod tests {
         let container = rule(CHROME_CSS, "nav .container {");
         assert!(
             container.contains("max-width: 1100px"),
-            "the bar has two items in it now, so it takes the page column"
+            "the bar takes the page column"
+        );
+        assert!(
+            container.contains("grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)"),
+            "three zones: logo start, trio auto-centred, cluster end, with equal side columns so the middle lands on the page centre"
         );
     }
 
@@ -1117,7 +1182,12 @@ mod tests {
     // someone edited the header and forgot `chrome-static --write`.
     #[test]
     fn static_pages_carry_the_generated_chrome() {
-        let nav = chrome::nav_html(&NavLabels::english(), &Counts::default(), None);
+        // The generator ships the compact picker on static pages (the control
+        // persists the choice and hands over to the landing), so this pin has
+        // to render with exactly what chrome_static writes, or the byte
+        // compare fails by construction.
+        let picker = chrome::lang_switcher_compact(chrome::LANG_OPTIONS, "en");
+        let nav = chrome::nav_html(&NavLabels::english(), &Counts::default(), Some(&picker));
         let footer = chrome::footer_html(&FooterLabels::english(), &Counts::default());
 
         for (name, page) in [("download", PAGES[2].1), ("404", PAGES[3].1)] {
@@ -1217,25 +1287,47 @@ mod tests {
         }
     }
 
-    // Regression pin for the 320px header: the base .nav-social and
-    // .lang-switcher rules sit ABOVE the 380px block, and media queries add no
-    // specificity, so a one-class hide rule there loses on source order and the
-    // row stayed 5px too wide. The narrow-width block must reach through a
-    // 2-class selector.
+    // The socials live in the panel, not on the desktop bar: the owner retired
+    // the Telegram and Discord icons from the row, so they must sit inside a
+    // panel-only list item. The 380px patch block of the old design is gone
+    // with them, and the compact picker is the width guard that replaced it.
     #[test]
-    fn narrow_header_hides_social_by_specificity() {
-        let block = media_blocks(CHROME_CSS)
-            .into_iter()
-            .find(|(width, _)| *width == 380)
-            .map(|(_, block)| block)
-            .expect("380px media query");
+    fn socials_live_in_the_panel_only() {
+        let social_at = CHROME_LIB
+            .find("nav-social")
+            .expect("the social row exists");
+        let li_open = CHROME_LIB[..social_at]
+            .rfind("<li")
+            .map(|at| &CHROME_LIB[at..social_at])
+            .expect("the social row sits in an li");
         assert!(
-            block.contains(".nav-actions .nav-social { display: none; }"),
-            "the 380px block must hide the social icons through a 2-class selector"
+            li_open.contains("nav-panel-only"),
+            "the Telegram/Discord row is a panel-only item, never a desktop bar item"
         );
+        for needle in [
+            "nav-social-link nav-telegram",
+            "nav-social-link nav-discord",
+            "aria-label=\"Telegram\"",
+            "aria-label=\"Discord\"",
+        ] {
+            assert!(
+                CHROME_LIB.contains(needle),
+                "the social row is missing {needle}"
+            );
+        }
+
+        let widths: Vec<u32> = media_blocks(CHROME_CSS)
+            .into_iter()
+            .map(|(w, _)| w)
+            .collect();
         assert!(
-            block.contains(".nav-actions .lang-switcher"),
-            "the 380px block must shrink the picker through a 2-class selector"
+            !widths.contains(&380),
+            "the 380px patch block is retired; width guards are the compact picker and the 900px collapse now"
+        );
+        let compact = rule(CHROME_CSS, ".lang-switcher-compact {");
+        assert!(
+            compact.contains("width: 51px") && compact.contains("max-width: 51px"),
+            "the compact picker is capped at 51px so six locales can never widen the bar"
         );
     }
 

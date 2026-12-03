@@ -333,8 +333,13 @@ fn App() -> impl IntoView {
             .map(|s| s.totals.unique_ips)
             .unwrap_or(0),
     });
+    let picker = chrome::lang_switcher_compact(chrome::LANG_OPTIONS, "en");
     let nav = move || {
-        chrome::nav_html(&chrome::NavLabels::english(), &counts.get(), None)
+        chrome::nav_html(
+            &chrome::NavLabels::english(),
+            &counts.get(),
+            Some(&picker),
+        )
     };
     let footer = move || chrome::footer_html(&chrome::FooterLabels::english(), &counts.get());
 

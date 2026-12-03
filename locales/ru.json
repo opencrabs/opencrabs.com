@@ -62,5 +62,10 @@
   "footer_license": "Лицензия MIT",
   "footer_built_by": "Сделано с 🦀 ",
   "footer_and_community": " и сообществом OpenCrabs.",
-  "latest_release_note": "v0.6.1: голосовые сообщения приходят в десктоп-приложение, Seeker получает жидкое стекло и калькулятор, а одно окно может соединиться с другим через instance rail."
+  "latest_release_note": "v0.6.1: голосовые сообщения приходят в десктоп-приложение, Seeker получает жидкое стекло и калькулятор, а одно окно может соединиться с другим через instance rail.",
+  "cta_download": "Скачать",
+  "cta_brew_copy": "brew install opencrabs",
+  "cta_desktop_note": "Также доступно как приложение для macOS, Linux и Windows.",
+  "cta_features_title": "Готовы попробовать?",
+  "footer_download": "Скачать"
 }

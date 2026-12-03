@@ -17,7 +17,8 @@ use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use chrome::{
-    Counts, FOOTER_START, FooterLabels, NAV_START, NavLabels, footer_html, inject_page, nav_html,
+    Counts, FOOTER_START, FooterLabels, LANG_OPTIONS, NAV_START, NavLabels, footer_html,
+    inject_page, lang_switcher_compact, nav_html,
 };
 
 fn main() -> ExitCode {
@@ -46,7 +47,12 @@ fn main() -> ExitCode {
         return ExitCode::from(2);
     }
 
-    let nav = nav_html(&NavLabels::english(), &Counts::default(), None);
+    // A static page cannot re-render itself in another language, so the picker
+    // persists the choice and the shared script hands over to the landing,
+    // which opens in it. It still ships on every page: the control should not
+    // disappear just because this page is not the one that honours it.
+    let picker = lang_switcher_compact(LANG_OPTIONS, "en");
+    let nav = nav_html(&NavLabels::english(), &Counts::default(), Some(&picker));
     let footer = footer_html(&FooterLabels::english(), &Counts::default());
 
     let mut pages = Vec::new();

@@ -62,5 +62,10 @@
   "footer_license": "Licença MIT",
   "footer_built_by": "Construído com 🦀 por ",
   "footer_and_community": " & pela comunidade OpenCrabs.",
-  "latest_release_note": "v0.6.1: mensagens de voz chegam à app de desktop, o Seeker ganha vidro líquido e uma calculadora, e uma janela pode emparelhar com outra através da instance rail."
+  "latest_release_note": "v0.6.1: mensagens de voz chegam à app de desktop, o Seeker ganha vidro líquido e uma calculadora, e uma janela pode emparelhar com outra através da instance rail.",
+  "cta_download": "Descarregar",
+  "cta_brew_copy": "brew install opencrabs",
+  "cta_desktop_note": "Também disponível como aplicação de secretária para macOS, Linux e Windows.",
+  "cta_features_title": "Pronto para experimentar?",
+  "footer_download": "Descarregar"
 }

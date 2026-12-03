@@ -35,6 +35,20 @@ const TELEGRAM_ICON: &str = r#"<svg viewBox="0 0 24 24" width="16" height="16" f
 
 const DISCORD_ICON: &str = r#"<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>"#;
 
+const GITHUB_ICON: &str = r#"<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>"#;
+
+/// The locales every page's picker offers, as `(value, short code, name)`.
+/// One list, shared by the landing (which honours a change live) and the
+/// static pages (which persist the choice and hand over to the landing).
+pub const LANG_OPTIONS: &[(&str, &str, &str)] = &[
+    ("en", "EN", "English"),
+    ("pt-PT", "PT", "Português"),
+    ("es", "ES", "Español"),
+    ("fr", "FR", "Français"),
+    ("ru", "RU", "Русский"),
+    ("id", "ID", "Indonesia"),
+];
+
 /// Text for the header. Every field is a finished string, so a page with a
 /// locale system passes its own translation and a page without one takes the
 /// English default.
@@ -46,7 +60,6 @@ pub struct NavLabels {
     pub download: String,
     pub github: String,
     pub callers: String,
-    pub or_direct: String,
     /// Where the section links point. The landing links to its own anchors,
     /// every other page has to come back to `/` first.
     pub features_href: String,
@@ -62,7 +75,6 @@ impl Default for NavLabels {
             download: "Download".into(),
             github: "GitHub".into(),
             callers: "callers".into(),
-            or_direct: "or direct download".into(),
             features_href: "/#features".into(),
             integrations_href: "/#integrations".into(),
         }
@@ -96,6 +108,9 @@ pub struct FooterLabels {
     pub sponsor: String,
     pub coffee: String,
     pub license: String,
+    /// The download link. The footer carried every destination on the site
+    /// except the one the page exists to send people to.
+    pub download: String,
     /// The star sentence as it reads right now.
     pub star_cta: String,
     /// Optional `{n}` template for a page that does not know the count yet.
@@ -121,6 +136,7 @@ impl Default for FooterLabels {
             sponsor: "Sponsor".into(),
             coffee: "Buy Me a Coffee".into(),
             license: "MIT License".into(),
+            download: "Download".into(),
             star_cta: "★ Star us on GitHub!".into(),
             star_cta_template: "★ {n} stars on GitHub, give us one more!".into(),
             callers: "callers".into(),
@@ -160,7 +176,17 @@ pub fn thousands(n: u64) -> String {
 /// The language picker. `options` is `(value, label, title)` and `current` is
 /// the value that should start selected.
 pub fn lang_switcher(options: &[(&str, &str, &str)], current: &str) -> String {
-    let mut out = String::from(r#"<select class="lang-switcher" aria-label="Language">"#);
+    switcher(options, current, "lang-switcher")
+}
+
+/// The compact picker: the same control sized down to the short code, which is
+/// all the header row has room for. It is the variant every page renders.
+pub fn lang_switcher_compact(options: &[(&str, &str, &str)], current: &str) -> String {
+    switcher(options, current, "lang-switcher lang-switcher-compact")
+}
+
+fn switcher(options: &[(&str, &str, &str)], current: &str, class: &str) -> String {
+    let mut out = format!(r#"<select class="{class}" aria-label="Language">"#);
     for (value, label, title) in options {
         let selected = if *value == current { " selected" } else { "" };
         out.push_str(&format!(
@@ -171,25 +197,25 @@ pub fn lang_switcher(options: &[(&str, &str, &str)], current: &str) -> String {
     out
 }
 
-/// The header. `lang` is the picker markup from [`lang_switcher`] when the page
-/// can honour a language change, `None` when it cannot.
+/// The header. `lang` is the picker markup from [`lang_switcher_compact`] when
+/// the page has one, `None` when it does not.
+///
+/// One bar, three zones: the logo on the left, the three section links centred,
+/// and the live cluster on the right. The cluster carries the GitHub mark with
+/// its star count, the callers pill (dot and number only, the word moves to
+/// `aria-label`) and the picker. Below 900px the same markup becomes the panel:
+/// the trio stays where it is and everything panel-only joins it there, while
+/// the bar keeps the logo, the picker and the hamburger.
 pub fn nav_html(labels: &NavLabels, counts: &Counts, lang: Option<&str>) -> String {
     let star_label = if counts.stars > 0 {
         format!(" ★ {}", thousands(u64::from(counts.stars)))
     } else {
         String::new()
     };
-    let callers = if counts.callers > 0 {
-        format!(
-            r#"<span class="chrome-num" data-chrome-callers-num>{}</span> <span class="chrome-word">{}</span>"#,
-            thousands(counts.callers),
-            labels.callers
-        )
+    let callers_num = if counts.callers > 0 {
+        thousands(counts.callers)
     } else {
-        format!(
-            r#"<span class="chrome-num" data-chrome-callers-num></span> <span class="chrome-word">{}</span>"#,
-            labels.callers
-        )
+        String::new()
     };
     let hidden = if counts.callers > 0 { "" } else { " hidden" };
 
@@ -203,38 +229,32 @@ pub fn nav_html(labels: &NavLabels, counts: &Counts, lang: Option<&str>) -> Stri
             OpenCrabs
         </a>
         <ul class="nav-links" id="nav-links">
-            <li><a href="https://docs.opencrabs.com" target="_blank">{docs}</a></li>
-            <li><a href="{features_href}">{features}</a></li>
-            <li><a href="{integrations_href}">{integrations}</a></li>
-            <li>
-                <span class="dl-wrap">
-                    <a href="/download/" class="nav-download" data-chrome-download>{download}</a>
-                    <span class="dl-popover" data-chrome-dl-popover>
-                        <a class="dl-popover-close" href="#" data-chrome-dl-close>×</a>
-                        <span class="dl-popover-title">macOS</span>
-                        <span class="dl-brew-row">
-                            <code>brew install opencrabs</code>
-                            <button class="dl-copy" data-chrome-copy="brew install opencrabs" aria-label="Copy the brew command">⧉</button>
-                        </span>
-                        <a class="dl-direct" href="/download/" data-chrome-direct>⬇ {or_direct}</a>
-                    </span>
-                </span>
-            </li>
-            <li>
-                <a href="{repo}" class="btn-github" target="_blank">
-                    {github}
+            <li class="nav-row"><a href="https://docs.opencrabs.com" target="_blank">{docs}</a></li>
+            <li class="nav-row"><a href="/download/" class="nav-download" data-chrome-download>{download}</a></li>
+            <li class="nav-row"><a href="{features_href}">{features}</a></li>
+            <li class="nav-panel-only"><a href="{integrations_href}">{integrations}</a></li>
+            <li class="nav-panel-only">
+                <a href="{repo}" class="btn-github" target="_blank" aria-label="{github}">
+                    {github_icon}
                     <span class="github-stars" data-chrome-stars>{star_label}</span>
                 </a>
             </li>
-            <li>
-                <a href="/stats/" class="nav-callers" data-chrome-callers{hidden}>{callers}</a>
+            <li class="nav-panel-only">
+                <a href="/stats/" class="nav-callers" data-chrome-callers{hidden} aria-label="{callers}"><span class="chrome-num" data-chrome-callers-num>{callers_num}</span></a>
+            </li>
+            <li class="nav-panel-only">
+                <div class="nav-social">
+                    <a href="https://t.me/opencrabs" target="_blank" rel="noopener noreferrer" class="nav-social-link nav-telegram" aria-label="Telegram">{telegram_icon}</a>
+                    <a href="https://discord.gg/dJwCRawb6h" target="_blank" rel="noopener noreferrer" class="nav-social-link nav-discord" aria-label="Discord">{discord_icon}</a>
+                </div>
             </li>
         </ul>
         <div class="nav-actions">
-            <div class="nav-social">
-                <a href="https://t.me/opencrabs" target="_blank" rel="noopener noreferrer" class="nav-social-link nav-telegram" aria-label="Telegram">{telegram_icon}</a>
-                <a href="https://discord.gg/dJwCRawb6h" target="_blank" rel="noopener noreferrer" class="nav-social-link nav-discord" aria-label="Discord">{discord_icon}</a>
-            </div>
+            <a href="{repo}" class="btn-github nav-desktop" target="_blank" aria-label="{github}">
+                {github_icon}
+                <span class="github-stars" data-chrome-stars>{star_label}</span>
+            </a>
+            <a href="/stats/" class="nav-callers nav-desktop" data-chrome-callers{hidden} aria-label="{callers}"><span class="chrome-num" data-chrome-callers-num>{callers_num}</span></a>
             {lang}
             <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
                 <span class="bar"></span>
@@ -251,12 +271,13 @@ pub fn nav_html(labels: &NavLabels, counts: &Counts, lang: Option<&str>) -> Stri
         github = labels.github,
         features_href = labels.features_href,
         integrations_href = labels.integrations_href,
-        or_direct = labels.or_direct,
         repo = REPO,
         star_label = star_label,
-        callers = callers,
+        callers_num = callers_num,
         hidden = hidden,
+        callers = labels.callers,
         lang = lang,
+        github_icon = GITHUB_ICON,
         telegram_icon = TELEGRAM_ICON,
         discord_icon = DISCORD_ICON,
     )
@@ -288,6 +309,7 @@ pub fn footer_html(labels: &FooterLabels, counts: &Counts) -> String {
         </div>
         <div class="footer-links">
             <a href="https://docs.opencrabs.com" target="_blank">{docs}</a>
+            <a href="/download/">{download}</a>
             <a href="{stories_href}" target="_blank" rel="noopener">{stories}</a>
             <a href="{repo}">{github}</a>
             <a href="{repo}/blob/main/CHANGELOG.md">{changelog}</a>
@@ -315,6 +337,7 @@ pub fn footer_html(labels: &FooterLabels, counts: &Counts) -> String {
         callers = callers,
         hidden = hidden,
         docs = labels.docs,
+        download = labels.download,
         stories = labels.stories,
         stories_href = STORIES_URL,
         github = labels.github,
@@ -375,9 +398,13 @@ mod tests {
         let nav = nav_html(&NavLabels::english(), &Counts::default(), None);
         for needle in [
             "https://docs.opencrabs.com",
+            "href=\"/download/\"",
+            "data-chrome-download",
+            "class=\"nav-row\"",
+            "class=\"nav-panel-only\"",
+            "nav-desktop",
             "/#features",
             "/#integrations",
-            "/download/",
             "https://github.com/opencrabs/opencrabs",
             "/stats/",
             "class=\"nav-toggle\"",
@@ -386,6 +413,12 @@ mod tests {
         ] {
             assert!(nav.contains(needle), "nav is missing {needle}");
         }
+        // No popover: the Download item navigates, it does not intercept.
+        assert!(!nav.contains("dl-popover"), "the brew popover is retired");
+        assert!(
+            !nav.contains("data-chrome-copy"),
+            "copy hooks live on pages, not in the nav"
+        );
     }
 
     #[test]
@@ -395,6 +428,7 @@ mod tests {
             "footer-star-cta",
             "footer-callers",
             "href=\"/stats/\"",
+            "href=\"/download/\"",
             "https://docs.opencrabs.com",
             STORIES_URL,
             "https://github.com/sponsors/adolfousier",

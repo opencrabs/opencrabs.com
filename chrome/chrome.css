@@ -39,17 +39,20 @@ nav {
     background: rgba(8, 8, 13, 0.85);
 }
 
-/* The bar only ever carries the logo and the action cluster, so it lines up
-   with the page's own 1100px column instead of needing a wider one. */
+/* One bar, three zones: the logo on the left, the three section links centred,
+   and the live cluster on the right. The side columns split the free space
+   equally, so the middle column lands on the page's true centre instead of
+   drifting with whatever the right cluster happens to hold that day. */
 nav .container {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
     max-width: 1100px;
     gap: 16px;
 }
 
 .nav-logo {
+    justify-self: start;
     font-family: var(--font-mono);
     font-size: 1.2rem;
     font-weight: 700;
@@ -69,69 +72,27 @@ nav .container {
     top: 1px;
 }
 
-/* Every destination lives behind the hamburger, at every width. Six links
-   plus a download button, a star button and a live counter cannot share one
-   row without crowding, and collapsing only under 1200px meant the same site
-   read as two different products depending on the window. One shape, always:
-   the panel opens under the bar, anchored to the right edge of the page. */
+/* The three section links, as a row on the bar. The same list is the panel
+   under 900px: the trio is the only part that is visible in both shapes, so it
+   is the one element the layout reuses rather than duplicates. Everything
+   panel-only is display:none up here. */
 .nav-links {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: 24px;
-    width: max-content;
-    min-width: 240px;
-    max-width: calc(100vw - 48px);
-    max-height: calc(100vh - 96px);
-    overflow-y: auto;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-    padding: 12px 20px 20px;
-    list-style: none;
-    background: rgba(8, 8, 13, 0.98);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
-}
-
-.nav-links.open {
+    justify-self: center;
     display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .nav-links li {
-    width: 100%;
+    display: flex;
+    align-items: center;
 }
 
-.nav-links a,
-.nav-links .nav-download,
-.nav-links .btn-github {
-    display: block;
-    width: 100%;
-    padding: 12px 8px;
-    font-size: 1rem;
-    text-align: left;
-}
-
-/* The caller pill keeps its shape inside the panel: the rule above would
-   otherwise stretch it into a full width bar. */
-.nav-links .nav-callers {
-    display: inline-flex;
-    width: auto;
-    padding: 8px 13px;
-    font-size: 0.85rem;
-}
-
-/* The macOS popover hangs off a link inside the panel, so it flows under the
-   Download item instead of being positioned against the viewport. */
-.nav-links .dl-popover {
-    position: static;
-    width: 100%;
-    min-width: 0;
-    margin-top: 8px;
-    box-shadow: none;
+.nav-panel-only {
+    display: none;
 }
 
 .nav-links a {
@@ -139,7 +100,10 @@ nav .container {
     text-decoration: none;
     font-weight: 500;
     white-space: nowrap;
-    transition: color 0.2s;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: color 0.2s, background 0.2s;
 }
 
 .nav-links a:hover {
@@ -162,22 +126,53 @@ nav .container {
 
 .github-stars {
     color: #f0c040;
-    font-size: 0.85em;
+    font-size: 0.8rem;
     margin-left: 2px;
 }
 
+/* Download is the one accent in the row: the page's primary action, so it
+   reads as a button rather than a fourth link. */
 .nav-download {
     background: var(--accent);
     color: white !important;
-    padding: 6px 16px;
+    padding: 6px 16px !important;
     border-radius: 6px;
-    font-size: 0.85rem;
+    font-size: 0.85rem !important;
     font-weight: 600;
     transition: opacity 0.2s;
 }
 
 .nav-download:hover {
     opacity: 0.85;
+}
+
+/* The GitHub mark carries the star count beside it, so the button is icon plus
+   number instead of a word plus number. */
+.nav-actions .btn-github {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 0.85rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.nav-actions .btn-github:hover {
+    border-color: var(--accent);
+    background: var(--bg-card-hover);
+}
+
+.nav-actions .btn-github svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
 }
 
 /* Distinct callers of the inference endpoint, read from the public stats
@@ -218,107 +213,21 @@ nav .container {
     display: none;
 }
 
-/* ── macOS download popover ──────────────────────────────────── */
-.dl-wrap {
-    position: relative;
-    display: inline-block;
-}
 
-.dl-popover {
-    display: none;
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 0;
-    z-index: 200;
-    min-width: 240px;
-    background: var(--bg-card, #161b22);
-    border: 1px solid var(--border, #30363d);
-    border-radius: 8px;
-    padding: 12px 14px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    flex-direction: column;
-    gap: 8px;
-}
-
-.dl-popover.open {
-    display: flex;
-}
-
-.dl-popover-close {
-    position: absolute;
-    top: 6px;
-    right: 8px;
-    color: var(--text-muted, #8b949e);
-    font-size: 0.9rem;
-    text-decoration: none;
-}
-
-.dl-popover-title {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted, #8b949e);
-}
-
-.dl-brew-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.dl-brew-row code {
-    flex: 1;
-    font-family: "JetBrains Mono", monospace;
-    font-size: 0.75rem;
-    background: rgba(0, 0, 0, 0.35);
-    border: 1px solid var(--border, #30363d);
-    border-radius: 6px;
-    padding: 7px 10px;
-    color: var(--accent, #ff8c42);
-    white-space: nowrap;
-    overflow-x: auto;
-}
-
-.dl-copy {
-    background: transparent;
-    border: 1px solid var(--border, #30363d);
-    border-radius: 6px;
-    color: var(--text-muted, #8b949e);
-    cursor: pointer;
-    padding: 6px 8px;
-    font-size: 0.8rem;
-    flex-shrink: 0;
-}
-
-.dl-copy:hover {
-    color: var(--accent, #ff8c42);
-    border-color: var(--accent, #ff8c42);
-}
-
-.dl-direct {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-primary, #e6edf3);
-    text-decoration: none;
-    border-top: 1px solid var(--border, #30363d);
-    padding-top: 8px;
-}
-
-.dl-direct:hover {
-    color: var(--accent, #ff8c42);
-}
-
-/* ── Nav actions (lang switcher + hamburger) ─────────────────── */
+/* ── Nav actions (live cluster + hamburger) ──────────────────── */
 .nav-actions {
+    justify-self: end;
     display: flex;
     align-items: center;
     gap: 10px;
     flex-shrink: 0;
 }
 
+/* The hamburger is the small-screen shape of the menu, so it is only there
+   when the bar cannot hold the row. A JS-less page still gets it: the media
+   block below flips it on with no script involved. */
 .nav-toggle {
-    display: flex;
+    display: none;
     flex-direction: column;
     justify-content: center;
     gap: 5px;
@@ -377,6 +286,17 @@ nav .container {
 .lang-switcher option {
     background: #16181d;
     color: rgba(255, 255, 255, 0.85);
+}
+
+/* The header renders the compact variant: one short code, 51px, so six locales
+   of full names can never widen the bar and push the middle row off centre.
+   The landing still honours the change live; a static page persists it. */
+.lang-switcher-compact {
+    width: 51px;
+    max-width: 51px;
+    padding: 4px 4px;
+    text-align: center;
+    text-align-last: center;
 }
 
 /* ── Nav social icons (Telegram + Discord) ───────────────────── */
@@ -577,20 +497,79 @@ footer {
     .footer-ctas { padding: 0 16px; }
 }
 
-/* Under 380px the logo plus the two social buttons plus the language picker
-   and the hamburger no longer fit, and the hamburger was clipped off screen
-   at 320. The same two links live in the footer and the community section.
-   The wordmark and the picker also shrink, because at 320 even the icon-only
-   row only clears the edge by a few pixels. */
-@media (max-width: 380px) {
-    nav .container { padding: 0 12px; }
-    .nav-logo { font-size: 1rem; gap: 6px; }
-    .nav-logo .crab-icon { width: 36px; height: 36px; }
-    /* Two classes, not one: the base .nav-social and .lang-switcher rules sit
-       ABOVE this block and media queries add no specificity, so a one-class
-       rule here loses and the row stayed 5px too wide at 320. */
-    .nav-actions .nav-social { display: none; }
-    .nav-actions .lang-switcher { max-width: 56px; padding: 4px 4px; }
+/* ── Collapse: the row becomes the panel under 900px ─────────── */
+/* 900 is the breakpoint because the widest locale (pt-PT, 721px of bar) needs
+   a 769px viewport to keep 48px of air on both sides; 768 would clip fr and
+   pt-PT. Below it the trio list turns into the dropdown panel and every
+   panel-only item joins it there, while the bar keeps the logo, the compact
+   picker and the hamburger. */
+@media (max-width: 900px) {
+    nav .container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 24px;
+        width: max-content;
+        min-width: 240px;
+        max-width: calc(100vw - 48px);
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        padding: 12px 20px 20px;
+        background: rgba(8, 8, 13, 0.98);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+    }
+
+    .nav-panel-only {
+        display: block;
+    }
+
+    /* The GitHub button folds into the panel as a labelled row: icon and star
+       count side by side, left aligned, instead of the desktop pill. */
+    .nav-links .btn-github {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* The caller pill keeps its shape inside the panel: the full-width link
+       rule would otherwise stretch it into a bar. */
+    .nav-links .nav-callers {
+        display: inline-flex;
+        width: auto;
+        padding: 8px 13px;
+        font-size: 0.85rem;
+    }
+
+    .nav-desktop {
+        display: none;
+    }
+
+    /* The bar itself, in the same block so the panel and the control that opens
+       it are never described in two places. */
+    .nav-toggle {
+        display: flex;
+    }
 }
 
 /* The Leptos pages mount the chrome through `inner_html`, which needs one host

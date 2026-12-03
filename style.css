@@ -708,3 +708,81 @@ h1, h2, h3 { font-weight: 800; }
     height: 30px;
     vertical-align: middle;
 }
+
+/* ── Download CTAs (hero, quick-start note, features strip) ─────────────── */
+
+.btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 12px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: opacity 0.2s;
+}
+
+.btn-primary:hover {
+    opacity: 0.85;
+}
+
+.hero-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 22px 0 8px;
+}
+
+.brew-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(74, 222, 128, 0.08);
+    border: 1px solid rgba(74, 222, 128, 0.35);
+    border-radius: 10px;
+    padding: 9px 10px 9px 16px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+}
+
+.brew-chip code {
+    color: var(--text-primary);
+    background: none;
+    padding: 0;
+}
+
+.desktop-note {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 0.85rem;
+}
+
+.desktop-note a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--text-muted);
+}
+
+.desktop-note a:hover {
+    color: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.features-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 36px;
+    text-align: center;
+}
+
+.features-cta-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
