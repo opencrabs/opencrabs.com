@@ -242,12 +242,7 @@ pub fn nav_html(labels: &NavLabels, counts: &Counts, lang: Option<&str>) -> Stri
             <li class="nav-panel-only">
                 <a href="/stats/" class="nav-callers" data-chrome-callers{hidden} aria-label="{callers}"><span class="chrome-num" data-chrome-callers-num>{callers_num}</span></a>
             </li>
-            <li class="nav-panel-only">
-                <div class="nav-social">
-                    <a href="https://t.me/opencrabs" target="_blank" rel="noopener noreferrer" class="nav-social-link nav-telegram" aria-label="Telegram">{telegram_icon}</a>
-                    <a href="https://discord.gg/dJwCRawb6h" target="_blank" rel="noopener noreferrer" class="nav-social-link nav-discord" aria-label="Discord">{discord_icon}</a>
-                </div>
-            </li>
+
         </ul>
         <div class="nav-actions">
             <a href="{repo}" class="btn-github nav-desktop" target="_blank" aria-label="{github}">
@@ -278,8 +273,6 @@ pub fn nav_html(labels: &NavLabels, counts: &Counts, lang: Option<&str>) -> Stri
         callers = labels.callers,
         lang = lang,
         github_icon = GITHUB_ICON,
-        telegram_icon = TELEGRAM_ICON,
-        discord_icon = DISCORD_ICON,
     )
 }
 
@@ -408,11 +401,11 @@ mod tests {
             "https://github.com/opencrabs/opencrabs",
             "/stats/",
             "class=\"nav-toggle\"",
-            "nav-social-link nav-telegram",
-            "nav-social-link nav-discord",
         ] {
             assert!(nav.contains(needle), "nav is missing {needle}");
         }
+        // Socials live in the footer only, not in the nav panel.
+        assert!(!nav.contains("nav-social-link"), "socials must not appear in nav");
         // No popover: the Download item navigates, it does not intercept.
         assert!(!nav.contains("dl-popover"), "the brew popover is retired");
         assert!(

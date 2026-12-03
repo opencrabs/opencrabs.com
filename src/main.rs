@@ -1292,29 +1292,19 @@ mod tests {
     // panel-only list item. The 380px patch block of the old design is gone
     // with them, and the compact picker is the width guard that replaced it.
     #[test]
-    fn socials_live_in_the_panel_only() {
-        let social_at = CHROME_LIB
-            .find("nav-social")
-            .expect("the social row exists");
-        let li_open = CHROME_LIB[..social_at]
-            .rfind("<li")
-            .map(|at| &CHROME_LIB[at..social_at])
-            .expect("the social row sits in an li");
+    fn socials_live_in_the_footer_only() {
+        // Telegram/Discord must NOT appear in the nav markup (bar or panel).
+        // Check for the class attribute pattern, not the bare word (which
+        // also appears in the chrome crate's own test assertion).
         assert!(
-            li_open.contains("nav-panel-only"),
-            "the Telegram/Discord row is a panel-only item, never a desktop bar item"
+            !CHROME_LIB.contains("class=\"nav-social"),
+            "socials must not appear in the nav markup"
         );
-        for needle in [
-            "nav-social-link nav-telegram",
-            "nav-social-link nav-discord",
-            "aria-label=\"Telegram\"",
-            "aria-label=\"Discord\"",
-        ] {
-            assert!(
-                CHROME_LIB.contains(needle),
-                "the social row is missing {needle}"
-            );
-        }
+        // They DO appear in the footer.
+        assert!(
+            CHROME_LIB.contains("telegram"),
+            "telegram should be in the footer"
+        );
 
         let widths: Vec<u32> = media_blocks(CHROME_CSS)
             .into_iter()

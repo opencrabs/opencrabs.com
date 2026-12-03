@@ -299,42 +299,6 @@ nav .container {
     text-align-last: center;
 }
 
-/* ── Nav social icons (Telegram + Discord) ───────────────────── */
-.nav-social {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-}
-
-.nav-social-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.75);
-    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.nav-social-link:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.25);
-}
-
-.nav-social-link.nav-telegram:hover { color: #26A5E4; border-color: rgba(38, 165, 228, 0.5); }
-.nav-social-link.nav-discord:hover { color: #5865F2; border-color: rgba(88, 101, 242, 0.5); }
-
-.nav-social-link svg {
-    width: 16px;
-    height: 16px;
-    fill: currentColor;
-}
-
 /* ── Footer ──────────────────────────────────────────────────── */
 footer {
     padding: 48px 0;
