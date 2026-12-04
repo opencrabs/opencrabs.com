@@ -29,6 +29,12 @@ The fastest path. One command resolves the latest release, checks your platform,
 curl -fsSL https://opencrabs.com/install.sh | bash
 ```
 
+Only want the desktop app? Same command with the `--client desktop` flag:
+
+```bash
+curl -fsSL https://opencrabs.com/install.sh | bash -s -- --client desktop
+```
+
 On Windows, use PowerShell:
 
 ```powershell

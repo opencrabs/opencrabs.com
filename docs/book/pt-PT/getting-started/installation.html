@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-65cfd95b.js";
+            window.path_to_searchindex_js = "../searchindex-401c3a18.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-dfd972fb.js"></script>
@@ -239,6 +239,9 @@
 <h2 id="instalação-rápida-linux-e-macos"><a class="header" href="#instalação-rápida-linux-e-macos">Instalação rápida (Linux e macOS)</a></h2>
 <p>The fastest path. One command resolves the latest release, checks your platform, verifies the download against the published <code>SHA256SUMS</code>, installs <code>opencrabs</code> and the <code>rtk</code> helper, and installs the system libraries the Linux build needs.</p>
 <pre><code class="language-bash">curl -fsSL https://opencrabs.com/install.sh | bash
+</code></pre>
+<p>Só queres a app desktop? O mesmo comando com a flag <code>--client desktop</code>:</p>
+<pre><code class="language-bash">curl -fsSL https://opencrabs.com/install.sh | bash -s -- --client desktop
 </code></pre>
 <p>No Windows, usa o PowerShell:</p>
 <pre><code class="language-powershell">iwr -useb https://opencrabs.com/install.ps1 | iex
