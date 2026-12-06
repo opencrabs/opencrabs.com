@@ -28,7 +28,7 @@ The line operations in `edit_file` (`replace_lines`, `insert_line`, `delete_line
 
 | Tool | Parameters | Description |
 |------|-----------|-------------|
-| `web_search` | `query` | Search the web (multi-engine fan-out; results deduped by URL across engines, v0.5.4) |
+| `web_search` | `query` | Search the web (multi-engine fan-out; results deduped by URL across engines, v0.5.4). Keenable joins as an optional engine from v0.6.2: enable `[providers.web_search.keenable]` in `config.toml`, key optional |
 | `serper_search` | `query` | Google SERP results via Serper; set the key in `keys.toml` (serper.dev) (v0.5.4) |
 | `web_scrape` | `url` | Native URL-to-markdown scraping with SSRF protection, sitemap crawling, JS-shell detection (v0.3.60) |
 | `http_request` | `method`, `url`, `headers`, `body` | Make HTTP requests |
