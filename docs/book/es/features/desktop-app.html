@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-73d3549c.js";
+            window.path_to_searchindex_js = "../searchindex-87582cf3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-19af8cf7.js"></script>
@@ -243,6 +243,16 @@
 <h2 id="mensajes-de-voz-en-el-compositor"><a class="header" href="#mensajes-de-voz-en-el-compositor">Mensajes de voz en el compositor</a></h2>
 <p>Desde la v0.6.1 el compositor trae un micrófono. Púlsalo y el compositor se convierte en el bloque de grabación; envía, y tu nota de voz entra en la conversación con una forma de onda recorrible, para que una nota larga se pueda recorrer en vez de reiniciar desde arriba. Una nota de voz pliega su transcripción tras un interruptor, para leer lo dicho sin reproducirlo, y la nota entra en el proyecto al que pertenece.</p>
 <p>Cuando una nota de voz llega al agente, la respuesta vuelve en voz alta, hablada, para ese turno. Un mensaje escrito en la misma conversación sigue recibiendo respuesta escrita: el audio responde solo al turno que habló.</p>
+<h2 id="remote-crabs"><a class="header" href="#remote-crabs">Remote crabs</a></h2>
+<p>From v0.6.2 the desktop app pairs with a crab on another machine and holds both. One switch swaps between this machine’s crab and the paired one, and the swap rereads every store, so the conversations, topics and projects you see are the remote crab’s. An open remote conversation follows its turn live, and when the remote crab reaches a tool that needs approval, a card above the composer names the tool and answers it. Pairing and scopes live in <a href="./a2a.html">A2A</a>.</p>
+<h2 id="custom-providers-in-the-models-picker"><a class="header" href="#custom-providers-in-the-models-picker">Custom providers in the models picker</a></h2>
+<p>From v0.6.2 the picker takes any OpenAI-compatible endpoint: a dialog asks for the base URL, the model and the key, and the entry lands beside the built-in providers. No hand-editing of <code>config.toml</code>.</p>
+<h2 id="footer-chips"><a class="header" href="#footer-chips">Footer chips</a></h2>
+<p>The composer footer carries clickable chips: <code>/models</code> opens the model picker, <code>/cd</code> opens the working-directory picker. A split pane’s status row carries the same chips, so the command you would have typed is a click instead.</p>
+<h2 id="mermaid-diagrams-in-documents"><a class="header" href="#mermaid-diagrams-in-documents">Mermaid diagrams in documents</a></h2>
+<p>From v0.6.2 a fenced <code>mermaid</code> block in a document paints as a diagram instead of staying raw text.</p>
+<h2 id="a-first-run-welcome-turn"><a class="header" href="#a-first-run-welcome-turn">A first-run welcome turn</a></h2>
+<p>A fresh profile starts with a welcome turn from the agent instead of an empty transcript, so the first thing the desktop app shows is the crab speaking, not a blank pane.</p>
 <h2 id="el-operador-bang"><a class="header" href="#el-operador-bang">El operador bang</a></h2>
 <p>Escribir <code>!</code> abre el diálogo de editor desde el compositor. Previsualiza texto enriquecido y edita en bruto, con ratón y scroll, para que un borrador largo se pueda moldear sin pelearse con la entrada de una línea.</p>
 <h2 id="the-chords"><a class="header" href="#the-chords">The chords</a></h2>

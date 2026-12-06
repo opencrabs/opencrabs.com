@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-401c3a18.js";
+            window.path_to_searchindex_js = "../searchindex-f3af7f81.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-dfd972fb.js"></script>
@@ -266,6 +266,7 @@ port = 18790
 <li><strong><code>tasks/list</code></strong>: Lista as tarefas, ativas ou concluídas, para um par ver o que está a carregar (v0.6.1).</li>
 <li><strong><code>session/list</code></strong>: Lista as sessões do agente (v0.6.1).</li>
 <li><strong><code>session/transcript</code></strong>: Lê a transcrição de uma sessão (v0.6.1).</li>
+<li><strong>Session writes and <code>session/approval-answer</code></strong> (v0.6.2): create, rename, delete, and manage a session’s topics on the remote crab, plus answering a remote tool approval. Gated behind <code>a2a:manage</code>; see <a href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval</a>.</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
 <p>Um reenvio que traga o mesmo <code>messageId</code> responde com a primeira tarefa em vez de criar uma segunda, para uma entrega repetida não poder executar o trabalho duas vezes.</p>
@@ -319,6 +320,53 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 </ol>
 <h3 id="sessões-de-emparelhamento"><a class="header" href="#sessões-de-emparelhamento">Sessões de emparelhamento</a></h3>
 <p>Desde a v0.6.1 um par pode entregar um código de emparelhamento, e o <code>opencrabs connect</code> transforma-o numa sessão que vive por tempo limitado em vez de para sempre. O predefinido são 30 dias; <code>--ttl 1h</code> cria uma sessão de estilo convidado por uma hora. A flag existe para uma demo, uma entrega ou uma janela de depuração partilhada nunca deixarem uma credencial permanente para trás.</p>
+<h2 id="session-writes-and-remote-tool-approval-v062"><a class="header" href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval (v0.6.2)</a></h2>
+<p>A credential minted with <code>opencrabs connect --scopes read,send,manage</code> may write sessions on the remote crab. The default stays <code>read,send</code>, and a keyless loopback gateway never grants <code>a2a:manage</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Method</th><th>Params</th><th>Answer</th></tr>
+</thead>
+<tbody>
+<tr><td><code>session/create</code></td><td>optional <code>title</code></td><td><code>{ sessionId, title }</code>, on the crab’s running provider and model</td></tr>
+<tr><td><code>session/rename</code></td><td><code>sessionId</code>, <code>title</code></td><td><code>{ sessionId, title }</code></td></tr>
+<tr><td><code>session/delete</code></td><td><code>sessionId</code></td><td><code>{ sessionId, deleted }</code>; the row is archived, its messages go</td></tr>
+<tr><td><code>session/topic-create</code></td><td><code>parentId</code>, <code>title</code></td><td><code>{ sessionId, parentId, title }</code></td></tr>
+<tr><td><code>session/topic-attach</code></td><td><code>sessionId</code>, <code>parentId</code></td><td><code>{ sessionId, parentId }</code></td></tr>
+<tr><td><code>session/topics-set</code></td><td><code>sessionId</code>, <code>enabled</code></td><td><code>{ sessionId, enabled }</code></td></tr>
+<tr><td><code>session/topics-merge</code></td><td><code>sessionId</code></td><td><code>{ sessionId, merged }</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>A missing session answers <code>-32001</code>, a blank title or a refused attach <code>-32602</code>, and a credential without <code>a2a:manage</code> <code>-32004</code>.</p>
+<h3 id="tool-approval-on-a-remote-turn"><a class="header" href="#tool-approval-on-a-remote-turn">Tool approval on a remote turn</a></h3>
+<p>A turn started by <code>message/send</code> that reaches a tool needing approval, under an <code>agent.approval_policy</code> that does not grant it, publishes <code>approval_requested</code> on the session’s event stream (<code>GET /gui/events</code> for SSE, or <code>/gui/events/ws</code> for WebSocket) and waits for an answer:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Field</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>session_id</code>, <code>request_id</code></td><td>what the answer must name</td></tr>
+<tr><td><code>tool_name</code>, <code>tool_description</code>, <code>tool_input</code>, <code>capabilities</code></td><td>what the card shows</td></tr>
+<tr><td><code>expires_in_ms</code></td><td>how long the crab still waits, counted when the event left it</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Method</th><th>Params</th><th>Answer</th></tr>
+</thead>
+<tbody>
+<tr><td><code>session/approval-answer</code></td><td><code>sessionId</code>, <code>requestId</code>, <code>decision</code> (<code>approve</code>, <code>allow_turn</code>, <code>deny</code>)</td><td><code>{ sessionId, requestId, decision }</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>allow_turn</code> runs this tool and every later tool of the same turn without asking again. The method is <code>a2a:manage</code>. A request that is unknown, already answered, expired or another session’s answers <code>-32005</code> and changes nothing.</p>
+<p>The request is held for the whole wait: a surface that opens the session’s stream while it waits receives it first, with the wait that is left, so its countdown ends with the crab’s. A surface that already saw it is not asked twice, and nothing is replayed once it is answered or expired, or on another session.</p>
+<p>The tool is denied when nobody is watching the session as the request goes out (at once, the denial an A2A turn always got), when nobody answers within 300 s, or when the turn is stopped. The desktop app’s own turn and the channels keep their own approval and never ask a remote surface. <code>message/stream</code> turns are not covered yet.</p>
+<p>A crab whose build predates these methods answers <code>-32601</code>.</p>
 <h2 id="examples"><a class="header" href="#examples">Examples</a></h2>
 <pre><code class="language-bash"># Discover the agent
 curl http://127.0.0.1:18790/.well-known/agent.json | jq .

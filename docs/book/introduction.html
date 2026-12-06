@@ -62,7 +62,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-e30f9087.js";
+            window.path_to_searchindex_js = "searchindex-0dfe215a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-62414bb6.js"></script>
@@ -217,7 +217,7 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>OpenCrabs</strong> is a self-hosted, provider-agnostic AI orchestration agent that runs as a single Rust binary. It automates your terminal, browser, channels (Telegram/Discord/Slack/WhatsApp/Trello), and codebase, all while respecting your privacy and keeping you in control.</p>
-<p><strong>13,214 tests</strong> across providers, tools, channels, TUI, self-healing, and browser automation.</p>
+<p><strong>14,441 tests</strong> across providers, tools, channels, TUI, self-healing, and browser automation.</p>
 <h2 id="what-makes-opencrabs-different"><a class="header" href="#what-makes-opencrabs-different">What Makes OpenCrabs Different</a></h2>
 <h3 id="zero-telemetry-not-even-opt-in"><a class="header" href="#zero-telemetry-not-even-opt-in">Zero Telemetry, Not Even Opt-In</a></h3>
 <ul>
@@ -530,6 +530,30 @@
 </li>
 <li>
 <p><strong>Your session titles stay the ones you gave them (v0.6.0)</strong>: drift retitling applies to channel sessions only, because a short hand-picked title is nearly always word-disjoint from the last few turns and applying drift there renamed local sessions against the owner’s will (#2882)</p>
+</li>
+<li>
+<p><strong>One switch between your crab and a paired one (v0.6.2)</strong>: the desktop app pairs with a crab on another machine, a swap rereads every store, and an open remote conversation follows its turn live (#3245, #3250)</p>
+</li>
+<li>
+<p><strong>Remote tool approval with replay (v0.6.2)</strong>: a remote turn that needs a tool approval publishes <code>approval_requested</code> on the session’s event stream, the paired desktop app answers from a card above the composer, and a waiting approval survives a restart (#3249, #3251)</p>
+</li>
+<li>
+<p><strong>Session writes over A2A behind <code>a2a:manage</code> (v0.6.2)</strong>: <code>connect --scopes read,send,manage</code> mints it, <code>session/create</code> through <code>session/topics-merge</code> land on the remote crab, and the default scopes stay <code>read,send</code> (#3248)</p>
+</li>
+<li>
+<p><strong>Custom providers in the models picker (v0.6.2)</strong>: a dialog adds any OpenAI-compatible endpoint beside the built-in providers, no hand-editing of <code>config.toml</code> (#3294)</p>
+</li>
+<li>
+<p><strong>Composer footer chips (v0.6.2)</strong>: <code>/models</code> and <code>/cd</code> open from the footer on both front ends, and a split pane’s status row carries the same chips (#3276, #3277, #3290)</p>
+</li>
+<li>
+<p><strong>Kokoro-82M in the voice wizard (v0.6.2)</strong>: download and preview run on a worker lane, voices nest under their provider with scroll paging, and a saved engine reloads as kokoro (#3057, #3244, #3261)</p>
+</li>
+<li>
+<p><strong>Mermaid diagrams render in documents (v0.6.2)</strong>: a fenced mermaid block paints as a diagram in the desktop app instead of staying raw text (#3266)</p>
+</li>
+<li>
+<p><strong>Native desktop fixes on Linux (v0.6.2)</strong>: X11 sessions get server decorations back and a vertically maximized window stays maximized after a restart (#3295, #3296)</p>
 </li>
 <li>
 <p><strong>Voice messages in the window (v0.6.1)</strong>: record from the composer microphone, hear it back with a seekable waveform, read the folded transcript, and the agent answers aloud only for the turn you spoke to (#3044, #3092, #3054, #3111, #3096)</p>

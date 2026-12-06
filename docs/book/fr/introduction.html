@@ -62,7 +62,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-f0de37df.js";
+            window.path_to_searchindex_js = "searchindex-063d4206.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7023440b.js"></script>
@@ -217,7 +217,7 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>OpenCrabs</strong> est un agent d’orchestration IA auto-hébergé et agnostique du provider qui s’exécute comme un unique binaire Rust. Il automatise votre terminal, votre navigateur, vos channels (Telegram/Discord/Slack/WhatsApp/Trello) et votre codebase, tout en respectant votre vie privée et en vous gardant aux commandes.</p>
-<p><strong>13,214 tests</strong> sur les providers, les outils, les canaux, la TUI, l’autoréparation et l’automatisation du navigateur.</p>
+<p><strong>14,441 tests</strong> sur les providers, les outils, les canaux, la TUI, l’autoréparation et l’automatisation du navigateur.</p>
 <h2 id="ce-qui-distingue-opencrabs"><a class="header" href="#ce-qui-distingue-opencrabs">Ce qui distingue OpenCrabs</a></h2>
 <h3 id="zéro-télémétrie-même-pas-en-opt-in"><a class="header" href="#zéro-télémétrie-même-pas-en-opt-in">Zéro télémétrie, même pas en opt-in</a></h3>
 <ul>
@@ -530,6 +530,30 @@
 </li>
 <li>
 <p><strong>Les titres de vos sessions restent ceux que vous leur avez donnés (v0.6.0)</strong>: le retitling par drift ne s’applique qu’aux sessions de channel, parce qu’un titre court choisi à la main partage rarement des mots avec les derniers tours, et y appliquer le drift renommait des sessions locales contre la volonté de l’owner (#2882)</p>
+</li>
+<li>
+<p><strong>Un seul interrupteur entre votre crab et un crab appairé (v0.6.2)</strong> : l’application de bureau s’appaire avec un crab sur une autre machine, la bascule relit tous les stores, et une conversation distante ouverte suit son tour en direct (#3245, #3250)</p>
+</li>
+<li>
+<p><strong>Approbation d’outils à distance avec replay (v0.6.2)</strong> : un tour distant qui a besoin d’approuver un outil publie <code>approval_requested</code> sur le event stream de la session, l’application de bureau appairée répond depuis une carte au-dessus du composer, et une approbation en attente survit à un restart (#3249, #3251)</p>
+</li>
+<li>
+<p><strong>Écritures de sessions sur A2A derrière <code>a2a:manage</code> (v0.6.2)</strong> : <code>connect --scopes read,send,manage</code> la frappe, <code>session/create</code> jusqu’à <code>session/topics-merge</code> arrivent sur le crab distant, et les scopes par défaut restent <code>read,send</code> (#3248)</p>
+</li>
+<li>
+<p><strong>Providers personnalisés dans le sélecteur de models (v0.6.2)</strong> : un dialogue ajoute n’importe quel endpoint compatible OpenAI à côté des providers intégrés, sans éditer <code>config.toml</code> à la main (#3294)</p>
+</li>
+<li>
+<p><strong>Chips dans le pied du composer (v0.6.2)</strong> : <code>/models</code> et <code>/cd</code> s’ouvrent depuis le pied sur les deux interfaces, et la ligne d’état d’un volet divisé porte les mêmes chips (#3276, #3277, #3290)</p>
+</li>
+<li>
+<p><strong>Kokoro-82M dans l’assistant vocal (v0.6.2)</strong> : le téléchargement et l’aperçu tournent sur un worker lane, les voix s’imbriquent sous leur provider avec pagination au scroll, et un moteur enregistré se recharge en kokoro (#3057, #3244, #3261)</p>
+</li>
+<li>
+<p><strong>Les diagrammes mermaid se dessinent dans les documents (v0.6.2)</strong> : un bloc mermaid clôturé se peint comme un diagramme dans l’application de bureau au lieu de rester du texte brut (#3266)</p>
+</li>
+<li>
+<p><strong>Corrections natives du bureau sur Linux (v0.6.2)</strong> : les sessions X11 retrouvent les décorations serveur et une fenêtre maximisée verticalement reste maximisée après un restart (#3295, #3296)</p>
 </li>
 <li>
 <p><strong>Messages vocaux dans la fenêtre (v0.6.1)</strong> : enregistrez depuis le micro du composeur, réécoutez avec une forme d’onde parcourable, lisez la transcription repliée, et l’agent répond à voix haute seulement pour le tour auquel vous avez parlé (#3044, #3092, #3054, #3111, #3096)</p>

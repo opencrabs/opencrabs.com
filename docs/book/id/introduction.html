@@ -62,7 +62,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-b84d84e2.js";
+            window.path_to_searchindex_js = "searchindex-c8190a83.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-3ccb2590.js"></script>
@@ -217,7 +217,7 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>OpenCrabs</strong> adalah agen orkestrasi AI yang di-hosting sendiri dan tidak terikat provider, berjalan sebagai satu biner Rust. Ia mengotomatiskan terminal, browser, channels (Telegram/Discord/Slack/WhatsApp/Trello), dan codebase Anda, sambil menghormati privasi Anda dan menjaga kendali tetap di tangan Anda.</p>
-<p><strong>13,214 tes</strong> di providers, tools, kanal, TUI, penyembuhan mandiri, dan otomasi browser.</p>
+<p><strong>14,441 tes</strong> di providers, tools, kanal, TUI, penyembuhan mandiri, dan otomasi browser.</p>
 <h2 id="apa-yang-membedakan-opencrabs"><a class="header" href="#apa-yang-membedakan-opencrabs">Apa yang Membedakan OpenCrabs</a></h2>
 <h3 id="nol-telemetri-bahkan-tanpa-opt-in"><a class="header" href="#nol-telemetri-bahkan-tanpa-opt-in">Nol Telemetri, Bahkan Tanpa Opt-In</a></h3>
 <ul>
@@ -530,6 +530,30 @@
 </li>
 <li>
 <p><strong>Judul session Anda tetap seperti yang Anda beri (v0.6.0)</strong>: penggantian judul karena drift hanya berlaku untuk session channel, karena judul pendek pilihan tangan hampir selalu tidak berbagi kata dengan beberapa giliran terakhir, dan menerapkan drift di sana mengganti nama session lokal melawan kehendak owner (#2882)</p>
+</li>
+<li>
+<p><strong>Satu sakelar antara crab kamu dan crab yang dipasangkan (v0.6.2)</strong>: aplikasi desktop berpasangan dengan crab di mesin lain, penukaran membaca ulang semua store, dan percakapan remote yang terbuka mengikuti gilirannya secara langsung (#3245, #3250)</p>
+</li>
+<li>
+<p><strong>Persetujuan tool remote dengan replay (v0.6.2)</strong>: giliran remote yang perlu menyetujui sebuah tool menerbitkan <code>approval_requested</code> di event stream session, aplikasi desktop yang dipasangkan menjawab dari kartu di atas composer, dan persetujuan yang menunggu bertahan melewati restart (#3249, #3251)</p>
+</li>
+<li>
+<p><strong>Penulisan session lewat A2A di balik <code>a2a:manage</code> (v0.6.2)</strong>: <code>connect --scopes read,send,manage</code> yang mencetaknya, <code>session/create</code> sampai <code>session/topics-merge</code> mendarat di crab remote, dan scope bawaan tetap <code>read,send</code> (#3248)</p>
+</li>
+<li>
+<p><strong>Providers kustom di pemilih models (v0.6.2)</strong>: dialog menambahkan endpoint apa pun yang kompatibel OpenAI di samping providers bawaan, tanpa menyunting <code>config.toml</code> dengan tangan (#3294)</p>
+</li>
+<li>
+<p><strong>Chip di footer composer (v0.6.2)</strong>: <code>/models</code> dan <code>/cd</code> terbuka dari footer di kedua antarmuka, dan baris status panel terpisah membawa chip yang sama (#3276, #3277, #3290)</p>
+</li>
+<li>
+<p><strong>Kokoro-82M di wizard suara (v0.6.2)</strong>: unduhan dan pratinjau berjalan di worker lane, suara bersarang di bawah providernya dengan paging scroll, dan engine yang disimpan dimuat ulang sebagai kokoro (#3057, #3244, #3261)</p>
+</li>
+<li>
+<p><strong>Diagram mermaid dirender di dokumen (v0.6.2)</strong>: blok mermaid yang dipagari tergambar sebagai diagram di aplikasi desktop alih-alih tetap teks mentah (#3266)</p>
+</li>
+<li>
+<p><strong>Perbaikan desktop native di Linux (v0.6.2)</strong>: sesi X11 kembali mendapatkan dekorasi server dan jendela yang dimaksimalkan vertikal tetap termaksimalkan setelah restart (#3295, #3296)</p>
 </li>
 <li>
 <p><strong>Pesan suara di jendela (v0.6.1)</strong>: rekam dari mikrofon komposer, dengar kembali dengan gelombang yang bisa digulir, baca transkrip yang terlipat, dan agen menjawab dengan suara hanya untuk giliran yang Anda bicarakan (#3044, #3092, #3054, #3111, #3096)</p>

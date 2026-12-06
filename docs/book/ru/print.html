@@ -61,7 +61,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-dc4c6693.js";
+            window.path_to_searchindex_js = "searchindex-8e7a1e61.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-770b0c21.js"></script>
@@ -206,7 +206,7 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>OpenCrabs</strong>: автономный агент оркестрации ИИ, не привязанный к провайдеру, работающий как единый бинарный файл на Rust. Он автоматизирует ваш терминал, браузер, channels (Telegram/Discord/Slack/WhatsApp/Trello) и кодовую базу, уважая вашу приватность и оставляя контроль у вас.</p>
-<p><strong>13,214 тестов</strong> по providers, инструментам, каналам, TUI, самолечению и автоматизации браузера.</p>
+<p><strong>14,441 тестов</strong> по providers, инструментам, каналам, TUI, самолечению и автоматизации браузера.</p>
 <h2 id="что-отличает-opencrabs"><a class="header" href="#что-отличает-opencrabs">Что отличает OpenCrabs</a></h2>
 <h3 id="ноль-телеметрии-даже-опции-включения-нет"><a class="header" href="#ноль-телеметрии-даже-опции-включения-нет">Ноль телеметрии: даже опции включения нет</a></h3>
 <ul>
@@ -519,6 +519,30 @@
 </li>
 <li>
 <p><strong>Названия ваших session остаются теми, что вы дали (v0.6.0)</strong>: переименование по drift применяется только к session в channel, потому что короткое название, выбранное вручную, почти всегда не делит слов с последними ходами, и drift там переименовывал локальные session против воли owner (#2882)</p>
+</li>
+<li>
+<p><strong>Один переключатель между вашим крабом и сопряжённым (v0.6.2)</strong>: десктоп-приложение сопрягается с крабом на другой машине, переключение перечитывает все stores, и открытый удалённый разговор следит за ходом вживую (#3245, #3250)</p>
+</li>
+<li>
+<p><strong>Удалённое подтверждение инструментов с replay (v0.6.2)</strong>: удалённый ход, которому нужно подтвердить инструмент, публикует <code>approval_requested</code> в event stream сессии, сопряжённое десктоп-приложение отвечает с карточки над composer, и ожидающее подтверждение переживает restart (#3249, #3251)</p>
+</li>
+<li>
+<p><strong>Записи session через A2A за <code>a2a:manage</code> (v0.6.2)</strong>: <code>connect --scopes read,send,manage</code> выпускает её, <code>session/create</code> до <code>session/topics-merge</code> попадают на удалённого краба, а scopes по умолчанию остаются <code>read,send</code> (#3248)</p>
+</li>
+<li>
+<p><strong>Свои providers в выборе моделей (v0.6.2)</strong>: диалог добавляет любой endpoint, совместимый с OpenAI, рядом со встроенными providers, без правки <code>config.toml</code> руками (#3294)</p>
+</li>
+<li>
+<p><strong>Чипы в футере composer (v0.6.2)</strong>: <code>/models</code> и <code>/cd</code> открываются из футера на обоих интерфейсах, и строка статуса разделённой панели несёт те же чипы (#3276, #3277, #3290)</p>
+</li>
+<li>
+<p><strong>Kokoro-82M в мастере голоса (v0.6.2)</strong>: загрузка и прослушивание идут в worker lane, голоса вкладываются в свой provider со страничной прокруткой, а сохранённый движок перезагружается как kokoro (#3057, #3244, #3261)</p>
+</li>
+<li>
+<p><strong>Mermaid-диаграммы рисуются в документах (v0.6.2)</strong>: огороженный блок mermaid рисуется как диаграмма в десктоп-приложении вместо сырого текста (#3266)</p>
+</li>
+<li>
+<p><strong>Нативные десктоп-исправления на Linux (v0.6.2)</strong>: сеансы X11 снова получают декорации сервера, а окно, развёрнутое по вертикали, остаётся развёрнутым после restart (#3295, #3296)</p>
 </li>
 <li>
 <p><strong>Голосовые сообщения в окне (v0.6.1)</strong>: запись с микрофона композитора, воспроизведение с перематываемой волной, чтение свёрнутого транскрипта, и агент отвечает вслух только на тот ход, которому вы говорили (#3044, #3092, #3054, #3111, #3096)</p>
@@ -4020,7 +4044,7 @@ session_idle_hours = 24.0               # idle timeout for non-owner sessions
 <tr><th>Tool</th><th>Parameters</th><th>Описание</th></tr>
 </thead>
 <tbody>
-<tr><td><code>web_search</code></td><td><code>query</code></td><td>Search the web (multi-engine fan-out; results deduped by URL across engines, v0.5.4)</td></tr>
+<tr><td><code>web_search</code></td><td><code>query</code></td><td>Search the web (multi-engine fan-out; results deduped by URL across engines, v0.5.4). Keenable joins as an optional engine from v0.6.2: enable <code>[providers.web_search.keenable]</code> in <code>config.toml</code>, key optional</td></tr>
 <tr><td><code>serper_search</code></td><td><code>query</code></td><td>Google SERP results via Serper; set the key in <code>keys.toml</code> (serper.dev) (v0.5.4)</td></tr>
 <tr><td><code>web_scrape</code></td><td><code>url</code></td><td>Native URL-to-markdown scraping with SSRF protection, sitemap crawling, JS-shell detection (v0.3.60)</td></tr>
 <tr><td><code>http_request</code></td><td><code>method</code>, <code>url</code>, <code>headers</code>, <code>body</code></td><td>Make HTTP requests</td></tr>
@@ -4483,6 +4507,16 @@ extra_paths = ["scrapes/docs.example.com"]
 <h2 id="голосовые-сообщения-в-композиторе"><a class="header" href="#голосовые-сообщения-в-композиторе">Голосовые сообщения в композиторе</a></h2>
 <p>С v0.6.1 у композитора есть микрофон. Нажмите, и композитор станет блоком записи; отправьте, и ваша голосовая заметка ляжет в разговор с перематываемой волной, чтобы длинную заметку можно было проматывать, а не слушать с начала. Голосовая заметка прячет транскрипт за переключателем, чтобы прочитать сказанное без воспроизведения, и заметка ложится в проект, которому принадлежит.</p>
 <p>Когда голосовая заметка доходит до агента, ответ возвращается вслух, проговорённый, для этого хода. Напечатанное сообщение в том же разговоре по-прежнему получает письменный ответ: аудио отвечает только тому ходу, который говорил.</p>
+<h2 id="remote-crabs"><a class="header" href="#remote-crabs">Remote crabs</a></h2>
+<p>From v0.6.2 the desktop app pairs with a crab on another machine and holds both. One switch swaps between this machine’s crab and the paired one, and the swap rereads every store, so the conversations, topics and projects you see are the remote crab’s. An open remote conversation follows its turn live, and when the remote crab reaches a tool that needs approval, a card above the composer names the tool and answers it. Pairing and scopes live in <a href="#agent-to-agent-a2a-protocol">A2A</a>.</p>
+<h2 id="custom-providers-in-the-models-picker"><a class="header" href="#custom-providers-in-the-models-picker">Custom providers in the models picker</a></h2>
+<p>From v0.6.2 the picker takes any OpenAI-compatible endpoint: a dialog asks for the base URL, the model and the key, and the entry lands beside the built-in providers. No hand-editing of <code>config.toml</code>.</p>
+<h2 id="footer-chips"><a class="header" href="#footer-chips">Footer chips</a></h2>
+<p>The composer footer carries clickable chips: <code>/models</code> opens the model picker, <code>/cd</code> opens the working-directory picker. A split pane’s status row carries the same chips, so the command you would have typed is a click instead.</p>
+<h2 id="mermaid-diagrams-in-documents"><a class="header" href="#mermaid-diagrams-in-documents">Mermaid diagrams in documents</a></h2>
+<p>From v0.6.2 a fenced <code>mermaid</code> block in a document paints as a diagram instead of staying raw text.</p>
+<h2 id="a-first-run-welcome-turn"><a class="header" href="#a-first-run-welcome-turn">A first-run welcome turn</a></h2>
+<p>A fresh profile starts with a welcome turn from the agent instead of an empty transcript, so the first thing the desktop app shows is the crab speaking, not a blank pane.</p>
 <h2 id="оператор-bang"><a class="header" href="#оператор-bang">Оператор bang</a></h2>
 <p>Ввод <code>!</code> открывает диалог редактора из композитора. Он показывает форматированный предпросмотр и правит сырой текст мышью и прокруткой, чтобы длинный черновик можно было вылепить без борьбы с однострочным вводом.</p>
 <h2 id="the-chords"><a class="header" href="#the-chords">The chords</a></h2>
@@ -5488,6 +5522,7 @@ port = 18790
 <li><strong><code>tasks/list</code></strong>: перечисляет задачи, активные и завершённые, чтобы peer видел, что он несёт (v0.6.1).</li>
 <li><strong><code>session/list</code></strong>: перечисляет сессии агента (v0.6.1).</li>
 <li><strong><code>session/transcript</code></strong>: читает транскрипт сессии (v0.6.1).</li>
+<li><strong>Session writes and <code>session/approval-answer</code></strong> (v0.6.2): create, rename, delete, and manage a session’s topics on the remote crab, plus answering a remote tool approval. Gated behind <code>a2a:manage</code>; see <a href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval</a>.</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
 <p>Повторная доставка с тем же <code>messageId</code> отвечает первой задачей вместо создания второй, чтобы повторённая попытка не могла выполнить работу дважды.</p>
@@ -5541,6 +5576,53 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 </ol>
 <h3 id="сессии-сопряжения"><a class="header" href="#сессии-сопряжения">Сессии сопряжения</a></h3>
 <p>С v0.6.1 peer может передать код сопряжения, и <code>opencrabs connect</code> превращает его в сессию, которая живёт ограниченное время вместо вечности. По умолчанию 30 дней; <code>--ttl 1h</code> создаёт гостевую сессию на час. Флаг существует, чтобы демо, передача или общее окно отладки никогда не оставляли после себя постоянную credential.</p>
+<h2 id="session-writes-and-remote-tool-approval-v062"><a class="header" href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval (v0.6.2)</a></h2>
+<p>A credential minted with <code>opencrabs connect --scopes read,send,manage</code> may write sessions on the remote crab. The default stays <code>read,send</code>, and a keyless loopback gateway never grants <code>a2a:manage</code>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Method</th><th>Params</th><th>Answer</th></tr>
+</thead>
+<tbody>
+<tr><td><code>session/create</code></td><td>optional <code>title</code></td><td><code>{ sessionId, title }</code>, on the crab’s running provider and model</td></tr>
+<tr><td><code>session/rename</code></td><td><code>sessionId</code>, <code>title</code></td><td><code>{ sessionId, title }</code></td></tr>
+<tr><td><code>session/delete</code></td><td><code>sessionId</code></td><td><code>{ sessionId, deleted }</code>; the row is archived, its messages go</td></tr>
+<tr><td><code>session/topic-create</code></td><td><code>parentId</code>, <code>title</code></td><td><code>{ sessionId, parentId, title }</code></td></tr>
+<tr><td><code>session/topic-attach</code></td><td><code>sessionId</code>, <code>parentId</code></td><td><code>{ sessionId, parentId }</code></td></tr>
+<tr><td><code>session/topics-set</code></td><td><code>sessionId</code>, <code>enabled</code></td><td><code>{ sessionId, enabled }</code></td></tr>
+<tr><td><code>session/topics-merge</code></td><td><code>sessionId</code></td><td><code>{ sessionId, merged }</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>A missing session answers <code>-32001</code>, a blank title or a refused attach <code>-32602</code>, and a credential without <code>a2a:manage</code> <code>-32004</code>.</p>
+<h3 id="tool-approval-on-a-remote-turn"><a class="header" href="#tool-approval-on-a-remote-turn">Tool approval on a remote turn</a></h3>
+<p>A turn started by <code>message/send</code> that reaches a tool needing approval, under an <code>agent.approval_policy</code> that does not grant it, publishes <code>approval_requested</code> on the session’s event stream (<code>GET /gui/events</code> for SSE, or <code>/gui/events/ws</code> for WebSocket) and waits for an answer:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Field</th><th>Meaning</th></tr>
+</thead>
+<tbody>
+<tr><td><code>session_id</code>, <code>request_id</code></td><td>what the answer must name</td></tr>
+<tr><td><code>tool_name</code>, <code>tool_description</code>, <code>tool_input</code>, <code>capabilities</code></td><td>what the card shows</td></tr>
+<tr><td><code>expires_in_ms</code></td><td>how long the crab still waits, counted when the event left it</td></tr>
+</tbody>
+</table>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Method</th><th>Params</th><th>Answer</th></tr>
+</thead>
+<tbody>
+<tr><td><code>session/approval-answer</code></td><td><code>sessionId</code>, <code>requestId</code>, <code>decision</code> (<code>approve</code>, <code>allow_turn</code>, <code>deny</code>)</td><td><code>{ sessionId, requestId, decision }</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><code>allow_turn</code> runs this tool and every later tool of the same turn without asking again. The method is <code>a2a:manage</code>. A request that is unknown, already answered, expired or another session’s answers <code>-32005</code> and changes nothing.</p>
+<p>The request is held for the whole wait: a surface that opens the session’s stream while it waits receives it first, with the wait that is left, so its countdown ends with the crab’s. A surface that already saw it is not asked twice, and nothing is replayed once it is answered or expired, or on another session.</p>
+<p>The tool is denied when nobody is watching the session as the request goes out (at once, the denial an A2A turn always got), when nobody answers within 300 s, or when the turn is stopped. The desktop app’s own turn and the channels keep their own approval and never ask a remote surface. <code>message/stream</code> turns are not covered yet.</p>
+<p>A crab whose build predates these methods answers <code>-32601</code>.</p>
 <h2 id="examples"><a class="header" href="#examples">Examples</a></h2>
 <pre><code class="language-bash"># Discover the agent
 curl http://127.0.0.1:18790/.well-known/agent.json | jq .

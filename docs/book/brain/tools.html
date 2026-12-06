@@ -9,18 +9,18 @@
         <!-- Custom HTML head -->
         <!-- ============ Default: site-wide SEO ============ -->
         <meta property="og:type" content="website" />
-        <meta property="og:title" content="Built-in Tools - OpenCrabs" />
-        <meta property="og:description" content="OpenCrabs ships with 50+ tools available to the agent out of the box, plus support for user-defined dynamic tools." />
-            <meta property="og:image" content="https://docs.opencrabs.com/og/brain/tools.jpg" />
+        <meta property="og:title" content="OpenCrabs Documentation" />
+        <meta property="og:description" content="Documentation for OpenCrabs, the free open-source AI agent. No account and no API key. Setup guides, provider config, channel integrations, and API reference." />
+            <meta property="og:image" content="https://docs.opencrabs.com/img/og-docs.png" />
             <meta property="og:image:width" content="1200" />
-            <meta property="og:image:height" content="630" />
+            <meta property="og:image:height" content="642" />
         <meta property="og:site_name" content="OpenCrabs" />
         
         <!-- Twitter Card -->
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Built-in Tools - OpenCrabs" />
-        <meta name="twitter:description" content="OpenCrabs ships with 50+ tools available to the agent out of the box, plus support for user-defined dynamic tools." />
-            <meta name="twitter:image" content="https://docs.opencrabs.com/og/brain/tools.jpg" />
+        <meta name="twitter:title" content="OpenCrabs Documentation" />
+        <meta name="twitter:description" content="Documentation for OpenCrabs, the free open-source AI agent. No account and no API key." />
+            <meta name="twitter:image" content="https://docs.opencrabs.com/img/og-docs.png" />
         
         <!-- SEO -->
         <meta name="robots" content="index, follow" />
@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-e30f9087.js";
+            window.path_to_searchindex_js = "../searchindex-0dfe215a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-62414bb6.js"></script>
@@ -254,7 +254,7 @@
 <tr><th>Tool</th><th>Parameters</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code>web_search</code></td><td><code>query</code></td><td>Search the web (multi-engine fan-out; results deduped by URL across engines, v0.5.4)</td></tr>
+<tr><td><code>web_search</code></td><td><code>query</code></td><td>Search the web (multi-engine fan-out; results deduped by URL across engines, v0.5.4). Keenable joins as an optional engine from v0.6.2: enable <code>[providers.web_search.keenable]</code> in <code>config.toml</code>, key optional</td></tr>
 <tr><td><code>serper_search</code></td><td><code>query</code></td><td>Google SERP results via Serper; set the key in <code>keys.toml</code> (serper.dev) (v0.5.4)</td></tr>
 <tr><td><code>web_scrape</code></td><td><code>url</code></td><td>Native URL-to-markdown scraping with SSRF protection, sitemap crawling, JS-shell detection (v0.3.60)</td></tr>
 <tr><td><code>http_request</code></td><td><code>method</code>, <code>url</code>, <code>headers</code>, <code>body</code></td><td>Make HTTP requests</td></tr>
