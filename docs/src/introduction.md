@@ -2,7 +2,7 @@
 
 **OpenCrabs** is a self-hosted, provider-agnostic AI orchestration agent that runs as a single Rust binary. It automates your terminal, browser, channels (Telegram/Discord/Slack/WhatsApp/Trello), and codebase, all while respecting your privacy and keeping you in control.
 
-**13,214 tests** across providers, tools, channels, TUI, self-healing, and browser automation.
+**14,441 tests** across providers, tools, channels, TUI, self-healing, and browser automation.
 
 ## What Makes OpenCrabs Different
 
@@ -137,6 +137,14 @@
 - **A Windows exe that starts on a clean install (v0.6.0)**: the zip carries the four MSVC runtime DLLs beside both exes, so the archive starts with no Visual Studio and no vc_redist, and CI reads the PE import table so a regression cannot ship (#2257)
 - **An idle split window stops burning frames (v0.6.0)**: the rail's animation probe now resolves on the repaint cadence and its answer is reused in between, and the status row is resolved once per frame for every leaf instead of twice each (#2909)
 - **Your session titles stay the ones you gave them (v0.6.0)**: drift retitling applies to channel sessions only, because a short hand-picked title is nearly always word-disjoint from the last few turns and applying drift there renamed local sessions against the owner's will (#2882)
+- **One switch between your crab and a paired one (v0.6.2)**: the desktop app pairs with a crab on another machine, a swap rereads every store, and an open remote conversation follows its turn live (#3245, #3250)
+- **Remote tool approval with replay (v0.6.2)**: a remote turn that needs a tool approval publishes `approval_requested` on the session's event stream, the paired desktop app answers from a card above the composer, and a waiting approval survives a restart (#3249, #3251)
+- **Session writes over A2A behind `a2a:manage` (v0.6.2)**: `connect --scopes read,send,manage` mints it, `session/create` through `session/topics-merge` land on the remote crab, and the default scopes stay `read,send` (#3248)
+- **Custom providers in the models picker (v0.6.2)**: a dialog adds any OpenAI-compatible endpoint beside the built-in providers, no hand-editing of `config.toml` (#3294)
+- **Composer footer chips (v0.6.2)**: `/models` and `/cd` open from the footer on both front ends, and a split pane's status row carries the same chips (#3276, #3277, #3290)
+- **Kokoro-82M in the voice wizard (v0.6.2)**: download and preview run on a worker lane, voices nest under their provider with scroll paging, and a saved engine reloads as kokoro (#3057, #3244, #3261)
+- **Mermaid diagrams render in documents (v0.6.2)**: a fenced mermaid block paints as a diagram in the desktop app instead of staying raw text (#3266)
+- **Native desktop fixes on Linux (v0.6.2)**: X11 sessions get server decorations back and a vertically maximized window stays maximized after a restart (#3295, #3296)
 - **Voice messages in the window (v0.6.1)**: record from the composer microphone, hear it back with a seekable waveform, read the folded transcript, and the agent answers aloud only for the turn you spoke to (#3044, #3092, #3054, #3111, #3096)
 - **The Seeker is liquid glass and a calculator (v0.6.1)**: the recording orb is a procedural glass renderer animated by the voice wave, and a typed sum is evaluated with the answer printed above every row (#3044, #3050, #3066)
 - **The instance rail connects crabs to crabs (v0.6.1)**: pair one window to another from the rail's mark, hand a crab across, and read the remote transcript in place. A2A gains `session/list`, `session/transcript` and `tasks/list`, and a pairing code can mint a session shorter than 30 days (#2873, #2874, #2875)
