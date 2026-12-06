@@ -43,6 +43,7 @@ port = 18790
 - **`tasks/list`**: List tasks, active or settled, so a peer can see what it is carrying (v0.6.1).
 - **`session/list`**: List the agent's sessions (v0.6.1).
 - **`session/transcript`**: Read a session's transcript (v0.6.1).
+- **Session writes and `session/approval-answer`** (v0.6.2): create, rename, delete, and manage a session's topics on the remote crab, plus answering a remote tool approval. Gated behind `a2a:manage`; see [Session writes and remote tool approval](#session-writes-and-remote-tool-approval-v062).
 
 Active tasks are persisted to the database and restored on restart.
 
@@ -100,6 +101,44 @@ port = 18790
 ### Pairing sessions
 
 From v0.6.1 a peer can hand over a pairing code, and `opencrabs connect` turns it into a session that lives for a bounded time instead of forever. The default is 30 days; `--ttl 1h` mints a guest-style session for an hour. The same flag exists so a demo, a hand-off or a shared debugging window never leaves a permanent credential behind.
+
+## Session writes and remote tool approval (v0.6.2)
+
+A credential minted with `opencrabs connect --scopes read,send,manage` may write sessions on the remote crab. The default stays `read,send`, and a keyless loopback gateway never grants `a2a:manage`.
+
+| Method | Params | Answer |
+|---|---|---|
+| `session/create` | optional `title` | `{ sessionId, title }`, on the crab's running provider and model |
+| `session/rename` | `sessionId`, `title` | `{ sessionId, title }` |
+| `session/delete` | `sessionId` | `{ sessionId, deleted }`; the row is archived, its messages go |
+| `session/topic-create` | `parentId`, `title` | `{ sessionId, parentId, title }` |
+| `session/topic-attach` | `sessionId`, `parentId` | `{ sessionId, parentId }` |
+| `session/topics-set` | `sessionId`, `enabled` | `{ sessionId, enabled }` |
+| `session/topics-merge` | `sessionId` | `{ sessionId, merged }` |
+
+A missing session answers `-32001`, a blank title or a refused attach `-32602`, and a credential without `a2a:manage` `-32004`.
+
+### Tool approval on a remote turn
+
+A turn started by `message/send` that reaches a tool needing approval, under an `agent.approval_policy` that does not grant it, publishes `approval_requested` on the session's event stream (`GET /gui/events` for SSE, or `/gui/events/ws` for WebSocket) and waits for an answer:
+
+| Field | Meaning |
+|---|---|
+| `session_id`, `request_id` | what the answer must name |
+| `tool_name`, `tool_description`, `tool_input`, `capabilities` | what the card shows |
+| `expires_in_ms` | how long the crab still waits, counted when the event left it |
+
+| Method | Params | Answer |
+|---|---|---|
+| `session/approval-answer` | `sessionId`, `requestId`, `decision` (`approve`, `allow_turn`, `deny`) | `{ sessionId, requestId, decision }` |
+
+`allow_turn` runs this tool and every later tool of the same turn without asking again. The method is `a2a:manage`. A request that is unknown, already answered, expired or another session's answers `-32005` and changes nothing.
+
+The request is held for the whole wait: a surface that opens the session's stream while it waits receives it first, with the wait that is left, so its countdown ends with the crab's. A surface that already saw it is not asked twice, and nothing is replayed once it is answered or expired, or on another session.
+
+The tool is denied when nobody is watching the session as the request goes out (at once, the denial an A2A turn always got), when nobody answers within 300 s, or when the turn is stopped. The desktop app's own turn and the channels keep their own approval and never ask a remote surface. `message/stream` turns are not covered yet.
+
+A crab whose build predates these methods answers `-32601`.
 
 ## Examples
 
