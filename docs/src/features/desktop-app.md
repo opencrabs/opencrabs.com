@@ -30,6 +30,26 @@ From v0.6.1 the composer carries a microphone. Press it and the composer becomes
 
 When a voice note reaches the agent, the answer comes back aloud, spoken, for that turn. A typed message in the same conversation still gets a written answer: audio answers only the turn that spoke.
 
+## Remote crabs
+
+From v0.6.2 the desktop app pairs with a crab on another machine and holds both. One switch swaps between this machine's crab and the paired one, and the swap rereads every store, so the conversations, topics and projects you see are the remote crab's. An open remote conversation follows its turn live, and when the remote crab reaches a tool that needs approval, a card above the composer names the tool and answers it. Pairing and scopes live in [A2A](./a2a.md).
+
+## Custom providers in the models picker
+
+From v0.6.2 the picker takes any OpenAI-compatible endpoint: a dialog asks for the base URL, the model and the key, and the entry lands beside the built-in providers. No hand-editing of `config.toml`.
+
+## Footer chips
+
+The composer footer carries clickable chips: `/models` opens the model picker, `/cd` opens the working-directory picker. A split pane's status row carries the same chips, so the command you would have typed is a click instead.
+
+## Mermaid diagrams in documents
+
+From v0.6.2 a fenced `mermaid` block in a document paints as a diagram instead of staying raw text.
+
+## A first-run welcome turn
+
+A fresh profile starts with a welcome turn from the agent instead of an empty transcript, so the first thing the desktop app shows is the crab speaking, not a blank pane.
+
 ## The bang operator
 
 Typing `!` opens the editor dialog from the composer. It previews rich text and edits raw, with mouse and scroll, so a long draft can be shaped without fighting the single-line input.
