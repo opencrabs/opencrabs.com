@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: OpenCrabs\n"
-"POT-Creation-Date: 2026-12-04T16:33:29Z\n"
+"POT-Creation-Date: 2026-12-06T19:00:31Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -162,7 +162,7 @@ msgstr ""
 msgid "Dynamic Tools"
 msgstr ""
 
-#: src/SUMMARY.md:44 src/introduction.md:230 src/brain/tools.md:103
+#: src/SUMMARY.md:44 src/introduction.md:238 src/brain/tools.md:103
 #: src/features/browser.md:1
 msgid "Browser Automation"
 msgstr ""
@@ -368,7 +368,7 @@ msgstr ""
 msgid "Building from Source"
 msgstr ""
 
-#: src/SUMMARY.md:94 src/introduction.md:267 src/features/mission-control.md:71
+#: src/SUMMARY.md:94 src/introduction.md:275 src/features/mission-control.md:71
 #: src/features/mission-control.md:107 src/development/architecture.md:1
 msgid "Architecture"
 msgstr ""
@@ -381,7 +381,7 @@ msgstr ""
 msgid "Contributing"
 msgstr ""
 
-#: src/SUMMARY.md:97 src/features/a2a.md:166 src/development/security.md:1
+#: src/SUMMARY.md:97 src/features/a2a.md:205 src/development/security.md:1
 msgid "Security"
 msgstr ""
 
@@ -405,11 +405,10 @@ msgstr ""
 #
 #: src/introduction.md:5
 msgid ""
-"**13,214 tests** across providers, tools, channels, TUI, self-healing, and "
+"**14,441 tests** across providers, tools, channels, TUI, self-healing, and "
 "browser automation."
 msgstr ""
-"**13,214 tes** di providers, tools, kanal, TUI, penyembuhan mandiri, dan "
-"otomasi browser."
+"**14,441 tes** di providers, tools, kanal, TUI, penyembuhan mandiri, dan otomasi browser."
 
 #: src/introduction.md:7
 msgid "What Makes OpenCrabs Different"
@@ -1635,6 +1634,70 @@ msgstr ""
 
 #: src/introduction.md:140
 msgid ""
+"**One switch between your crab and a paired one (v0.6.2)**: the desktop app "
+"pairs with a crab on another machine, a swap rereads every store, and an "
+"open remote conversation follows its turn live (#3245, #3250)"
+msgstr ""
+"**Satu sakelar antara crab kamu dan crab yang dipasangkan (v0.6.2)**: aplikasi desktop berpasangan dengan crab di mesin lain, penukaran membaca ulang semua store, dan percakapan remote yang terbuka mengikuti gilirannya secara langsung (#3245, #3250)"
+
+#: src/introduction.md:141
+msgid ""
+"**Remote tool approval with replay (v0.6.2)**: a remote turn that needs a "
+"tool approval publishes `approval_requested` on the session's event stream, "
+"the paired desktop app answers from a card above the composer, and a waiting "
+"approval survives a restart (#3249, #3251)"
+msgstr ""
+"**Persetujuan tool remote dengan replay (v0.6.2)**: giliran remote yang perlu menyetujui sebuah tool menerbitkan `approval_requested` di event stream session, aplikasi desktop yang dipasangkan menjawab dari kartu di atas composer, dan persetujuan yang menunggu bertahan melewati restart (#3249, #3251)"
+
+#: src/introduction.md:142
+msgid ""
+"**Session writes over A2A behind `a2a:manage` (v0.6.2)**: `connect --scopes "
+"read,send,manage` mints it, `session/create` through `session/topics-merge` "
+"land on the remote crab, and the default scopes stay `read,send` (#3248)"
+msgstr ""
+"**Penulisan session lewat A2A di balik `a2a:manage` (v0.6.2)**: `connect --scopes read,send,manage` yang mencetaknya, `session/create` sampai `session/topics-merge` mendarat di crab remote, dan scope bawaan tetap `read,send` (#3248)"
+
+#: src/introduction.md:143
+msgid ""
+"**Custom providers in the models picker (v0.6.2)**: a dialog adds any OpenAI-"
+"compatible endpoint beside the built-in providers, no hand-editing of "
+"`config.toml` (#3294)"
+msgstr ""
+"**Providers kustom di pemilih models (v0.6.2)**: dialog menambahkan endpoint apa pun yang kompatibel OpenAI di samping providers bawaan, tanpa menyunting `config.toml` dengan tangan (#3294)"
+
+#: src/introduction.md:144
+msgid ""
+"**Composer footer chips (v0.6.2)**: `/models` and `/cd` open from the footer "
+"on both front ends, and a split pane's status row carries the same chips "
+"(#3276, #3277, #3290)"
+msgstr ""
+"**Chip di footer composer (v0.6.2)**: `/models` dan `/cd` terbuka dari footer di kedua antarmuka, dan baris status panel terpisah membawa chip yang sama (#3276, #3277, #3290)"
+
+#: src/introduction.md:145
+msgid ""
+"**Kokoro-82M in the voice wizard (v0.6.2)**: download and preview run on a "
+"worker lane, voices nest under their provider with scroll paging, and a "
+"saved engine reloads as kokoro (#3057, #3244, #3261)"
+msgstr ""
+"**Kokoro-82M di wizard suara (v0.6.2)**: unduhan dan pratinjau berjalan di worker lane, suara bersarang di bawah providernya dengan paging scroll, dan engine yang disimpan dimuat ulang sebagai kokoro (#3057, #3244, #3261)"
+
+#: src/introduction.md:146
+msgid ""
+"**Mermaid diagrams render in documents (v0.6.2)**: a fenced mermaid block "
+"paints as a diagram in the desktop app instead of staying raw text (#3266)"
+msgstr ""
+"**Diagram mermaid dirender di dokumen (v0.6.2)**: blok mermaid yang dipagari tergambar sebagai diagram di aplikasi desktop alih-alih tetap teks mentah (#3266)"
+
+#: src/introduction.md:147
+msgid ""
+"**Native desktop fixes on Linux (v0.6.2)**: X11 sessions get server "
+"decorations back and a vertically maximized window stays maximized after a "
+"restart (#3295, #3296)"
+msgstr ""
+"**Perbaikan desktop native di Linux (v0.6.2)**: sesi X11 kembali mendapatkan dekorasi server dan jendela yang dimaksimalkan vertikal tetap termaksimalkan setelah restart (#3295, #3296)"
+
+#: src/introduction.md:148
+msgid ""
 "**Voice messages in the window (v0.6.1)**: record from the composer "
 "microphone, hear it back with a seekable waveform, read the folded "
 "transcript, and the agent answers aloud only for the turn you spoke to "
@@ -1645,7 +1708,7 @@ msgstr ""
 "dan agen menjawab dengan suara hanya untuk giliran yang Anda bicarakan "
 "(#3044, #3092, #3054, #3111, #3096)"
 
-#: src/introduction.md:141
+#: src/introduction.md:149
 msgid ""
 "**The Seeker is liquid glass and a calculator (v0.6.1)**: the recording orb "
 "is a procedural glass renderer animated by the voice wave, and a typed sum "
@@ -1656,7 +1719,7 @@ msgstr ""
 "dan penjumlahan yang diketik dihitung dengan jawaban dicetak di atas setiap "
 "baris (#3044, #3050, #3066)"
 
-#: src/introduction.md:142
+#: src/introduction.md:150
 msgid ""
 "**The instance rail connects crabs to crabs (v0.6.1)**: pair one window to "
 "another from the rail's mark, hand a crab across, and read the remote "
@@ -1670,7 +1733,7 @@ msgstr ""
 "transcript` dan `tasks/list`, dan kode pemasangan dapat membuat sesi kurang "
 "dari 30 hari (#2873, #2874, #2875)"
 
-#: src/introduction.md:143
+#: src/introduction.md:151
 msgid ""
 "**A hint row under the composer (v0.6.1)**: the card rides on the composer "
 "and names the task, the follow-up offer becomes a card the arrows can walk, "
@@ -1681,7 +1744,7 @@ msgstr ""
 "saran yang dibuang tetap tersembunyi selama tujuh hari (#2279, #3102, #3101, "
 "#3120)"
 
-#: src/introduction.md:144
+#: src/introduction.md:152
 msgid ""
 "**Background tasks are visible and stoppable (v0.6.1)**: `/tasks` lists them "
 "with their output on both frontends, and the strip opens into a list, a "
@@ -1691,7 +1754,7 @@ msgstr ""
 "mencantumkannya beserta keluarannya di kedua frontend, dan strip membuka "
 "daftar, tampilan detail, dan pembatalan (#2940)"
 
-#: src/introduction.md:145
+#: src/introduction.md:153
 msgid ""
 "**`cmd/ctrl+1..9` jumps to the nth topic (v0.6.1)**: topics win over "
 "sessions, digit 0 opens the tenth (#3166)"
@@ -1699,7 +1762,7 @@ msgstr ""
 "**`cmd/ctrl+1..9` melompat ke topik ke-n (v0.6.1)**: topik menang atas sesi, "
 "digit 0 membuka yang kesepuluh (#3166)"
 
-#: src/introduction.md:146
+#: src/introduction.md:154
 msgid ""
 "**The window hot-reloads config.toml (v0.6.1)**: one reload pass serves both "
 "front ends, no restart (#3040)"
@@ -1707,7 +1770,7 @@ msgstr ""
 "**Jendela memuat ulang config.toml saat berjalan (v0.6.1)**: satu pass "
 "reload melayani kedua front end, tanpa restart (#3040)"
 
-#: src/introduction.md:148
+#: src/introduction.md:156
 msgid ""
 "**doctor --fix repair mode (v0.3.83)**: stuck cron rows, stale markers and "
 "broken permissions are repaired on the spot instead of only reported"
@@ -1715,7 +1778,7 @@ msgstr ""
 "**Mode perbaikan doctor --fix (v0.3.83)**: baris cron macet, marker basi, "
 "dan izin rusak diperbaiki di tempat alih-alih sekadar dilaporkan"
 
-#: src/introduction.md:149
+#: src/introduction.md:157
 msgid ""
 "**Per-path write locks (v0.3.83)**: concurrent writes to the same file "
 "serialize; the last writer no longer silently wins"
@@ -1723,7 +1786,7 @@ msgstr ""
 "**Kunci tulis per path (v0.3.83)**: penulisan bersamaan ke file yang sama "
 "diserialisasi; penulis terakhir tidak lagi menang diam-diam"
 
-#: src/introduction.md:150
+#: src/introduction.md:158
 msgid ""
 "**Sub-agent worktree isolation (v0.3.83)**: each child agent gets its own "
 "worktree and branch, so a fan-out cannot clobber the shared tree"
@@ -1731,7 +1794,7 @@ msgstr ""
 "**Isolasi worktree sub-agent (v0.3.83)**: setiap agen anak mendapat worktree "
 "dan branch sendiri, sehingga fan-out tidak bisa merusak pohon bersama"
 
-#: src/introduction.md:151
+#: src/introduction.md:159
 msgid ""
 "**Type-aware acceptance criteria (v0.3.83)**: plan criteria are enforced "
 "against the toolchain the project actually uses (#1133)"
@@ -1739,7 +1802,7 @@ msgstr ""
 "**Kriteria penerimaan sadar-tipe (v0.3.83)**: kriteria rencana ditegakkan "
 "terhadap toolchain yang benar-benar dipakai proyek (#1133)"
 
-#: src/introduction.md:152
+#: src/introduction.md:160
 msgid ""
 "**Project-aware plan verification (v0.3.83)**: plans verify with the "
 "project's own commands, not always cargo, and find the project from the "
@@ -1749,7 +1812,7 @@ msgstr ""
 "perintah proyeknya sendiri, bukan selalu cargo, dan menemukan proyek dari "
 "folder session"
 
-#: src/introduction.md:153
+#: src/introduction.md:161
 msgid ""
 "**/stop cancels immediately (v0.3.83)**: interrupts during provider "
 "handshake and retry backoffs (#1148)"
@@ -1757,7 +1820,7 @@ msgstr ""
 "**/stop membatalkan seketika (v0.3.83)**: menyela bahkan saat handshake "
 "provider dan jeda retry (#1148)"
 
-#: src/introduction.md:154
+#: src/introduction.md:162
 msgid ""
 "**A2A session resume (v0.3.83)**: sessions resume by context id, the gateway "
 "is profile-addressed (#1159, #1161)"
@@ -1765,7 +1828,7 @@ msgstr ""
 "**Resume session A2A (v0.3.83)**: session diresume berdasarkan context id, "
 "gateway dialamatkan per profil (#1159, #1161)"
 
-#: src/introduction.md:155
+#: src/introduction.md:163
 msgid ""
 "**DeepSeek thinking knobs (v0.3.83)**: DeepSeek gets the thinking parameters "
 "it actually reads, plus tool-call-only turn handling"
@@ -1773,7 +1836,7 @@ msgstr ""
 "**Kenop thinking DeepSeek (v0.3.83)**: DeepSeek mendapat parameter thinking "
 "yang benar-benar dibacanya, plus penanganan giliran khusus tool-call"
 
-#: src/introduction.md:156
+#: src/introduction.md:164
 msgid ""
 "**session_id log correlation (v0.3.82)**: every turn opens a tracing span "
 "carrying its session id, and cron jobs and the RSI engine get their own, so "
@@ -1783,7 +1846,7 @@ msgstr ""
 "berisi session id-nya, tugas cron dan mesin RSI punya miliknya sendiri, jadi "
 "satu grep menyusun ulang seluruh giliran dari log harian bersama"
 
-#: src/introduction.md:157
+#: src/introduction.md:165
 msgid ""
 "**Logger reliability (v0.3.82)**: the logger stops dropping events and stops "
 "writing to the TUI's terminal; a stalled write can no longer silence every "
@@ -1793,7 +1856,7 @@ msgstr ""
 "menulis ke terminal TUI; penulisan yang macet tidak lagi membungkam logging "
 "thread lain"
 
-#: src/introduction.md:158
+#: src/introduction.md:166
 msgid ""
 "**User-owned brain files protected (v0.3.82)**: SOUL.md, USER.md and "
 "MEMORY.md are never merged into from upstream, and directives route to "
@@ -1803,7 +1866,7 @@ msgstr ""
 "MEMORY.md tidak pernah diisi dari upstream, dan direktif dialihkan ke "
 "AGENTS.md, yang selalu dimuat"
 
-#: src/introduction.md:159
+#: src/introduction.md:167
 msgid ""
 "**Config section unification (v0.3.82)**: the legacy `[gateway]` spelling is "
 "migrated on disk to `[a2a]`, so one name survives a reload round trip"
@@ -1812,7 +1875,7 @@ msgstr ""
 "dimigrasikan di disk menjadi `[a2a]`, jadi satu nama bertahan melewati "
 "putaran reload"
 
-#: src/introduction.md:160
+#: src/introduction.md:168
 msgid ""
 "**Chunk-hash caching (v0.3.82)**: memory skips re-embedding chunks whose "
 "content has not changed"
@@ -1820,7 +1883,7 @@ msgstr ""
 "**Cache chunk-hash (v0.3.82)**: memori melewatkan embedding ulang chunk yang "
 "isinya tidak berubah"
 
-#: src/introduction.md:161
+#: src/introduction.md:169
 msgid ""
 "**Pre-release binaries (v0.3.82)**: five platform targets plus SHA256SUMS, "
 "published as a rolling pre-release so contributors can test unreleased code "
@@ -1831,7 +1894,7 @@ msgstr ""
 "kode yang belum dirilis tanpa menunggu tag. Dijalankan sesuai permintaan, "
 "bukan setiap push"
 
-#: src/introduction.md:162
+#: src/introduction.md:170
 msgid ""
 "**Rate-limit bail (v0.3.82)**: a long Telegram rate-limit window returns "
 "immediately instead of parking the send inline"
@@ -1839,7 +1902,7 @@ msgstr ""
 "**Pelepasan rate-limit (v0.3.82)**: jendela rate-limit Telegram yang panjang "
 "langsung kembali alih-alih memarkir pengiriman di antrean"
 
-#: src/introduction.md:163
+#: src/introduction.md:171
 msgid ""
 "**In-tree memory store (v0.3.81)**: the qmd dependency is dropped; SQLite "
 "FTS5 + vector search owned in-tree"
@@ -1847,7 +1910,7 @@ msgstr ""
 "**Penyimpanan memori in-tree (v0.3.81)**: dependensi qmd dihapus; pencarian "
 "SQLite FTS5 + vektor dikelola in-tree"
 
-#: src/introduction.md:164
+#: src/introduction.md:172
 msgid ""
 "**External index paths (v0.3.81)**: memory search reads indexes outside the "
 "profile directory, default-deny in shared sessions"
@@ -1855,7 +1918,7 @@ msgstr ""
 "**Path indeks eksternal (v0.3.81)**: pencarian memori membaca indeks di luar "
 "direktori profil, default-deny di session bersama"
 
-#: src/introduction.md:165
+#: src/introduction.md:173
 msgid ""
 "**Mermaid as images on Telegram (v0.3.81)**: diagrams render as images while "
 "tables stay native formatting"
@@ -1863,7 +1926,7 @@ msgstr ""
 "**Mermaid sebagai gambar di Telegram (v0.3.81)**: diagram dirender sebagai "
 "gambar sementara tabel tetap formatting natif"
 
-#: src/introduction.md:166
+#: src/introduction.md:174
 msgid ""
 "**Qwen reasoning across turns (v0.3.81)**: preserve_thinking, family-gated "
 "thinking knobs, recommended effort tier by default, hosted Qwen reachable "
@@ -1873,7 +1936,7 @@ msgstr ""
 "thinking per keluarga, tier effort rekomendasi secara default, Qwen hosted "
 "terjangkau di mana saja"
 
-#: src/introduction.md:167
+#: src/introduction.md:175
 msgid ""
 "**keys.toml key-loss fix (v0.3.81)**, provider API keys no longer dropped at "
 "runtime; poisoned keys self-heal"
@@ -1881,7 +1944,7 @@ msgstr ""
 "**Perbaikan kehilangan kunci keys.toml (v0.3.81)**, kunci API provider tidak "
 "lagi hilang saat runtime; kunci yang teracuni menyembuhkan diri"
 
-#: src/introduction.md:168
+#: src/introduction.md:176
 msgid ""
 "**Early loop detection (v0.3.81)**: repeating tool rounds caught before the "
 "provider rejects the turn"
@@ -1889,7 +1952,7 @@ msgstr ""
 "**Deteksi loop dini (v0.3.81)**: putaran tool berulang tertangkap sebelum "
 "provider menolak giliran"
 
-#: src/introduction.md:169
+#: src/introduction.md:177
 msgid ""
 "**RSI engine gate (v0.3.81)**: autonomous RSI off by default for headless "
 "daemons, opt in with `rsi_enabled`"
@@ -1897,7 +1960,7 @@ msgstr ""
 "**Gerbang mesin RSI (v0.3.81)**: RSI otonom mati secara default untuk daemon "
 "headless, aktifkan dengan `rsi_enabled`"
 
-#: src/introduction.md:170
+#: src/introduction.md:178
 msgid ""
 "**memory_search scope (v0.3.80)**: search daily logs (`memory`), brain files "
 "(`brain`), or both (`all`); brain files are indexed on write"
@@ -1905,7 +1968,7 @@ msgstr ""
 "**Cakupan memory_search (v0.3.80)**: cari log harian (`memory`), brain files "
 "(`brain`), atau keduanya (`all`); brain files diindeks saat ditulis"
 
-#: src/introduction.md:171
+#: src/introduction.md:179
 msgid ""
 "**Chunked memory retrieval (v0.3.80)**: documents chunked before embedding "
 "so later chunks are searchable; recall ranked with BM25"
@@ -1914,7 +1977,7 @@ msgstr ""
 "embedding sehingga chunk belakang tetap bisa dicari; recall diperingkat "
 "dengan BM25"
 
-#: src/introduction.md:172
+#: src/introduction.md:180
 msgid ""
 "**Slack-native rendering (v0.3.80)**: tables and headings arrive in Slack's "
 "own shape instead of raw markdown"
@@ -1922,7 +1985,7 @@ msgstr ""
 "**Rendering natif Slack (v0.3.80)**: tabel dan heading datang dalam format "
 "Slack sendiri alih-alih markdown mentah"
 
-#: src/introduction.md:173
+#: src/introduction.md:181
 msgid ""
 "**Owner-gated channel commands (v0.3.80)**: custom commands and skills are "
 "owner-only on the channel catch-all arm in groups"
@@ -1930,7 +1993,7 @@ msgstr ""
 "**Perintah channel terkunci owner (v0.3.80)**: perintah dan skills kustom "
 "hanya untuk owner pada lengan catch-all channel di grup"
 
-#: src/introduction.md:174
+#: src/introduction.md:182
 msgid ""
 "**RSI convergence gates (v0.3.80)**: self-improvement pauses on convergence, "
 "backs off on zero-improvement streaks, hashes findings by stable identity"
@@ -1939,7 +2002,7 @@ msgstr ""
 "konvergen, mundur saat beruntun tanpa perbaikan, meng-hash temuan "
 "berdasarkan identitas stabil"
 
-#: src/introduction.md:175
+#: src/introduction.md:183
 msgid ""
 "**Loop guards (v0.3.80)**: announcement and near-match repetition guards on "
 "all tools; loop-detector kills reach the fallback chain"
@@ -1948,7 +2011,7 @@ msgstr ""
 "hampir-identik di semua tools; tembakan detektor loop sampai ke rantai "
 "fallback"
 
-#: src/introduction.md:176
+#: src/introduction.md:184
 msgid ""
 "**Browser inventory mode (v0.3.80)**: bare `browser_find` enumerates every "
 "clickable element on the page"
@@ -1956,7 +2019,7 @@ msgstr ""
 "**Mode inventaris browser (v0.3.80)**: `browser_find` polos menghitung "
 "setiap elemen yang bisa diklik di halaman"
 
-#: src/introduction.md:177
+#: src/introduction.md:185
 msgid ""
 "**Brain-file template updates (v0.3.80)**: AGENTS.md, BOOT.md, and SOUL.md "
 "templates changed; seeding never overwrites existing files, so diff against "
@@ -1968,7 +2031,7 @@ msgstr ""
 "terhadap `src/docs/reference/templates/` dan merge manual jika Anda ingin "
 "default baru"
 
-#: src/introduction.md:178
+#: src/introduction.md:186
 msgid ""
 "**System brain rebuild**: brain files rebuilt from disk when changed, no "
 "restart needed"
@@ -1976,7 +2039,7 @@ msgstr ""
 "**Rebuild brain sistem**: brain files dibangun ulang dari disk saat berubah, "
 "tanpa perlu restart"
 
-#: src/introduction.md:179
+#: src/introduction.md:187
 msgid ""
 "**Proactive tool discovery**: searches for available tools before claiming "
 "inability"
@@ -1984,7 +2047,7 @@ msgstr ""
 "**Penemuan tools proaktif**: mencari tools yang tersedia sebelum mengaku "
 "tidak bisa"
 
-#: src/introduction.md:180
+#: src/introduction.md:188
 msgid ""
 "**Multilanguage prompt analyzer (v0.3.67)**: shared PromptAnalyzer with soft-"
 "nudge on TUI and Telegram, 6 language packs (EN/ES/FR/ID/PT/RU)"
@@ -1992,7 +2055,7 @@ msgstr ""
 "**Analyzer prompt multi-bahasa (v0.3.67)**: PromptAnalyzer bersama dengan "
 "dorongan lembut di TUI dan Telegram, 6 paket bahasa (EN/ES/FR/ID/PT/RU)"
 
-#: src/introduction.md:181
+#: src/introduction.md:189
 msgid ""
 "**Plan mode (v0.3.67-v0.3.68)**: design/checklist tracks, persistent plan "
 "card, `/plan <query>` command, agent self-approval when user grants autonomy"
@@ -2001,7 +2064,7 @@ msgstr ""
 "persisten, perintah `/plan <query>`, persetujuan-diri agen saat pengguna "
 "memberi otonomi"
 
-#: src/introduction.md:182
+#: src/introduction.md:190
 msgid ""
 "**Click-to-expand (v0.3.69)**: left-click a tool-call or reasoning block to "
 "expand just that block, complementing Ctrl+O"
@@ -2009,7 +2072,7 @@ msgstr ""
 "**Klik-untuk-membuka (v0.3.69)**: klik kiri pada blok tool-call atau "
 "penalaran untuk membuka blok itu saja, melengkapi Ctrl+O"
 
-#: src/introduction.md:183
+#: src/introduction.md:191
 msgid ""
 "**Skills review_gate (v0.3.70)**: frontmatter declaration for high-stakes "
 "skills that require user approval before side effects"
@@ -2017,7 +2080,7 @@ msgstr ""
 "**review_gate skills (v0.3.70)**: deklarasi frontmatter untuk skills "
 "berisiko tinggi yang memerlukan persetujuan pengguna sebelum efek samping"
 
-#: src/introduction.md:184
+#: src/introduction.md:192
 msgid ""
 "**JIT tool activation**: extended tools activated on-demand, no pre-"
 "registration needed"
@@ -2025,7 +2088,7 @@ msgstr ""
 "**Aktivasi tools JIT**: tools extended diaktifkan sesuai permintaan, tanpa "
 "pra-registrasi"
 
-#: src/introduction.md:185
+#: src/introduction.md:193
 msgid ""
 "**Config auto-repair**: auto-repair broken config.toml, never poison last-"
 "good config"
@@ -2033,7 +2096,7 @@ msgstr ""
 "**Perbaikan konfigurasi otomatis**: config.toml rusak diperbaiki otomatis, "
 "konfigurasi terakhir-yang-baik tidak pernah dirusak"
 
-#: src/introduction.md:186
+#: src/introduction.md:194
 msgid ""
 "**Context budget management**: 65% soft / 90% hard compaction thresholds "
 "with LLM fallback"
@@ -2041,19 +2104,19 @@ msgstr ""
 "**Manajemen anggaran konteks**: ambang compaction 65% lunak / 90% keras "
 "dengan fallback LLM"
 
-#: src/introduction.md:187
+#: src/introduction.md:195
 msgid ""
 "**Stuck stream detection**: 2048-byte rolling window catches repeating "
 "patterns"
 msgstr ""
 "**Deteksi stream macet**: jendela bergulir 2048 byte menangkap pola berulang"
 
-#: src/introduction.md:188
+#: src/introduction.md:196
 msgid "**Gaslighting defense**: strips tool-refusal preambles mid-turn"
 msgstr ""
 "**Pertahanan gaslighting**: membuang pembuka penolakan-tool di tengah giliran"
 
-#: src/introduction.md:189
+#: src/introduction.md:197
 msgid ""
 "**Deliver build outcomes (v0.3.61)**: rebuild/evolve results reach whoever "
 "asked, across channels and TUI"
@@ -2061,11 +2124,11 @@ msgstr ""
 "**Pengiriman hasil build (v0.3.61)**: hasil rebuild/evolve sampai ke siapa "
 "pun yang meminta, di semua channels dan TUI"
 
-#: src/introduction.md:191
+#: src/introduction.md:199
 msgid "Terminal UI"
 msgstr "UI Terminal"
 
-#: src/introduction.md:192
+#: src/introduction.md:200
 msgid ""
 "**Native markdown rendering**: emphasis, lists, links, and task items render "
 "directly in the terminal"
@@ -2073,14 +2136,14 @@ msgstr ""
 "**Rendering markdown natif**: penekanan, daftar, tautan, dan item tugas "
 "dirender langsung di terminal"
 
-#: src/introduction.md:193
+#: src/introduction.md:201
 msgid ""
 "**Real-time tok/s throughput meter**: live tokens-per-second during streaming"
 msgstr ""
 "**Pengukur tok/s waktu-nyata**: token per detik secara langsung saat "
 "streaming"
 
-#: src/introduction.md:194
+#: src/introduction.md:202
 msgid ""
 "**Version display (v0.3.73)**: show the running version on the TUI header "
 "and in channel /help + /usage"
@@ -2088,7 +2151,7 @@ msgstr ""
 "**Tampilan versi (v0.3.73)**: versi yang berjalan ditampilkan di header TUI "
 "dan di /help + /usage channel"
 
-#: src/introduction.md:195
+#: src/introduction.md:203
 msgid ""
 "**3-state reasoning expand (v0.3.74)**: click or Ctrl+O cycles a reasoning "
 "block collapsed → capped → full, so it never floods the view"
@@ -2096,7 +2159,7 @@ msgstr ""
 "**Pembukaan penalaran 3-keadaan (v0.3.74)**: klik atau Ctrl+O memutar blok "
 "penalaran tertutup → dibatasi → penuh, jadi tidak pernah membanjiri tampilan"
 
-#: src/introduction.md:196
+#: src/introduction.md:204
 msgid ""
 "**Per-turn headers (v0.3.75)**: every turn gets a one-line summary header, "
 "its working-out folds into it, and turns fold by default so the view stays "
@@ -2106,7 +2169,7 @@ msgstr ""
 "satu baris, proses berpikirnya dilipat ke dalamnya, dan giliran terlipat "
 "secara default sehingga tampilan tetap bersih"
 
-#: src/introduction.md:197
+#: src/introduction.md:205
 msgid ""
 "**Group tool calls (v0.3.61)**: consecutive tool calls collapse into one "
 "expandable block, keeping the TUI clean during multi-step operations"
@@ -2115,7 +2178,7 @@ msgstr ""
 "satu blok yang bisa dibuka, menjaga TUI tetap bersih selama operasi banyak "
 "langkah"
 
-#: src/introduction.md:198
+#: src/introduction.md:206
 msgid ""
 "**Fold intermediate text (v0.3.61)**: intermediate processing text folds "
 "into the same in-place log as tool calls, so only the final answer stays "
@@ -2125,17 +2188,17 @@ msgstr ""
 "di tempat yang sama dengan tool call, jadi hanya jawaban akhir yang tetap "
 "terlihat"
 
-#: src/introduction.md:199
+#: src/introduction.md:207
 msgid "**Session search**: search filter + viewport scroll across all sessions"
 msgstr ""
 "**Pencarian session**: filter pencarian + gulir viewport di semua sessions"
 
-#: src/introduction.md:200
+#: src/introduction.md:208
 msgid "**Split panes**: tmux-style parallel sessions with layout persistence"
 msgstr ""
 "**Panel terpisah**: sessions paralel gaya tmux dengan persistensi layout"
 
-#: src/introduction.md:201
+#: src/introduction.md:209
 msgid ""
 "**Clipboard image paste**: paste images from browser or any app directly "
 "into TUI"
@@ -2143,19 +2206,19 @@ msgstr ""
 "**Tempel gambar dari clipboard**: tempel gambar dari browser atau aplikasi "
 "apa pun langsung ke TUI"
 
-#: src/introduction.md:202
+#: src/introduction.md:210
 msgid "**Plan pinning**: active plan pinned at end of prompt each turn"
 msgstr ""
 "**Penyematan rencana**: rencana aktif disemat di akhir prompt setiap giliran"
 
-#: src/introduction.md:203
+#: src/introduction.md:211
 msgid ""
 "**Agent-driven onboarding**: personalized first-time setup with guided flow"
 msgstr ""
 "**Onboarding digerakkan agen**: penyiapan pertama yang dipersonalisasi "
 "dengan alur terpandu"
 
-#: src/introduction.md:204
+#: src/introduction.md:212
 msgid ""
 "**`/goal` autonomous loop**: set a goal and the agent loops until an LLM "
 "judge says it's done, with pause/resume/status controls"
@@ -2163,7 +2226,7 @@ msgstr ""
 "**Loop otonom `/goal`**: tetapkan tujuan dan agen berputar sampai juri LLM "
 "bilang selesai, dengan kontrol jeda/lanjut/status"
 
-#: src/introduction.md:205
+#: src/introduction.md:213
 msgid ""
 "**Self-goaling (v0.3.61)**: agent can set and drive its own multi-turn goals "
 "via `goal_manage` tool without user invoking `/goal`"
@@ -2172,11 +2235,11 @@ msgstr ""
 "menggerakkan tujuan multi-gilirannya sendiri lewat tool `goal_manage` tanpa "
 "pengguna memanggil `/goal`"
 
-#: src/introduction.md:207
+#: src/introduction.md:215
 msgid "Developer Experience"
 msgstr "Pengalaman Developer"
 
-#: src/introduction.md:208
+#: src/introduction.md:216
 msgid ""
 "**50+ built-in tools**: file ops, bash, web search, code execution, browser "
 "automation, image gen, voice, PDF rendering"
@@ -2184,7 +2247,7 @@ msgstr ""
 "**50+ tools bawaan**: operasi file, bash, pencarian web, eksekusi kode, "
 "otomasi browser, generasi gambar, suara, rendering PDF"
 
-#: src/introduction.md:209
+#: src/introduction.md:217
 msgid ""
 "**Unified parallel web search (v0.3.73)**: web_search, exa_search, and "
 "brave_search fan out in parallel under a single web_search tool"
@@ -2192,7 +2255,7 @@ msgstr ""
 "**Pencarian web paralel terpadu (v0.3.73)**: web_search, exa_search, dan "
 "brave_search menyebar paralel di bawah satu tool web_search"
 
-#: src/introduction.md:210
+#: src/introduction.md:218
 msgid ""
 "**web_scrape**: native URL-to-markdown scraping with SSRF protection, "
 "sitemap crawling, JS-shell detection, and profile-aware export"
@@ -2200,7 +2263,7 @@ msgstr ""
 "**web_scrape**: scraping URL-ke-markdown natif dengan proteksi SSRF, "
 "perayapan sitemap, deteksi JS-shell, dan ekspor sadar-profil"
 
-#: src/introduction.md:211
+#: src/introduction.md:219
 msgid ""
 "**DDG captcha detection (v0.3.73)**: detect DuckDuckGo captcha via HTTP 202 "
 "+ structural form check"
@@ -2208,7 +2271,7 @@ msgstr ""
 "**Deteksi captcha DDG (v0.3.73)**: captcha DuckDuckGo terdeteksi lewat HTTP "
 "202 + pemeriksaan form struktural"
 
-#: src/introduction.md:212
+#: src/introduction.md:220
 msgid ""
 "**Built-in /github skill**: full gh CLI control for issues, PRs, code "
 "reviews, repo management"
@@ -2216,14 +2279,14 @@ msgstr ""
 "**Skill /github bawaan**: kendali penuh gh CLI untuk issues, PR, review "
 "kode, dan manajemen repo"
 
-#: src/introduction.md:213
+#: src/introduction.md:221
 msgid ""
 "**Proactive tool discovery**: agent finds tools before saying \"I can't\""
 msgstr ""
 "**Penemuan tools proaktif**: agen menemukan tools sebelum bilang \"saya "
 "tidak bisa\""
 
-#: src/introduction.md:214
+#: src/introduction.md:222
 msgid ""
 "**Skills system**: workflow templates with fuzzy-finding, auto-registered as "
 "slash commands"
@@ -2231,13 +2294,13 @@ msgstr ""
 "**Sistem skills**: templat alur kerja dengan pencarian fuzzy, otomatis "
 "terdaftar sebagai slash command"
 
-#: src/introduction.md:215
+#: src/introduction.md:223
 msgid "**Dynamic tools**: runtime-defined via TOML (HTTP + shell executors)"
 msgstr ""
 "**Tools dinamis**: didefinisikan saat runtime lewat TOML (eksekutor HTTP + "
 "shell)"
 
-#: src/introduction.md:216
+#: src/introduction.md:224
 msgid ""
 "**Projects system**: dedicated sessions with per-project brain overlays, "
 "file archiving, and color badges"
@@ -2245,7 +2308,7 @@ msgstr ""
 "**Sistem projects**: sessions khusus dengan overlay brain per proyek, "
 "pengarsipan file, dan lencana warna"
 
-#: src/introduction.md:217
+#: src/introduction.md:225
 msgid ""
 "**Hashline editing**: hash-anchored file editing with batch support and "
 "collision detection"
@@ -2253,7 +2316,7 @@ msgstr ""
 "**Editing hashline**: editing file berjangkar hash dengan dukungan batch dan "
 "deteksi tabrakan"
 
-#: src/introduction.md:218
+#: src/introduction.md:226
 msgid ""
 "**Mission Control**: full-screen dashboard with RSI inbox, activity log, and "
 "cron schedule"
@@ -2261,7 +2324,7 @@ msgstr ""
 "**Mission Control**: dasbor layar penuh dengan kotak masuk RSI, log "
 "aktivitas, dan jadwal cron"
 
-#: src/introduction.md:219
+#: src/introduction.md:227
 msgid ""
 "**RTK auto-download**: bundled 4MB proxy for 53.5% token savings on 100+ "
 "commands"
@@ -2269,7 +2332,7 @@ msgstr ""
 "**Unduh-otomatis RTK**: proxy 4MB bawaan untuk penghematan token 53,5% pada "
 "100+ perintah"
 
-#: src/introduction.md:220
+#: src/introduction.md:228
 msgid ""
 "**Confidential file protection**: SSH keys, .env, credentials protected by "
 "default"
@@ -2277,13 +2340,13 @@ msgstr ""
 "**Proteksi file rahasia**: kunci SSH, .env, kredensial terlindungi secara "
 "default"
 
-#: src/introduction.md:221
+#: src/introduction.md:229
 msgid "**AGENTS always-loaded**: hard rules and governance enforced every turn"
 msgstr ""
 "**AGENTS selalu dimuat**: aturan keras dan tata kelola ditegakkan setiap "
 "giliran"
 
-#: src/introduction.md:222 src/introduction.md:225
+#: src/introduction.md:230 src/introduction.md:233
 msgid ""
 "**Config-driven debug_logs (v0.3.71)**: toggle debug logs with hot-reload, "
 "no restart needed"
@@ -2291,7 +2354,7 @@ msgstr ""
 "**debug_logs dari konfigurasi (v0.3.71)**: aktif/nonaktifkan log debug "
 "dengan hot-reload, tanpa restart"
 
-#: src/introduction.md:223 src/introduction.md:224
+#: src/introduction.md:231 src/introduction.md:232
 msgid ""
 "**Secret redaction scope (v0.3.71)**: scope redaction to global/group/DM "
 "with `/redact` command"
@@ -2299,13 +2362,13 @@ msgstr ""
 "**Cakupan redaksi rahasia (v0.3.71)**: batasi redaksi ke global/grup/DM "
 "dengan perintah `/redact`"
 
-#: src/introduction.md:226
+#: src/introduction.md:234
 msgid "**Tmux watchdog (v0.3.71)**: pane-only kill, 30s warning, auto-reattach"
 msgstr ""
 "**Anjing penjaga Tmux (v0.3.71)**: hanya membunuh pane, peringatan 30 detik, "
 "sambung-ulang otomatis"
 
-#: src/introduction.md:227
+#: src/introduction.md:235
 msgid ""
 "**Plan-gate three-state (v0.3.71)**: GateDecision with bash going to "
 "approval in post-init Editing"
@@ -2313,7 +2376,7 @@ msgstr ""
 "**Gerbang rencana tiga-keadaan (v0.3.71)**: GateDecision dengan bash menuju "
 "persetujuan di Editing pasca-init"
 
-#: src/introduction.md:228
+#: src/introduction.md:236
 msgid ""
 "**MCP-style ToolHints (v0.3.71)**: risk model for tool classification, "
 "drives plan gate"
@@ -2321,7 +2384,7 @@ msgstr ""
 "**ToolHints gaya MCP (v0.3.71)**: model risiko untuk klasifikasi tools, "
 "menggerakkan gerbang rencana"
 
-#: src/introduction.md:231
+#: src/introduction.md:239
 msgid ""
 "**Full CDP support**: navigate, click, type, screenshot, JS eval, find "
 "elements"
@@ -2329,23 +2392,23 @@ msgstr ""
 "**Dukungan CDP penuh**: navigasi, klik, ketik, tangkapan layar, JS eval, "
 "cari elemen"
 
-#: src/introduction.md:232
+#: src/introduction.md:240
 msgid "**Headless or headed** mode with element-specific screenshots"
 msgstr "Mode **headless atau headed** dengan tangkapan layar per elemen"
 
-#: src/introduction.md:233
+#: src/introduction.md:241
 msgid "**Cookie/session persistence** across browser sessions"
 msgstr "**Persistensi cookie/session** lintas sesi browser"
 
-#: src/introduction.md:234
+#: src/introduction.md:242
 msgid "**Per-session tab isolation**: no cross-session DOM stomping"
 msgstr "**Isolasi tab per session**: tidak ada penginjakan DOM lintas session"
 
-#: src/introduction.md:236
+#: src/introduction.md:244
 msgid "Project Directive Discovery (v0.3.59)"
 msgstr "Penemuan Direktif Proyek (v0.3.59)"
 
-#: src/introduction.md:238
+#: src/introduction.md:246
 msgid ""
 "OpenCrabs auto-discovers rule files that other AI coding tools drop in a "
 "repo. Point the agent at any repository (via `/cd`, a channel workspace, or "
@@ -2360,81 +2423,81 @@ msgstr ""
 "OpenCode, dan standar lintas-tool `AGENTS.md`. Tanpa konfigurasi, tanpa "
 "langkah impor."
 
-#: src/introduction.md:240 src/getting-started/onboarding.md:152
+#: src/introduction.md:248 src/getting-started/onboarding.md:152
 #: src/features/themes.md:87
 msgid "Source"
 msgstr "Sumber"
 
-#: src/introduction.md:240
+#: src/introduction.md:248
 msgid "Files"
 msgstr "File"
 
-#: src/introduction.md:242
+#: src/introduction.md:250
 msgid "Cross-tool standard"
 msgstr "Standar lintas-tool"
 
-#: src/introduction.md:242 src/features/self-improvement.md:93
+#: src/introduction.md:250 src/features/self-improvement.md:93
 msgid "`AGENTS.md`"
 msgstr ""
 
-#: src/introduction.md:243
+#: src/introduction.md:251
 msgid "Claude Code"
 msgstr ""
 
-#: src/introduction.md:243
+#: src/introduction.md:251
 msgid ""
 "`CLAUDE.md`, `CLAUDE.local.md`, `.claude/CLAUDE.md`, `.claude/rules/**/*.md`"
 msgstr ""
 
-#: src/introduction.md:244
+#: src/introduction.md:252
 msgid "Cursor"
 msgstr ""
 
-#: src/introduction.md:244
+#: src/introduction.md:252
 msgid "`.cursorrules`, `.cursor/rules/**/*.mdc`"
 msgstr ""
 
-#: src/introduction.md:245
+#: src/introduction.md:253
 msgid "Windsurf"
 msgstr ""
 
-#: src/introduction.md:245
+#: src/introduction.md:253
 msgid "`.windsurfrules`"
 msgstr ""
 
-#: src/introduction.md:246
+#: src/introduction.md:254
 msgid "Cline"
 msgstr ""
 
-#: src/introduction.md:246
+#: src/introduction.md:254
 msgid "`.clinerules` (file or `.clinerules/**/*.{md,txt}`)"
 msgstr ""
 
-#: src/introduction.md:247
+#: src/introduction.md:255
 msgid "Gemini CLI"
 msgstr ""
 
-#: src/introduction.md:247
+#: src/introduction.md:255
 msgid "`GEMINI.md`"
 msgstr ""
 
-#: src/introduction.md:248 src/brain/providers.md:215
+#: src/introduction.md:256 src/brain/providers.md:215
 msgid "GitHub Copilot"
 msgstr ""
 
-#: src/introduction.md:248
+#: src/introduction.md:256
 msgid "`.github/copilot-instructions.md`"
 msgstr ""
 
-#: src/introduction.md:249
+#: src/introduction.md:257
 msgid "OpenCode"
 msgstr ""
 
-#: src/introduction.md:249
+#: src/introduction.md:257
 msgid "`.opencode/AGENTS.md`"
 msgstr ""
 
-#: src/introduction.md:251
+#: src/introduction.md:259
 msgid ""
 "The index rebuilds when you `/cd` into a new directory, so directive files "
 "are always current."
@@ -2442,19 +2505,19 @@ msgstr ""
 "Indeks dibangun ulang saat Anda `/cd` ke direktori baru, jadi file direktif "
 "selalu mutakhir."
 
-#: src/introduction.md:253
+#: src/introduction.md:261
 msgid "Quick Start"
 msgstr "Mulai Cepat"
 
-#: src/introduction.md:256
+#: src/introduction.md:264
 msgid "# Install (Linux and macOS)\n"
 msgstr "# Pasang (Linux dan macOS)\n"
 
-#: src/introduction.md:258
+#: src/introduction.md:266
 msgid "# Or via Cargo (requires Rust 1.94+)\n"
 msgstr ""
 
-#: src/introduction.md:263
+#: src/introduction.md:271
 msgid ""
 "The installer resolves the latest release, checks the download against the "
 "published `SHA256SUMS`, and leaves a callable `opencrabs` command. On macOS "
@@ -2470,7 +2533,7 @@ msgstr ""
 "flag dan cara manual per platform ada di [Instalasi](getting-started/"
 "installation.md)."
 
-#: src/introduction.md:265
+#: src/introduction.md:273
 msgid ""
 "Auto-update enabled by default. Disable with `[agent] auto_update = false` "
 "in `~/.opencrabs/config.toml`."
@@ -2478,45 +2541,45 @@ msgstr ""
 "Pembaruan otomatis aktif secara default. Nonaktifkan dengan `[agent] "
 "auto_update = false` di `~/.opencrabs/config.toml`."
 
-#: src/introduction.md:312
+#: src/introduction.md:320
 msgid "Next Steps"
 msgstr "Langkah Berikutnya"
 
-#: src/introduction.md:314
+#: src/introduction.md:322
 msgid "[Installation](getting-started/installation.md): Install and configure"
 msgstr "[Instalasi](getting-started/installation.md): instal dan konfigurasi"
 
-#: src/introduction.md:315
+#: src/introduction.md:323
 msgid "[Configuration](getting-started/configuration.md): All config options"
 msgstr ""
 "[Konfigurasi](getting-started/configuration.md): semua opsi konfigurasi"
 
-#: src/introduction.md:316
+#: src/introduction.md:324
 msgid "[Providers](brain/providers-overview.md): Connect your LLM backends"
 msgstr "[Provider](brain/providers-overview.md): sambungkan backend LLM Anda"
 
-#: src/introduction.md:317
+#: src/introduction.md:325
 msgid "[Channels](channels/overview.md): Connect Telegram, Discord, etc."
 msgstr "[Channels](channels/overview.md): sambungkan Telegram, Discord, dll."
 
-#: src/introduction.md:318
+#: src/introduction.md:326
 msgid "[Tools](brain/tools.md): Explore 50+ built-in capabilities"
 msgstr "[Tools](brain/tools.md): jelajahi 50+ kemampuan bawaan"
 
-#: src/introduction.md:319
+#: src/introduction.md:327
 msgid "[Self-Healing](features/self-healing.md): Resilience features"
 msgstr "[Self-Healing](features/self-healing.md): fitur ketahanan"
 
-#: src/introduction.md:320
+#: src/introduction.md:328
 msgid ""
 "[Multi-Agent](features/multi-agent.md): Orchestrate sub-agents and teams"
 msgstr "[Multi-Agent](features/multi-agent.md): orkestrasi sub-agent dan tim"
 
-#: src/introduction.md:322
+#: src/introduction.md:330
 msgid "Community & Support"
 msgstr "Komunitas & Dukungan"
 
-#: src/introduction.md:324
+#: src/introduction.md:332
 msgid ""
 "[Telegram community](https://t.me/opencrabs): join the OpenCrabs group for "
 "questions, tips, and release chatter"
@@ -2524,7 +2587,7 @@ msgstr ""
 "[Komunitas Telegram](https://t.me/opencrabs): gabung grup OpenCrabs untuk "
 "tanya-jawab, tips, dan obrolan rilis"
 
-#: src/introduction.md:325
+#: src/introduction.md:333
 msgid ""
 "[Sponsor on GitHub](https://github.com/sponsors/adolfousier): back the "
 "project and keep the crabs fed"
@@ -2532,7 +2595,7 @@ msgstr ""
 "[Sponsor di GitHub](https://github.com/sponsors/adolfousier): dukung proyek "
 "dan jaga kenyang para kepiting"
 
-#: src/introduction.md:326
+#: src/introduction.md:334
 msgid ""
 "[Buy Me a Coffee](https://buymeacoffee.com/opencrabs): one-time support if "
 "OpenCrabs saved you an afternoon"
@@ -2540,7 +2603,7 @@ msgstr ""
 "[Buy Me A Coffee](https://buymeacoffee.com/opencrabs): dukungan sekali bayar "
 "jika OpenCrabs menyelamatkan sore Anda"
 
-#: src/introduction.md:328
+#: src/introduction.md:336
 msgid ""
 "Found a bug or want a feature? Open an issue on [GitHub](https://github.com/"
 "opencrabs/opencrabs/issues)."
@@ -2637,7 +2700,9 @@ msgstr ""
 #: src/getting-started/installation.md:32
 msgid ""
 "Only want the desktop app? Same command with the `--client desktop` flag:"
-msgstr "Hanya ingin aplikasi desktop? Perintah yang sama dengan flag `--client desktop`:"
+msgstr ""
+"Hanya ingin aplikasi desktop? Perintah yang sama dengan flag `--client "
+"desktop`:"
 
 #: src/getting-started/installation.md:38
 msgid "On Windows, use PowerShell:"
@@ -3710,7 +3775,7 @@ msgstr "Langkah"
 #: src/channels/trello.md:73 src/brain/commands.md:28
 #: src/features/sessions.md:121 src/features/seeker.md:14
 #: src/features/message-actions.md:7 src/features/split-panes.md:7
-#: src/features/a2a.md:57 src/features/mission-control.md:62
+#: src/features/a2a.md:58 src/features/mission-control.md:62
 #: src/features/usage-dashboard.md:105
 msgid "Action"
 msgstr "Aksi"
@@ -4508,7 +4573,7 @@ msgstr "Perintah Utama"
 #: src/brain/tools.md:125 src/brain/tools.md:131 src/brain/memory.md:82
 #: src/features/dynamic-tools.md:26 src/features/browser.md:14
 #: src/features/cron-jobs.md:39 src/features/multi-agent.md:30
-#: src/features/a2a.md:21 src/features/a2a.md:31 src/features/a2a.md:57
+#: src/features/a2a.md:21 src/features/a2a.md:31 src/features/a2a.md:58
 #: src/features/voice.md:65 src/features/usage-dashboard.md:9
 #: src/features/usage-dashboard.md:28 src/features/usage-dashboard.md:39
 #: src/features/usage-dashboard.md:52 src/development/building.md:42
@@ -4916,6 +4981,7 @@ msgstr ""
 #: src/channels/slack.md:66 src/channels/whatsapp.md:46
 #: src/channels/trello.md:59 src/brain/memory.md:82
 #: src/features/dynamic-tools.md:57 src/features/cron-jobs.md:109
+#: src/features/a2a.md:125
 msgid "Field"
 msgstr ""
 
@@ -7207,7 +7273,7 @@ msgstr "Batal / tutup"
 msgid "`Ctrl+N`"
 msgstr ""
 
-#: src/getting-started/cli-commands.md:262 src/features/desktop-app.md:47
+#: src/getting-started/cli-commands.md:262 src/features/desktop-app.md:67
 #: src/features/seeker.md:21
 msgid "New session"
 msgstr "Session baru"
@@ -9428,7 +9494,7 @@ msgstr ""
 msgid "Re-running Provider Setup"
 msgstr ""
 
-#: src/brain/providers.md:97 src/features/desktop-app.md:41
+#: src/brain/providers.md:97 src/features/desktop-app.md:61
 #: src/features/message-actions.md:7 src/features/cron-jobs.md:109
 #: src/features/themes.md:9
 msgid "What it does"
@@ -12609,7 +12675,7 @@ msgid ""
 "supergroups with topics enabled."
 msgstr ""
 
-#: src/channels/telegram.md:224 src/features/a2a.md:60
+#: src/channels/telegram.md:224 src/features/a2a.md:61
 msgid "`send`"
 msgstr ""
 
@@ -14197,7 +14263,8 @@ msgstr ""
 #: src/brain/tools.md:31
 msgid ""
 "Search the web (multi-engine fan-out; results deduped by URL across engines, "
-"v0.5.4)"
+"v0.5.4). Keenable joins as an optional engine from v0.6.2: enable "
+"`[providers.web_search.keenable]` in `config.toml`, key optional"
 msgstr ""
 
 #: src/brain/tools.md:32
@@ -15837,7 +15904,7 @@ msgid ""
 "transcript"
 msgstr ""
 
-#: src/features/desktop-app.md:21 src/features/desktop-app.md:74
+#: src/features/desktop-app.md:21 src/features/desktop-app.md:94
 #: src/features/themes.md:169
 msgid "Projects"
 msgstr ""
@@ -15908,12 +15975,71 @@ msgstr ""
 "untuk giliran itu. Pesan yang diketik dalam percakapan yang sama tetap "
 "mendapat jawaban tertulis: audio hanya menjawab giliran yang bicara."
 
-#
 #: src/features/desktop-app.md:33
+msgid "Remote crabs"
+msgstr ""
+
+#: src/features/desktop-app.md:35
+msgid ""
+"From v0.6.2 the desktop app pairs with a crab on another machine and holds "
+"both. One switch swaps between this machine's crab and the paired one, and "
+"the swap rereads every store, so the conversations, topics and projects you "
+"see are the remote crab's. An open remote conversation follows its turn "
+"live, and when the remote crab reaches a tool that needs approval, a card "
+"above the composer names the tool and answers it. Pairing and scopes live in "
+"[A2A](./a2a.md)."
+msgstr ""
+
+#: src/features/desktop-app.md:37
+msgid "Custom providers in the models picker"
+msgstr ""
+
+#: src/features/desktop-app.md:39
+msgid ""
+"From v0.6.2 the picker takes any OpenAI-compatible endpoint: a dialog asks "
+"for the base URL, the model and the key, and the entry lands beside the "
+"built-in providers. No hand-editing of `config.toml`."
+msgstr ""
+
+#: src/features/desktop-app.md:41
+msgid "Footer chips"
+msgstr ""
+
+#: src/features/desktop-app.md:43
+msgid ""
+"The composer footer carries clickable chips: `/models` opens the model "
+"picker, `/cd` opens the working-directory picker. A split pane's status row "
+"carries the same chips, so the command you would have typed is a click "
+"instead."
+msgstr ""
+
+#: src/features/desktop-app.md:45
+msgid "Mermaid diagrams in documents"
+msgstr ""
+
+#: src/features/desktop-app.md:47
+msgid ""
+"From v0.6.2 a fenced `mermaid` block in a document paints as a diagram "
+"instead of staying raw text."
+msgstr ""
+
+#: src/features/desktop-app.md:49
+msgid "A first-run welcome turn"
+msgstr ""
+
+#: src/features/desktop-app.md:51
+msgid ""
+"A fresh profile starts with a welcome turn from the agent instead of an "
+"empty transcript, so the first thing the desktop app shows is the crab "
+"speaking, not a blank pane."
+msgstr ""
+
+#
+#: src/features/desktop-app.md:53
 msgid "The bang operator"
 msgstr "Operator bang"
 
-#: src/features/desktop-app.md:35
+#: src/features/desktop-app.md:55
 msgid ""
 "Typing `!` opens the editor dialog from the composer. It previews rich text "
 "and edits raw, with mouse and scroll, so a long draft can be shaped without "
@@ -15923,181 +16049,181 @@ msgstr ""
 "dan mengedit mentah, dengan mouse dan scroll, agar draf panjang dapat "
 "dibentuk tanpa melawan input satu baris."
 
-#: src/features/desktop-app.md:37
+#: src/features/desktop-app.md:57
 #, fuzzy
 msgid "The chords"
 msgstr "Tesisnya"
 
-#: src/features/desktop-app.md:39
+#: src/features/desktop-app.md:59
 msgid ""
 "The window keeps the terminal's chords where they make sense and moves the "
 "rest onto the platform key. `ctrl+h` opens the help panel, which lists every "
 "chord the window answers, grouped the way the terminal groups them."
 msgstr ""
 
-#: src/features/desktop-app.md:41
+#: src/features/desktop-app.md:61
 msgid "Chord"
 msgstr ""
 
-#: src/features/desktop-app.md:43
+#: src/features/desktop-app.md:63
 msgid "`alt+space` (or `cmd+k`)"
 msgstr ""
 
-#: src/features/desktop-app.md:43
+#: src/features/desktop-app.md:63
 msgid "Open Seeker"
 msgstr ""
 
-#: src/features/desktop-app.md:44
+#: src/features/desktop-app.md:64
 msgid "`ctrl+,`"
 msgstr ""
 
-#: src/features/desktop-app.md:44
+#: src/features/desktop-app.md:64
 #, fuzzy
 msgid "Open the settings card"
 msgstr "Jalankan wizard penyiapan"
 
-#: src/features/desktop-app.md:45
+#: src/features/desktop-app.md:65
 msgid "`ctrl+shift+t`"
 msgstr ""
 
-#: src/features/desktop-app.md:45
+#: src/features/desktop-app.md:65
 msgid "Choose a theme"
 msgstr ""
 
-#: src/features/desktop-app.md:46
+#: src/features/desktop-app.md:66
 msgid "`alt+p`"
 msgstr ""
 
-#: src/features/desktop-app.md:46
+#: src/features/desktop-app.md:66
 msgid "Open projects"
 msgstr ""
 
-#: src/features/desktop-app.md:47
+#: src/features/desktop-app.md:67
 msgid "`ctrl+n`"
 msgstr ""
 
-#: src/features/desktop-app.md:48
+#: src/features/desktop-app.md:68
 msgid "`ctrl+s`"
 msgstr ""
 
-#: src/features/desktop-app.md:48
+#: src/features/desktop-app.md:68
 #, fuzzy
 msgid "List sessions"
 msgstr "`/sessions`"
 
-#: src/features/desktop-app.md:49
+#: src/features/desktop-app.md:69
 msgid "`ctrl+f`"
 msgstr ""
 
-#: src/features/desktop-app.md:49
+#: src/features/desktop-app.md:69
 msgid "Find in the rail"
 msgstr ""
 
-#: src/features/desktop-app.md:50
+#: src/features/desktop-app.md:70
 msgid "`ctrl+g`"
 msgstr ""
 
-#: src/features/desktop-app.md:50
+#: src/features/desktop-app.md:70
 msgid "Files for the selected session"
 msgstr ""
 
-#: src/features/desktop-app.md:51
+#: src/features/desktop-app.md:71
 msgid "`ctrl+shift+p`"
 msgstr ""
 
-#: src/features/desktop-app.md:51
+#: src/features/desktop-app.md:71
 #, fuzzy
 msgid "Pin the selected session"
 msgstr "Pindah antar sesi"
 
-#: src/features/desktop-app.md:52
+#: src/features/desktop-app.md:72
 msgid "`ctrl+d`"
 msgstr ""
 
-#: src/features/desktop-app.md:52
+#: src/features/desktop-app.md:72
 msgid "Delete the selected session (asks first)"
 msgstr ""
 
-#: src/features/desktop-app.md:53
+#: src/features/desktop-app.md:73
 msgid "`ctrl+shift+\\|` / `ctrl+shift+_`"
 msgstr ""
 
-#: src/features/desktop-app.md:53
+#: src/features/desktop-app.md:73
 msgid "Split the window"
 msgstr ""
 
-#: src/features/desktop-app.md:54
+#: src/features/desktop-app.md:74
 msgid "`alt+tab` / `alt+shift+tab`"
 msgstr ""
 
-#: src/features/desktop-app.md:54
+#: src/features/desktop-app.md:74
 msgid "Rotate the caret between panes"
 msgstr ""
 
-#: src/features/desktop-app.md:55
+#: src/features/desktop-app.md:75
 msgid "`ctrl+o`"
 msgstr ""
 
-#: src/features/desktop-app.md:55
+#: src/features/desktop-app.md:75
 msgid "Fold or unfold the newest turn"
 msgstr ""
 
-#: src/features/desktop-app.md:56
+#: src/features/desktop-app.md:76
 msgid "`ctrl+k`"
 msgstr ""
 
-#: src/features/desktop-app.md:56
+#: src/features/desktop-app.md:76
 #, fuzzy
 msgid "Clear the session"
 msgstr "Bersihkan session saat ini"
 
-#: src/features/desktop-app.md:57
+#: src/features/desktop-app.md:77
 msgid "`ctrl+plus` / `ctrl+minus` / `ctrl+zero`"
 msgstr ""
 
-#: src/features/desktop-app.md:57
+#: src/features/desktop-app.md:77
 msgid "Zoom the window"
 msgstr ""
 
-#: src/features/desktop-app.md:58
+#: src/features/desktop-app.md:78
 msgid "`ctrl+h`"
 msgstr ""
 
-#: src/features/desktop-app.md:58 src/features/seeker.md:15
+#: src/features/desktop-app.md:78 src/features/seeker.md:15
 #, fuzzy
 msgid "Help"
 msgstr "`-Help`"
 
-#: src/features/desktop-app.md:59
+#: src/features/desktop-app.md:79
 msgid "`ctrl+shift+u`"
 msgstr ""
 
-#: src/features/desktop-app.md:59
+#: src/features/desktop-app.md:79
 msgid "Usage: tokens, cost and context"
 msgstr ""
 
-#: src/features/desktop-app.md:60
+#: src/features/desktop-app.md:80
 msgid "`cmd/ctrl+1..9`"
 msgstr "`cmd/ctrl+1..9`"
 
-#: src/features/desktop-app.md:60
+#: src/features/desktop-app.md:80
 msgid ""
 "Jump to the nth topic; topics win over sessions, digit 0 opens the tenth"
 msgstr ""
 "Lompat ke topik ke-n; topik menang atas sesi, digit 0 membuka yang kesepuluh"
 
-#: src/features/desktop-app.md:62
+#: src/features/desktop-app.md:82
 msgid ""
 "Bare letters belong to the rail's find field once it is focused, which is "
 "why rename, topics and close-topic stay terminal-only: a typed name cannot "
 "double as a command. The row menu carries those actions in the window."
 msgstr ""
 
-#: src/features/desktop-app.md:64
+#: src/features/desktop-app.md:84
 msgid "The window follows config.toml live"
 msgstr "Jendela mengikuti config.toml secara langsung"
 
-#: src/features/desktop-app.md:66
+#: src/features/desktop-app.md:86
 msgid ""
 "From v0.6.1 the window hot-reloads `config.toml` instead of needing a "
 "restart. One reload pass serves both front ends, so a value saved in the "
@@ -16109,18 +16235,18 @@ msgstr ""
 "disimpan di kartu pengaturan dibaca terminal saat boot berikutnya, dan nilai "
 "yang diedit manual diambil jendela di tempat."
 
-#: src/features/desktop-app.md:68
+#: src/features/desktop-app.md:88
 msgid "Settings without a text editor"
 msgstr ""
 
-#: src/features/desktop-app.md:70
+#: src/features/desktop-app.md:90
 msgid ""
 "`ctrl+,` opens one card over the conversation, and every row writes through "
 "the same validated config path the terminal uses, so a value saved in the "
 "window is a value the terminal reads on its next boot."
 msgstr ""
 
-#: src/features/desktop-app.md:72
+#: src/features/desktop-app.md:92
 msgid ""
 "The card covers the agent's approval policy, completion and failure "
 "notifications, redaction for groups and direct messages, lazy tool loading, "
@@ -16129,7 +16255,7 @@ msgid ""
 "keeping it masked on screen."
 msgstr ""
 
-#: src/features/desktop-app.md:76
+#: src/features/desktop-app.md:96
 msgid ""
 "`alt+p` opens the projects screen. Projects and sessions are cards, and the "
 "selection is what an action applies to: assigning, moving or clearing runs "
@@ -16139,28 +16265,28 @@ msgid ""
 "lists."
 msgstr ""
 
-#: src/features/desktop-app.md:78 src/features/seeker.md:41
+#: src/features/desktop-app.md:98 src/features/seeker.md:41
 #: src/features/message-actions.md:28 src/features/mission-control.md:116
 msgid "Related"
 msgstr ""
 
-#: src/features/desktop-app.md:80
+#: src/features/desktop-app.md:100
 msgid ""
 "[Themes](./themes.md) for the four window palettes, the font row and "
 "transparency"
 msgstr ""
 
-#: src/features/desktop-app.md:81
+#: src/features/desktop-app.md:101
 msgid "[Seeker](./seeker.md) for what the card searches"
 msgstr ""
 
-#: src/features/desktop-app.md:82
+#: src/features/desktop-app.md:102
 msgid ""
 "[Message actions](./message-actions.md) for editing, reacting, replying and "
 "forwarding a row"
 msgstr ""
 
-#: src/features/desktop-app.md:83
+#: src/features/desktop-app.md:103
 msgid "[Split Panes](./split-panes.md) for the pane layout both apps share"
 msgstr ""
 
@@ -17999,7 +18125,7 @@ msgstr ""
 msgid "Form"
 msgstr ""
 
-#: src/features/cron-jobs.md:75
+#: src/features/cron-jobs.md:75 src/features/a2a.md:125
 msgid "Meaning"
 msgstr ""
 
@@ -19405,7 +19531,7 @@ msgstr ""
 msgid "Endpoint"
 msgstr ""
 
-#: src/features/a2a.md:31
+#: src/features/a2a.md:31 src/features/a2a.md:109 src/features/a2a.md:131
 msgid "Method"
 msgstr ""
 
@@ -19483,11 +19609,19 @@ msgstr "**`session/list`**: mencantumkan sesi milik agen (v0.6.1)."
 msgid "**`session/transcript`**: Read a session's transcript (v0.6.1)."
 msgstr "**`session/transcript`**: membaca transkrip sebuah sesi (v0.6.1)."
 
-#: src/features/a2a.md:47
+#: src/features/a2a.md:46
+msgid ""
+"**Session writes and `session/approval-answer`** (v0.6.2): create, rename, "
+"delete, and manage a session's topics on the remote crab, plus answering a "
+"remote tool approval. Gated behind `a2a:manage`; see [Session writes and "
+"remote tool approval](#session-writes-and-remote-tool-approval-v062)."
+msgstr ""
+
+#: src/features/a2a.md:48
 msgid "Active tasks are persisted to the database and restored on restart."
 msgstr ""
 
-#: src/features/a2a.md:49
+#: src/features/a2a.md:50
 msgid ""
 "A resend that carries the same `messageId` answers with the first task "
 "instead of minting a second one, so a retried delivery cannot double-run the "
@@ -19497,68 +19631,68 @@ msgstr ""
 "alih mencetak yang kedua, sehingga pengiriman yang dicoba ulang tidak bisa "
 "menjalankan pekerjaan dua kali."
 
-#: src/features/a2a.md:51
+#: src/features/a2a.md:52
 msgid "The `a2a_send` Tool"
 msgstr ""
 
-#: src/features/a2a.md:53
+#: src/features/a2a.md:54
 msgid ""
 "The agent has a built-in `a2a_send` tool that lets it proactively "
 "communicate with remote A2A agents. This enables true bidirectional agent-to-"
 "agent communication."
 msgstr ""
 
-#: src/features/a2a.md:55
+#: src/features/a2a.md:56
 msgid "**Actions:**"
 msgstr ""
 
-#: src/features/a2a.md:59
+#: src/features/a2a.md:60
 msgid "`discover`"
 msgstr ""
 
-#: src/features/a2a.md:59
+#: src/features/a2a.md:60
 msgid "Fetch a remote agent's Agent Card to see its capabilities and skills"
 msgstr ""
 
-#: src/features/a2a.md:60
+#: src/features/a2a.md:61
 msgid "Send a task to a remote agent and wait for the result"
 msgstr ""
 
-#: src/features/a2a.md:61
+#: src/features/a2a.md:62
 msgid "`get`"
 msgstr ""
 
-#: src/features/a2a.md:61
+#: src/features/a2a.md:62
 msgid "Poll a task by ID on a remote agent"
 msgstr ""
 
-#: src/features/a2a.md:62
+#: src/features/a2a.md:63
 msgid "`cancel`"
 msgstr ""
 
-#: src/features/a2a.md:62
+#: src/features/a2a.md:63
 msgid "Cancel a running task on a remote agent"
 msgstr ""
 
-#: src/features/a2a.md:64
+#: src/features/a2a.md:65
 msgid ""
 "The agent can use this tool autonomously: for example, delegating subtasks "
 "to a specialized remote agent."
 msgstr ""
 
-#: src/features/a2a.md:66
+#: src/features/a2a.md:67
 msgid "Connecting Two Agents"
 msgstr ""
 
-#: src/features/a2a.md:68
+#: src/features/a2a.md:69
 msgid "Example: VPS + Local Machine"
 msgstr ""
 
-#: src/features/a2a.md:70
+#: src/features/a2a.md:71
 msgid "**On VPS** (`~/.opencrabs/config.toml`):"
 msgstr ""
 
-#: src/features/a2a.md:71
+#: src/features/a2a.md:72
 msgid ""
 "```toml\n"
 "[a2a]\n"
@@ -19569,11 +19703,11 @@ msgid ""
 "```"
 msgstr ""
 
-#: src/features/a2a.md:79
+#: src/features/a2a.md:80
 msgid "**On local machine** (`~/.opencrabs/config.toml`):"
 msgstr ""
 
-#: src/features/a2a.md:80
+#: src/features/a2a.md:81
 msgid ""
 "```toml\n"
 "[a2a]\n"
@@ -19583,39 +19717,39 @@ msgid ""
 "```"
 msgstr ""
 
-#: src/features/a2a.md:87
+#: src/features/a2a.md:88
 msgid "Connectivity Options"
 msgstr ""
 
-#: src/features/a2a.md:89
+#: src/features/a2a.md:90
 msgid "**SSH tunnel** (recommended): No ports to open, encrypted:"
 msgstr ""
 
-#: src/features/a2a.md:91
+#: src/features/a2a.md:92
 msgid "# From local machine, tunnel VPS A2A to localhost:18791\n"
 msgstr ""
 
-#: src/features/a2a.md:94
+#: src/features/a2a.md:95
 msgid "Local agent talks to `http://127.0.0.1:18791/a2a/v1`"
 msgstr ""
 
-#: src/features/a2a.md:96
+#: src/features/a2a.md:97
 msgid ""
 "**Direct**: Open port 18790 on VPS firewall. Simple but exposes the port. "
 "Always use `api_key` with this approach."
 msgstr ""
 
-#: src/features/a2a.md:98
+#: src/features/a2a.md:99
 msgid ""
 "**Reverse proxy**: Nginx/Caddy on VPS with TLS + Bearer auth via `api_key`."
 msgstr ""
 
 #
-#: src/features/a2a.md:100
+#: src/features/a2a.md:101
 msgid "Pairing sessions"
 msgstr "Sesi pemasangan"
 
-#: src/features/a2a.md:102
+#: src/features/a2a.md:103
 msgid ""
 "From v0.6.1 a peer can hand over a pairing code, and `opencrabs connect` "
 "turns it into a session that lives for a bounded time instead of forever. "
@@ -19629,25 +19763,213 @@ msgstr ""
 "satu jam. Flag ada agar demo, serah terima, atau jendela debugging bersama "
 "tidak pernah meninggalkan credential permanen."
 
-#: src/features/a2a.md:104 src/features/mission-control.md:91
+#: src/features/a2a.md:105
+msgid "Session writes and remote tool approval (v0.6.2)"
+msgstr ""
+
+#: src/features/a2a.md:107
+msgid ""
+"A credential minted with `opencrabs connect --scopes read,send,manage` may "
+"write sessions on the remote crab. The default stays `read,send`, and a "
+"keyless loopback gateway never grants `a2a:manage`."
+msgstr ""
+
+#: src/features/a2a.md:109 src/features/a2a.md:131
+msgid "Params"
+msgstr ""
+
+#: src/features/a2a.md:109 src/features/a2a.md:131
+msgid "Answer"
+msgstr ""
+
+#: src/features/a2a.md:111
+#, fuzzy
+msgid "`session/create`"
+msgstr "`/sessions`"
+
+#: src/features/a2a.md:111
+msgid "optional `title`"
+msgstr ""
+
+#: src/features/a2a.md:111
+msgid "`{ sessionId, title }`, on the crab's running provider and model"
+msgstr ""
+
+#: src/features/a2a.md:112
+#, fuzzy
+msgid "`session/rename`"
+msgstr "`/sessions`"
+
+#: src/features/a2a.md:112
+msgid "`sessionId`, `title`"
+msgstr ""
+
+#: src/features/a2a.md:112
+msgid "`{ sessionId, title }`"
+msgstr ""
+
+#: src/features/a2a.md:113
+#, fuzzy
+msgid "`session/delete`"
+msgstr "`/sessions`"
+
+#: src/features/a2a.md:113 src/features/a2a.md:117
+#, fuzzy
+msgid "`sessionId`"
+msgstr "`/sessions`"
+
+#: src/features/a2a.md:113
+msgid "`{ sessionId, deleted }`; the row is archived, its messages go"
+msgstr ""
+
+#: src/features/a2a.md:114
+msgid "`session/topic-create`"
+msgstr ""
+
+#: src/features/a2a.md:114
+msgid "`parentId`, `title`"
+msgstr ""
+
+#: src/features/a2a.md:114
+msgid "`{ sessionId, parentId, title }`"
+msgstr ""
+
+#: src/features/a2a.md:115
+msgid "`session/topic-attach`"
+msgstr ""
+
+#: src/features/a2a.md:115
+msgid "`sessionId`, `parentId`"
+msgstr ""
+
+#: src/features/a2a.md:115
+msgid "`{ sessionId, parentId }`"
+msgstr ""
+
+#: src/features/a2a.md:116
+#, fuzzy
+msgid "`session/topics-set`"
+msgstr "`/sessions`"
+
+#: src/features/a2a.md:116
+msgid "`sessionId`, `enabled`"
+msgstr ""
+
+#: src/features/a2a.md:116
+msgid "`{ sessionId, enabled }`"
+msgstr ""
+
+#: src/features/a2a.md:117
+#, fuzzy
+msgid "`session/topics-merge`"
+msgstr "`/sessions`"
+
+#: src/features/a2a.md:117
+msgid "`{ sessionId, merged }`"
+msgstr ""
+
+#: src/features/a2a.md:119
+msgid ""
+"A missing session answers `-32001`, a blank title or a refused attach "
+"`-32602`, and a credential without `a2a:manage` `-32004`."
+msgstr ""
+
+#: src/features/a2a.md:121
+msgid "Tool approval on a remote turn"
+msgstr ""
+
+#: src/features/a2a.md:123
+msgid ""
+"A turn started by `message/send` that reaches a tool needing approval, under "
+"an `agent.approval_policy` that does not grant it, publishes "
+"`approval_requested` on the session's event stream (`GET /gui/events` for "
+"SSE, or `/gui/events/ws` for WebSocket) and waits for an answer:"
+msgstr ""
+
+#: src/features/a2a.md:127
+msgid "`session_id`, `request_id`"
+msgstr ""
+
+#: src/features/a2a.md:127
+msgid "what the answer must name"
+msgstr ""
+
+#: src/features/a2a.md:128
+msgid "`tool_name`, `tool_description`, `tool_input`, `capabilities`"
+msgstr ""
+
+#: src/features/a2a.md:128
+msgid "what the card shows"
+msgstr ""
+
+#: src/features/a2a.md:129
+msgid "`expires_in_ms`"
+msgstr ""
+
+#: src/features/a2a.md:129
+msgid "how long the crab still waits, counted when the event left it"
+msgstr ""
+
+#: src/features/a2a.md:133
+msgid "`session/approval-answer`"
+msgstr ""
+
+#: src/features/a2a.md:133
+msgid "`sessionId`, `requestId`, `decision` (`approve`, `allow_turn`, `deny`)"
+msgstr ""
+
+#: src/features/a2a.md:133
+msgid "`{ sessionId, requestId, decision }`"
+msgstr ""
+
+#: src/features/a2a.md:135
+msgid ""
+"`allow_turn` runs this tool and every later tool of the same turn without "
+"asking again. The method is `a2a:manage`. A request that is unknown, already "
+"answered, expired or another session's answers `-32005` and changes nothing."
+msgstr ""
+
+#: src/features/a2a.md:137
+msgid ""
+"The request is held for the whole wait: a surface that opens the session's "
+"stream while it waits receives it first, with the wait that is left, so its "
+"countdown ends with the crab's. A surface that already saw it is not asked "
+"twice, and nothing is replayed once it is answered or expired, or on another "
+"session."
+msgstr ""
+
+#: src/features/a2a.md:139
+msgid ""
+"The tool is denied when nobody is watching the session as the request goes "
+"out (at once, the denial an A2A turn always got), when nobody answers within "
+"300 s, or when the turn is stopped. The desktop app's own turn and the "
+"channels keep their own approval and never ask a remote surface. `message/"
+"stream` turns are not covered yet."
+msgstr ""
+
+#: src/features/a2a.md:141
+msgid "A crab whose build predates these methods answers `-32601`."
+msgstr ""
+
+#: src/features/a2a.md:143 src/features/mission-control.md:91
 #: src/features/goal.md:24 src/features/document-generation.md:47
 #: src/development/testing.md:474
 msgid "Examples"
 msgstr ""
 
-#: src/features/a2a.md:107
+#: src/features/a2a.md:146
 msgid "# Discover the agent\n"
 msgstr ""
 
-#: src/features/a2a.md:109
+#: src/features/a2a.md:148
 msgid "# Send a message (with Bearer auth)\n"
 msgstr ""
 
-#: src/features/a2a.md:158
+#: src/features/a2a.md:197
 msgid "Session Resume and Profile Addressing (v0.3.83)"
 msgstr ""
 
-#: src/features/a2a.md:160
+#: src/features/a2a.md:199
 msgid ""
 "A2A sessions **resume by context id** (#1159): a reconnecting client "
 "restores the session bound to its context instead of starting cold. The "
@@ -19656,11 +19978,11 @@ msgid ""
 "remote peers (#1160, #1161)."
 msgstr ""
 
-#: src/features/a2a.md:162
+#: src/features/a2a.md:201
 msgid "Bee Colony Debate"
 msgstr ""
 
-#: src/features/a2a.md:164
+#: src/features/a2a.md:203
 msgid ""
 "Multi-agent structured debate via confidence-weighted voting (based on "
 "[ReConcile, ACL 2024](https://arxiv.org/abs/2309.13007)). Multiple \"bee\" "
@@ -19668,23 +19990,23 @@ msgid ""
 "then converge on a consensus answer."
 msgstr ""
 
-#: src/features/a2a.md:168
+#: src/features/a2a.md:207
 msgid "**Loopback only** by default: binds to `127.0.0.1`"
 msgstr ""
 
-#: src/features/a2a.md:169
+#: src/features/a2a.md:208
 msgid ""
 "**Bearer auth**: set `api_key` to require `Authorization: Bearer <key>` on "
 "all JSON-RPC requests"
 msgstr ""
 
-#: src/features/a2a.md:170
+#: src/features/a2a.md:209
 msgid ""
 "**CORS locked down**: no cross-origin requests unless `allowed_origins` is "
 "set"
 msgstr ""
 
-#: src/features/a2a.md:171
+#: src/features/a2a.md:210
 msgid ""
 "For public exposure, use a reverse proxy with TLS + the `api_key` Bearer auth"
 msgstr ""
