@@ -618,6 +618,16 @@ fn Features() -> impl IntoView {
     let i18n = use_i18n();
     let features = vec![
         (
+            "🖥️",
+            "Remote Crabs (v0.6.2)",
+            "Pair the desktop app to a crab on another machine: one switch swaps between them, and a remote tool approval is answered from a card above the composer.",
+        ),
+        (
+            "🎙️",
+            "Kokoro Voice Engine (v0.6.2)",
+            "Kokoro-82M joins Piper as a local voice engine: 54 voices across nine languages, downloaded and previewed on a worker lane.",
+        ),
+        (
             "🎤",
             "Voice Messages (v0.6.1)",
             "Record from the composer, hear it back with a seekable waveform, and the agent answers aloud for the turn you spoke to.",

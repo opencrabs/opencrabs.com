@@ -62,7 +62,7 @@
   "footer_license": "MIT License",
   "footer_built_by": "Built with 🦀 by ",
   "footer_and_community": " & the OpenCrabs community.",
-  "latest_release_note": "v0.6.1: voice messages land in the desktop app, the Seeker grows liquid glass and a calculator, and one window can pair to another through the instance rail.",
+  "latest_release_note": "v0.6.2: the desktop app drives a crab on another machine, a remote tool approval is answered from a card, session writes go over A2A behind a2a:manage, and Kokoro-82M joins the local voice engines.",
   "cta_download": "Download",
   "cta_brew_copy": "brew install opencrabs",
   "cta_desktop_note": "Also available as a desktop app for macOS, Linux and Windows.",

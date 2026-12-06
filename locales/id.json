@@ -62,7 +62,7 @@
   "footer_license": "Lisensi MIT",
   "footer_built_by": "Dibangun dengan 🦀 oleh ",
   "footer_and_community": " & komunitas OpenCrabs.",
-  "latest_release_note": "v0.6.1: pesan suara hadir di aplikasi desktop, Seeker mendapat liquid glass dan kalkulator, dan satu jendela dapat berpasangan dengan jendela lain melalui instance rail.",
+  "latest_release_note": "v0.6.2: aplikasi desktop mengendalikan crab di mesin lain, persetujuan tool remote dijawab dari kartu, penulisan session lewat A2A di balik a2a:manage, dan Kokoro-82M bergabung dengan engine suara lokal.",
   "cta_download": "Unduh",
   "cta_brew_copy": "brew install opencrabs",
   "cta_desktop_note": "Juga tersedia sebagai aplikasi desktop untuk macOS, Linux, dan Windows.",
