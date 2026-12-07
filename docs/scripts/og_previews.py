@@ -20,6 +20,7 @@ import hashlib
 import html.parser
 import os
 import re
+import shutil
 import socket
 import subprocess
 import sys
@@ -154,22 +155,35 @@ def render(page: Path, jpg: Path, port: int) -> None:
         profile = Path(tmp) / "profile"
         profile.mkdir()
         started = time.time()
-        subprocess.run(
-            [
-                CHROME,
-                "--headless=new",
-                "--disable-gpu",
-                "--no-first-run",
-                "--hide-scrollbars",
-                f"--user-data-dir={profile}",
-                f"--window-size={WIDTH},{HEIGHT}",
-                f"--screenshot={png}",
-                f"http://127.0.0.1:{port}/{page.relative_to(BOOK).as_posix()}",
-            ],
-            check=True,
-            capture_output=True,
-            timeout=60,
-        )
+        # Headless Chrome intermittently dies mid-render on macOS (exit 2,
+        # watchdog teardown, no screenshot). One fresh-profile retry cures it;
+        # without the retry a single flake fails the whole deploy (#81).
+        for attempt in range(3):
+            if attempt:
+                shutil.rmtree(profile, ignore_errors=True)
+                profile.mkdir()
+                time.sleep(2)
+            try:
+                subprocess.run(
+                    [
+                        CHROME,
+                        "--headless=new",
+                        "--disable-gpu",
+                        "--no-first-run",
+                        "--hide-scrollbars",
+                        f"--user-data-dir={profile}",
+                        f"--window-size={WIDTH},{HEIGHT}",
+                        f"--screenshot={png}",
+                        f"http://127.0.0.1:{port}/{page.relative_to(BOOK).as_posix()}",
+                    ],
+                    check=True,
+                    capture_output=True,
+                    timeout=60,
+                )
+                break
+            except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+                if attempt == 2:
+                    raise
         if not png.is_file():
             raise RuntimeError("chrome exited without writing a screenshot")
         if png.stat().st_mtime < started - 1:
