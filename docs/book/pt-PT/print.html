@@ -61,7 +61,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-f3af7f81.js";
+            window.path_to_searchindex_js = "searchindex-a8074595.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-dfd972fb.js"></script>
@@ -543,6 +543,9 @@
 </li>
 <li>
 <p><strong>Correções nativas de desktop em Linux (v0.6.2)</strong>: as sessões X11 voltam a ter decorações de servidor e uma janela maximizada na vertical continua maximizada depois de um restart (#3295, #3296)</p>
+</li>
+<li>
+<p><strong>O bundle do macOS pede o microfone (v0.6.2)</strong>: o bundle de desktop declara <code>NSMicrophoneUsageDescription</code>, por isso a gravação recebe um pedido de permissão em vez de um fluxo silencioso, uma captura apenas com zeros é recusada em vez de transcrita para uma alucinação, e uma captura cancelada deixa uma linha no rastro (#3297, #3298, #3299)</p>
 </li>
 <li>
 <p><strong>Mensagens de voz na janela (v0.6.1)</strong>: grava a partir do microfone do compositor, ouve de volta com uma forma de onda percorrível, lê a transcrição recolhida, e o agente responde em voz alta só para o turno a que falou (#3044, #3092, #3054, #3111, #3096)</p>

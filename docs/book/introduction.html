@@ -62,7 +62,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-0dfe215a.js";
+            window.path_to_searchindex_js = "searchindex-9ddba05a.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-62414bb6.js"></script>
@@ -554,6 +554,9 @@
 </li>
 <li>
 <p><strong>Native desktop fixes on Linux (v0.6.2)</strong>: X11 sessions get server decorations back and a vertically maximized window stays maximized after a restart (#3295, #3296)</p>
+</li>
+<li>
+<p><strong>The macOS bundle asks for the microphone (v0.6.2)</strong>: the desktop bundle declares <code>NSMicrophoneUsageDescription</code>, so recording gets a permission prompt instead of a live silent stream, an all-zero take is refused instead of transcribed into a hallucination, and a cancelled take leaves a line in the trail (#3297, #3298, #3299)</p>
 </li>
 <li>
 <p><strong>Voice messages in the window (v0.6.1)</strong>: record from the composer microphone, hear it back with a seekable waveform, read the folded transcript, and the agent answers aloud only for the turn you spoke to (#3044, #3092, #3054, #3111, #3096)</p>

@@ -61,7 +61,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-063d4206.js";
+            window.path_to_searchindex_js = "searchindex-1f1c69f2.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7023440b.js"></script>
@@ -543,6 +543,9 @@
 </li>
 <li>
 <p><strong>Corrections natives du bureau sur Linux (v0.6.2)</strong> : les sessions X11 retrouvent les décorations serveur et une fenêtre maximisée verticalement reste maximisée après un restart (#3295, #3296)</p>
+</li>
+<li>
+<p><strong>Le bundle macOS demande le micro (v0.6.2)</strong> : le bundle de bureau déclare <code>NSMicrophoneUsageDescription</code>, l’enregistrement déclenche une demande d’autorisation au lieu d’un flux silencieux, une prise toute de zéros est refusée au lieu d’être transcrite en hallucination, et une prise annulée laisse une ligne dans la trace (#3297, #3298, #3299)</p>
 </li>
 <li>
 <p><strong>Messages vocaux dans la fenêtre (v0.6.1)</strong> : enregistrez depuis le micro du composeur, réécoutez avec une forme d’onde parcourable, lisez la transcription repliée, et l’agent répond à voix haute seulement pour le tour auquel vous avez parlé (#3044, #3092, #3054, #3111, #3096)</p>

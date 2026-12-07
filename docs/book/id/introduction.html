@@ -62,7 +62,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-c8190a83.js";
+            window.path_to_searchindex_js = "searchindex-f238fbdb.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-3ccb2590.js"></script>
@@ -554,6 +554,9 @@
 </li>
 <li>
 <p><strong>Perbaikan desktop native di Linux (v0.6.2)</strong>: sesi X11 kembali mendapatkan dekorasi server dan jendela yang dimaksimalkan vertikal tetap termaksimalkan setelah restart (#3295, #3296)</p>
+</li>
+<li>
+<p><strong>Bundle macOS meminta mikrofon (v0.6.2)</strong>: bundle desktop menyatakan <code>NSMicrophoneUsageDescription</code>, perekaman mendapat permintaan izinnya alih-alih aliran senyap, rekaman yang hanya berisi nol ditolak alih-alih ditranskripsi menjadi halusinasi, dan rekaman yang dibatalkan meninggalkan satu baris di jejak (#3297, #3298, #3299)</p>
 </li>
 <li>
 <p><strong>Pesan suara di jendela (v0.6.1)</strong>: rekam dari mikrofon komposer, dengar kembali dengan gelombang yang bisa digulir, baca transkrip yang terlipat, dan agen menjawab dengan suara hanya untuk giliran yang Anda bicarakan (#3044, #3092, #3054, #3111, #3096)</p>

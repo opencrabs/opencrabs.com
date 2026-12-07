@@ -61,7 +61,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-87582cf3.js";
+            window.path_to_searchindex_js = "searchindex-371d7239.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-19af8cf7.js"></script>
@@ -543,6 +543,9 @@
 </li>
 <li>
 <p><strong>Arreglos nativos de escritorio en Linux (v0.6.2)</strong>: las sesiones X11 vuelven a tener decoraciones de servidor y una ventana maximizada en vertical sigue maximizada tras un restart (#3295, #3296)</p>
+</li>
+<li>
+<p><strong>El bundle de macOS pide el micrófono (v0.6.2)</strong>: el bundle de escritorio declara <code>NSMicrophoneUsageDescription</code>, así que la grabación muestra un pedido de permiso en vez de un flujo silencioso, una captura solo con ceros se rechaza en vez de transcribirse en una alucinación, y una captura cancelada deja una línea en el rastro (#3297, #3298, #3299)</p>
 </li>
 <li>
 <p><strong>Mensajes de voz en la ventana (v0.6.1)</strong>: graba desde el micrófono del compositor, escúchala de vuelta con una forma de onda recorrible, lee la transcripción plegada, y el agente responde en voz alta solo para el turno al que hablaste (#3044, #3092, #3054, #3111, #3096)</p>
