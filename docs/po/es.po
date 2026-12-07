@@ -34334,3 +34334,7 @@ msgstr ""
 
 #~ msgid "[Advanced setup on Windows](https://youtu.be/TZn1aYgpRuI)"
 #~ msgstr "[Configuración avanzada en Windows](https://youtu.be/TZn1aYgpRuI)"
+
+#: src/introduction.md:148
+msgid "**The macOS bundle asks for the microphone (v0.6.2)**: the desktop bundle declares `NSMicrophoneUsageDescription`, so recording gets a permission prompt instead of a live silent stream, an all-zero take is refused instead of transcribed into a hallucination, and a cancelled take leaves a line in the trail (#3297, #3298, #3299)"
+msgstr "**El bundle de macOS pide el micrófono (v0.6.2)**: el bundle de escritorio declara `NSMicrophoneUsageDescription`, así que la grabación muestra un pedido de permiso en vez de un flujo silencioso, una captura solo con ceros se rechaza en vez de transcribirse en una alucinación, y una captura cancelada deja una línea en el rastro (#3297, #3298, #3299)"

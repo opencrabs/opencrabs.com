@@ -34243,3 +34243,7 @@ msgstr ""
 
 #~ msgid "[Advanced setup on Windows](https://youtu.be/TZn1aYgpRuI)"
 #~ msgstr "[Pengaturan lanjutan di Windows](https://youtu.be/TZn1aYgpRuI)"
+
+#: src/introduction.md:148
+msgid "**The macOS bundle asks for the microphone (v0.6.2)**: the desktop bundle declares `NSMicrophoneUsageDescription`, so recording gets a permission prompt instead of a live silent stream, an all-zero take is refused instead of transcribed into a hallucination, and a cancelled take leaves a line in the trail (#3297, #3298, #3299)"
+msgstr "**Bundle macOS meminta mikrofon (v0.6.2)**: bundle desktop menyatakan `NSMicrophoneUsageDescription`, perekaman mendapat permintaan izinnya alih-alih aliran senyap, rekaman yang hanya berisi nol ditolak alih-alih ditranskripsi menjadi halusinasi, dan rekaman yang dibatalkan meninggalkan satu baris di jejak (#3297, #3298, #3299)"

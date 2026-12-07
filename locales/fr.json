@@ -62,7 +62,7 @@
   "footer_license": "Licence MIT",
   "footer_built_by": "Construit avec 🦀 par ",
   "footer_and_community": " & la communauté OpenCrabs.",
-  "latest_release_note": "v0.6.2 : l'application de bureau pilote un crab sur une autre machine, l'approbation d'outils à distance se répond depuis une carte, les écritures de sessions passent par A2A derrière a2a:manage, et Kokoro-82M rejoint les moteurs vocaux locaux.",
+  "latest_release_note": "v0.6.2 : l'application de bureau pilote un crab sur une autre machine, l'approbation d'outils à distance se répond depuis une carte, les écritures de sessions passent par A2A derrière a2a:manage, et Kokoro-82M rejoint les moteurs vocaux locaux. Le bundle macOS déclare désormais son usage du microphone, l'enregistrement déclenche sa demande d'autorisation au lieu d'un flux silencieux.",
   "cta_download": "Télécharger",
   "cta_brew_copy": "brew install opencrabs",
   "cta_desktop_note": "Aussi disponible en application de bureau pour macOS, Linux et Windows.",

@@ -62,7 +62,7 @@
   "footer_license": "Licencia MIT",
   "footer_built_by": "Construido con 🦀 por ",
   "footer_and_community": " & la comunidad de OpenCrabs.",
-  "latest_release_note": "v0.6.2: la app de escritorio conduce un crab en otra máquina, la aprobación remota de herramientas se responde desde una tarjeta, las escrituras de sessions pasan por A2A detrás de a2a:manage, y Kokoro-82M se une a los motores de voz locales.",
+  "latest_release_note": "v0.6.2: la app de escritorio conduce un crab en otra máquina, la aprobación remota de herramientas se responde desde una tarjeta, las escrituras de sessions pasan por A2A detrás de a2a:manage, y Kokoro-82M se une a los motores de voz locales. El bundle de macOS ya declara el uso del micrófono, así que la grabación muestra su pedido de permiso en vez de un flujo silencioso.",
   "cta_download": "Descargar",
   "cta_brew_copy": "brew install opencrabs",
   "cta_desktop_note": "También disponible como aplicación de escritorio para macOS, Linux y Windows.",
