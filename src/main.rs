@@ -1077,10 +1077,14 @@ mod tests {
             "the hamburger does not exist above the breakpoint"
         );
 
-        let panel_only = rule(CHROME_CSS, ".nav-panel-only {");
+        let panel_only = rule(CHROME_CSS, ".nav-links li.nav-panel-only {");
         assert!(
             panel_only.contains("display: none"),
             "panel-only items (GitHub, callers, socials, Integrations) are hidden on the desktop bar"
+        );
+        assert!(
+            panel_only.matches('.').count() >= 2,
+            "the hiding selector must be at least as specific as `.nav-links li`, or duplicate badges leak onto desktop"
         );
 
         let mut collapse_blocks = Vec::new();
@@ -1110,8 +1114,8 @@ mod tests {
             "the same block that hides the row must show the hamburger"
         );
         assert!(
-            block.contains(".nav-desktop {") && block.contains("display: none"),
-            "the same block must hide the desktop-only cluster items"
+            block.contains(".nav-actions .nav-desktop {") && block.contains("display: none"),
+            "the same block must hide the desktop cluster with enough specificity to beat `.nav-actions .btn-github`"
         );
     }
 
@@ -1153,7 +1157,7 @@ mod tests {
             "the panel opens through the .open class that chrome.js sets"
         );
         assert!(
-            block.contains(".nav-panel-only {"),
+            block.contains(".nav-links li.nav-panel-only {"),
             "the same block reveals the panel-only items"
         );
     }

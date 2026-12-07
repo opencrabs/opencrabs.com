@@ -74,8 +74,9 @@ nav .container {
 
 /* The three section links, as a row on the bar. The same list is the panel
    under 900px: the trio is the only part that is visible in both shapes, so it
-   is the one element the layout reuses rather than duplicates. Everything
-   panel-only is display:none up here. */
+   is the one element the layout reuses rather than duplicates. Panel-only
+   items need the parent selector too: the general `.nav-links li` flex rule
+   must never outrank their desktop hiding. */
 .nav-links {
     justify-self: center;
     display: flex;
@@ -91,7 +92,7 @@ nav .container {
     align-items: center;
 }
 
-.nav-panel-only {
+.nav-links li.nav-panel-only {
     display: none;
 }
 
@@ -504,7 +505,7 @@ footer {
         width: 100%;
     }
 
-    .nav-panel-only {
+    .nav-links li.nav-panel-only {
         display: block;
     }
 
@@ -525,7 +526,7 @@ footer {
         font-size: 0.85rem;
     }
 
-    .nav-desktop {
+    .nav-actions .nav-desktop {
         display: none;
     }
 

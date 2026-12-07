@@ -405,7 +405,10 @@ mod tests {
             assert!(nav.contains(needle), "nav is missing {needle}");
         }
         // Socials live in the footer only, not in the nav panel.
-        assert!(!nav.contains("nav-social-link"), "socials must not appear in nav");
+        assert!(
+            !nav.contains("nav-social-link"),
+            "socials must not appear in nav"
+        );
         // No popover: the Download item navigates, it does not intercept.
         assert!(!nav.contains("dl-popover"), "the brew popover is retired");
         assert!(
