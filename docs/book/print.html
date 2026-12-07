@@ -61,7 +61,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-9ddba05a.js";
+            window.path_to_searchindex_js = "searchindex-f874eefc.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-62414bb6.js"></script>
@@ -2054,6 +2054,14 @@ opencrabs cron disable "Daily Report"
 <pre><code class="language-powershell">Add-MpPreference -ExclusionPath "C:\path\to\opencrabs.exe"
 </code></pre>
 <p>If SmartScreen blocks the first run, click <strong>More info</strong> → <strong>Run anyway</strong>.</p>
+<hr>
+<h2 id="macos-voice-recording-captures-silence-in-the-desktop-app"><a class="header" href="#macos-voice-recording-captures-silence-in-the-desktop-app">macOS: Voice Recording Captures Silence in the Desktop App</a></h2>
+<p><strong>Symptom:</strong> the waveform stays flat while you talk, then the composer gets a short hallucinated phrase like “Thank you.” The device opens fine and the take has the right length, so recording looks like it worked. Any microphone behaves the same, AirPods included.</p>
+<p><strong>Cause:</strong> the <code>.app</code> bundle ships without <code>NSMicrophoneUsageDescription</code> in its Info.plist, so macOS refuses microphone access without ever showing a prompt and hands the app a silent audio stream (#3297).</p>
+<p><strong>Fix:</strong> quit the app, then start the binary straight from a terminal:</p>
+<pre><code class="language-bash">"/Applications/OpenCrabs Desktop.app/Contents/MacOS/opencrabs-gui"
+</code></pre>
+<p>macOS attributes the microphone request to your terminal app instead of the bundle. Allow the terminal under <strong>System Settings → Privacy &amp; Security → Microphone</strong> if prompted, then record as usual. The bundle fix itself is tracked in #3297.</p>
 <hr>
 <h2 id="binary-wont-start-or-crashes"><a class="header" href="#binary-wont-start-or-crashes">Binary Won’t Start or Crashes</a></h2>
 <h3 id="startup-errors"><a class="header" href="#startup-errors">Startup Errors</a></h3>

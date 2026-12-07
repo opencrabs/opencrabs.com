@@ -34247,3 +34247,19 @@ msgstr ""
 #: src/introduction.md:148
 msgid "**The macOS bundle asks for the microphone (v0.6.2)**: the desktop bundle declares `NSMicrophoneUsageDescription`, so recording gets a permission prompt instead of a live silent stream, an all-zero take is refused instead of transcribed into a hallucination, and a cancelled take leaves a line in the trail (#3297, #3298, #3299)"
 msgstr "**Bundle macOS meminta mikrofon (v0.6.2)**: bundle desktop menyatakan `NSMicrophoneUsageDescription`, perekaman mendapat permintaan izinnya alih-alih aliran senyap, rekaman yang hanya berisi nol ditolak alih-alih ditranskripsi menjadi halusinasi, dan rekaman yang dibatalkan meninggalkan satu baris di jejak (#3297, #3298, #3299)"
+
+msgid "macOS: Voice Recording Captures Silence in the Desktop App"
+msgstr "macOS: perekaman suara merekam keheningan di aplikasi desktop"
+
+msgid "**Symptom:** the waveform stays flat while you talk, then the composer gets a short hallucinated phrase like \"Thank you.\" The device opens fine and the take has the right length, so recording looks like it worked. Any microphone behaves the same, AirPods included."
+msgstr "**Gejala:** bentuk gelombang tetap datar saat Anda berbicara, lalu komposer menerima frasa halusinasi singkat seperti \"Thank you.\". Perangkat terbuka dengan normal dan rekaman memiliki durasi yang tepat, jadi tampaknya perekaman berhasil. Mikrofon apa pun berperilaku sama, termasuk AirPods."
+
+msgid "**Cause:** the `.app` bundle ships without `NSMicrophoneUsageDescription` in its Info.plist, so macOS refuses microphone access without ever showing a prompt and hands the app a silent audio stream (#3297)."
+msgstr "**Penyebab:** bundle `.app` dikirim tanpa `NSMicrophoneUsageDescription` di Info.plist-nya, sehingga macOS menolak akses mikrofon tanpa pernah menampilkan dialog dan memberi aplikasi aliran audio senyap (#3297)."
+
+msgid "**Fix:** quit the app, then start the binary straight from a terminal:"
+msgstr "**Solusi:** keluar dari aplikasi, lalu jalankan biner langsung dari terminal:"
+
+msgid "macOS attributes the microphone request to your terminal app instead of the bundle. Allow the terminal under **System Settings → Privacy & Security → Microphone** if prompted, then record as usual. The bundle fix itself is tracked in #3297."
+msgstr "macOS mengatribusikan permintaan mikrofon ke aplikasi terminal Anda, bukan ke bundle. Izinkan terminal di **System Settings → Privacy & Security → Microphone** jika diminta, lalu rekam seperti biasa. Perbaikan bundle itu sendiri dilacak di #3297."
+

@@ -34343,3 +34343,19 @@ msgstr ""
 #: src/introduction.md:148
 msgid "**The macOS bundle asks for the microphone (v0.6.2)**: the desktop bundle declares `NSMicrophoneUsageDescription`, so recording gets a permission prompt instead of a live silent stream, an all-zero take is refused instead of transcribed into a hallucination, and a cancelled take leaves a line in the trail (#3297, #3298, #3299)"
 msgstr "**O bundle do macOS pede o microfone (v0.6.2)**: o bundle de desktop declara `NSMicrophoneUsageDescription`, por isso a gravação recebe um pedido de permissão em vez de um fluxo silencioso, uma captura apenas com zeros é recusada em vez de transcrita para uma alucinação, e uma captura cancelada deixa uma linha no rastro (#3297, #3298, #3299)"
+
+msgid "macOS: Voice Recording Captures Silence in the Desktop App"
+msgstr "macOS: a gravação de voz captura silêncio na aplicação de ambiente de trabalho"
+
+msgid "**Symptom:** the waveform stays flat while you talk, then the composer gets a short hallucinated phrase like \"Thank you.\" The device opens fine and the take has the right length, so recording looks like it worked. Any microphone behaves the same, AirPods included."
+msgstr "**Sintoma:** a forma de onda fica plana enquanto fala e o compositor recebe uma frase curta alucinada como \"Thank you.\". O dispositivo abre sem problemas e a gravação tem a duração certa, por isso parece que funcionou. Qualquer microfone comporta-se da mesma forma, AirPods incluídos."
+
+msgid "**Cause:** the `.app` bundle ships without `NSMicrophoneUsageDescription` in its Info.plist, so macOS refuses microphone access without ever showing a prompt and hands the app a silent audio stream (#3297)."
+msgstr "**Causa:** o pacote `.app` é distribuído sem `NSMicrophoneUsageDescription` no Info.plist, por isso o macOS recusa o acesso ao microfone sem nunca mostrar um pedido e entrega à aplicação um fluxo de áudio silencioso (#3297)."
+
+msgid "**Fix:** quit the app, then start the binary straight from a terminal:"
+msgstr "**Correção:** saia da aplicação e arranque o binário diretamente a partir de um terminal:"
+
+msgid "macOS attributes the microphone request to your terminal app instead of the bundle. Allow the terminal under **System Settings → Privacy & Security → Microphone** if prompted, then record as usual. The bundle fix itself is tracked in #3297."
+msgstr "O macOS atribui o pedido do microfone à sua aplicação de terminal em vez do pacote. Autorize o terminal em **Definições do Sistema → Privacidade e Segurança → Microfone** se for pedido e grave como habitual. A correção do pacote em si está registada em #3297."
+

@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-f31aaa1d.js";
+            window.path_to_searchindex_js = "../searchindex-64714ffd.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-770b0c21.js"></script>
@@ -230,6 +230,14 @@
 <pre><code class="language-powershell">Add-MpPreference -ExclusionPath "C:\path\to\opencrabs.exe"
 </code></pre>
 <p>If SmartScreen blocks the first run, click <strong>More info</strong> → <strong>Run anyway</strong>.</p>
+<hr>
+<h2 id="macos-запись-голоса-фиксирует-тишину-в-настольном-приложении"><a class="header" href="#macos-запись-голоса-фиксирует-тишину-в-настольном-приложении">macOS: запись голоса фиксирует тишину в настольном приложении</a></h2>
+<p><strong>Симптом:</strong> волна остаётся плоской, пока вы говорите, а композер получает короткую галлюцинированную фразу вроде “Thank you.”. Устройство открывается нормально, и запись имеет правильную длину, поэтому кажется, что всё работает. Любой микрофон ведёт себя так же, включая AirPods.</p>
+<p><strong>Причина:</strong> пакет <code>.app</code> поставляется без <code>NSMicrophoneUsageDescription</code> в Info.plist, поэтому macOS запрещает доступ к микрофону, ни разу не показав запрос, и передаёт приложению беззвучный аудиопоток (#3297).</p>
+<p><strong>Исправление:</strong> закройте приложение и запустите бинарник прямо из терминала:</p>
+<pre><code class="language-bash">"/Applications/OpenCrabs Desktop.app/Contents/MacOS/opencrabs-gui"
+</code></pre>
+<p>macOS относит запрос микрофона к вашему терминалу, а не к пакету. Разрешите терминал в <strong>Системные настройки → Конфиденциальность и безопасность → Микрофон</strong>, если появится запрос, и записывайте как обычно. Само исправление пакета отслеживается в #3297.</p>
 <hr>
 <h2 id="binary-wont-start-or-crashes"><a class="header" href="#binary-wont-start-or-crashes">Binary Won’t Start or Crashes</a></h2>
 <h3 id="startup-errors"><a class="header" href="#startup-errors">Startup Errors</a></h3>

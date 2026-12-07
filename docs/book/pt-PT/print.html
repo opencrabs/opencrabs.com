@@ -61,7 +61,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-a8074595.js";
+            window.path_to_searchindex_js = "searchindex-e5a6ddf9.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-dfd972fb.js"></script>
@@ -2053,6 +2053,14 @@ opencrabs cron disable "Daily Report"
 <pre><code class="language-powershell">Add-MpPreference -ExclusionPath "C:\path\to\opencrabs.exe"
 </code></pre>
 <p>If SmartScreen blocks the first run, click <strong>More info</strong> → <strong>Run anyway</strong>.</p>
+<hr>
+<h2 id="macos-a-gravação-de-voz-captura-silêncio-na-aplicação-de-ambiente-de-trabalho"><a class="header" href="#macos-a-gravação-de-voz-captura-silêncio-na-aplicação-de-ambiente-de-trabalho">macOS: a gravação de voz captura silêncio na aplicação de ambiente de trabalho</a></h2>
+<p><strong>Sintoma:</strong> a forma de onda fica plana enquanto fala e o compositor recebe uma frase curta alucinada como “Thank you.”. O dispositivo abre sem problemas e a gravação tem a duração certa, por isso parece que funcionou. Qualquer microfone comporta-se da mesma forma, AirPods incluídos.</p>
+<p><strong>Causa:</strong> o pacote <code>.app</code> é distribuído sem <code>NSMicrophoneUsageDescription</code> no Info.plist, por isso o macOS recusa o acesso ao microfone sem nunca mostrar um pedido e entrega à aplicação um fluxo de áudio silencioso (#3297).</p>
+<p><strong>Correção:</strong> saia da aplicação e arranque o binário diretamente a partir de um terminal:</p>
+<pre><code class="language-bash">"/Applications/OpenCrabs Desktop.app/Contents/MacOS/opencrabs-gui"
+</code></pre>
+<p>O macOS atribui o pedido do microfone à sua aplicação de terminal em vez do pacote. Autorize o terminal em <strong>Definições do Sistema → Privacidade e Segurança → Microfone</strong> se for pedido e grave como habitual. A correção do pacote em si está registada em #3297.</p>
 <hr>
 <h2 id="binary-wont-start-or-crashes"><a class="header" href="#binary-wont-start-or-crashes">Binary Won’t Start or Crashes</a></h2>
 <h3 id="startup-errors"><a class="header" href="#startup-errors">Startup Errors</a></h3>

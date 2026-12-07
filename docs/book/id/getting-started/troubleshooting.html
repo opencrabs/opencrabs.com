@@ -62,7 +62,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-f238fbdb.js";
+            window.path_to_searchindex_js = "../searchindex-48d852db.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3ccb2590.js"></script>
@@ -230,6 +230,14 @@
 <pre><code class="language-powershell">Add-MpPreference -ExclusionPath "C:\path\to\opencrabs.exe"
 </code></pre>
 <p>If SmartScreen blocks the first run, click <strong>More info</strong> → <strong>Run anyway</strong>.</p>
+<hr>
+<h2 id="macos-perekaman-suara-merekam-keheningan-di-aplikasi-desktop"><a class="header" href="#macos-perekaman-suara-merekam-keheningan-di-aplikasi-desktop">macOS: perekaman suara merekam keheningan di aplikasi desktop</a></h2>
+<p><strong>Gejala:</strong> bentuk gelombang tetap datar saat Anda berbicara, lalu komposer menerima frasa halusinasi singkat seperti “Thank you.”. Perangkat terbuka dengan normal dan rekaman memiliki durasi yang tepat, jadi tampaknya perekaman berhasil. Mikrofon apa pun berperilaku sama, termasuk AirPods.</p>
+<p><strong>Penyebab:</strong> bundle <code>.app</code> dikirim tanpa <code>NSMicrophoneUsageDescription</code> di Info.plist-nya, sehingga macOS menolak akses mikrofon tanpa pernah menampilkan dialog dan memberi aplikasi aliran audio senyap (#3297).</p>
+<p><strong>Solusi:</strong> keluar dari aplikasi, lalu jalankan biner langsung dari terminal:</p>
+<pre><code class="language-bash">"/Applications/OpenCrabs Desktop.app/Contents/MacOS/opencrabs-gui"
+</code></pre>
+<p>macOS mengatribusikan permintaan mikrofon ke aplikasi terminal Anda, bukan ke bundle. Izinkan terminal di <strong>System Settings → Privacy &amp; Security → Microphone</strong> jika diminta, lalu rekam seperti biasa. Perbaikan bundle itu sendiri dilacak di #3297.</p>
 <hr>
 <h2 id="binary-wont-start-or-crashes"><a class="header" href="#binary-wont-start-or-crashes">Binary Won’t Start or Crashes</a></h2>
 <h3 id="startup-errors"><a class="header" href="#startup-errors">Startup Errors</a></h3>
