@@ -1,18 +1,18 @@
 {
   "pages": {
     "download": {
-      "file": "download-v0.6.1.jpg",
-      "fingerprint": "ff4bc570de6351cb1c7b85cedf883cdf551eb22609bf8f0fdbe812f4d2572b45"
+      "file": "download-v0.6.2.jpg",
+      "fingerprint": "670579a3e05eded50f0bdd9bcc64d8d157692ce4dc18b148f485586fc1dd05f9"
     },
     "home": {
-      "file": "home-v0.6.1.jpg",
-      "fingerprint": "7db5f4439d5ce718dceb3755bb2ab31df2f32411dcc93420f53a912abf687a7c"
+      "file": "home-v0.6.2.jpg",
+      "fingerprint": "59ea49ee684e410739d1009d9f6d1e790909025fe55ffaf81ee115155254ec36"
     },
     "stats": {
-      "file": "stats-v0.6.1.jpg",
-      "fingerprint": "bd61a059a4e476e4d352798defe2fc82bd44f2ae7b4ba536c662aa1511ff6c3b"
+      "file": "stats-v0.6.2.jpg",
+      "fingerprint": "15f9dcd530140460ef155012891a287c05a849404c76aeac8ebd32422e4a662c"
     }
   },
-  "tag": "v0.6.1",
+  "tag": "v0.6.2",
   "template": "2"
 }
