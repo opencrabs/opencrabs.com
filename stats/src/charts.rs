@@ -5,9 +5,11 @@
 //! computed by plain functions that take numbers and return coordinates, which
 //! keeps the drawing testable without a browser.
 
+use leptos::ev;
 use leptos::prelude::*;
 
-use crate::format::{compact, pct, thousands};
+use crate::format::uptime as ms;
+use crate::format::{compact, pct, pct2, thousands};
 use crate::{DailyPoint, HourlyPoint};
 
 /// Chart box, in SVG user units. The element scales to its container, so these
@@ -67,6 +69,182 @@ fn y_for(value: u64, max: u64) -> f64 {
     PAD_T + plot_h() - bar_height(value, max)
 }
 
+/// Full width of a slot: the bar plus its gap share. Hit targets use this so
+/// they tile the whole plot with no dead zones between bars.
+fn slot_w(count: usize) -> f64 {
+    if count == 0 {
+        0.0
+    } else {
+        plot_w() / count as f64
+    }
+}
+
+/// Center x of slot `i`, for guide lines and tooltip anchors.
+fn slot_center(i: usize, count: usize) -> f64 {
+    PAD_L + slot_w(count) * (i as f64 + 0.5)
+}
+
+// ── Hover layer ──────────────────────────────────────────────
+//
+// The native `<title>` tooltips named one number and no date, showed up about
+// a second late, styled by nobody and ignored by touch. Each chart now owns a
+// hover signal driven by one invisible hit rect per slot; the hovered slot
+// gets a guide line and a box with the date plus everything the day carries.
+// The geometry and the text below are plain functions so `cargo test` can
+// check them without a browser.
+
+/// Tooltip sizing: mono text is close enough to 6 units per char at 10px.
+const TIP_CHAR_W: f64 = 6.0;
+const TIP_PAD_X: f64 = 8.0;
+const TIP_PAD_Y: f64 = 7.0;
+const TIP_LINE_H: f64 = 13.0;
+const TIP_MIN_W: f64 = 70.0;
+const TIP_MAX_W: f64 = 250.0;
+/// Gap between the tooltip box and its anchor.
+const TIP_GAP: f64 = 8.0;
+
+/// Box size that fits every line of a tooltip.
+fn tip_box(lines: &[String]) -> (f64, f64) {
+    let chars = lines.iter().map(|l| l.chars().count()).max().unwrap_or(0) as f64;
+    let w = (chars * TIP_CHAR_W + TIP_PAD_X * 2.0).clamp(TIP_MIN_W, TIP_MAX_W);
+    let h = lines.len() as f64 * TIP_LINE_H + TIP_PAD_Y * 2.0;
+    (w, h)
+}
+
+/// X origin of the tooltip for a slot center: right of the anchor unless the
+/// box would leave the plot, then left, clamped inside the plot either way.
+fn tip_origin_x(cx: f64, box_w: f64) -> f64 {
+    let x = if cx + TIP_GAP + box_w > W - PAD_R {
+        cx - TIP_GAP - box_w
+    } else {
+        cx + TIP_GAP
+    };
+    x.clamp(PAD_L, (W - PAD_R - box_w).max(PAD_L))
+}
+
+/// Where the hover moves for a key press. Arrows step, Home and End jump,
+/// Escape clears, anything else leaves the state alone. The key arrives as
+/// the raw `KeyboardEvent.key` string, which keeps this free of any event
+/// enum that moves between Leptos versions.
+fn hover_key(key: &str, current: Option<usize>, count: usize) -> Option<usize> {
+    if count == 0 {
+        return None;
+    }
+    let last = count - 1;
+    match key {
+        "ArrowRight" => Some(match current {
+            Some(i) => (i + 1).min(last),
+            None => 0,
+        }),
+        "ArrowLeft" => Some(match current {
+            Some(0) | None => last,
+            Some(i) => i - 1,
+        }),
+        "Home" => Some(0),
+        "End" => Some(last),
+        "Escape" => None,
+        _ => current,
+    }
+}
+
+/// The day details that live in the JSON but only surface on the range cards
+/// today: median latency, uptime and the truncation share. Absent or
+/// meaningless fields are skipped, never drawn as dashes.
+fn day_summary(p: &DailyPoint) -> Option<String> {
+    let mut parts = Vec::new();
+    if p.requests > 0 {
+        parts.push(format!("median {}", ms(p.median_latency_ms)));
+    }
+    if let Some(up) = p.uptime_pct {
+        parts.push(format!("up {}", pct2(up)));
+    }
+    if let Some(tr) = p.truncated_pct {
+        parts.push(format!("trunc {}", pct(tr)));
+    }
+    if parts.is_empty() {
+        None
+    } else {
+        Some(parts.join(" · "))
+    }
+}
+
+/// Tooltip lines for the requests chart.
+fn requests_tip(p: &DailyPoint, total: u64) -> Vec<String> {
+    let mut lines = vec![
+        p.date.clone(),
+        format!("{} requests", thousands(p.requests)),
+    ];
+    if total > 0 && p.requests > 0 {
+        lines.push(format!(
+            "{} of range",
+            pct(p.requests as f64 * 100.0 / total as f64)
+        ));
+    }
+    if let Some(s) = day_summary(p) {
+        lines.push(s);
+    }
+    lines
+}
+
+/// Tooltip lines for the stacked tokens chart: every series at once, so the
+/// two halves no longer tell separate stories depending on where you point.
+fn tokens_tip(p: &DailyPoint) -> Vec<String> {
+    let mut lines = vec![
+        p.date.clone(),
+        format!("in {}", compact(p.input_tokens)),
+        format!("out {}", compact(p.output_tokens)),
+        format!("total {}", compact(p.input_tokens + p.output_tokens)),
+    ];
+    let denom = p.input_tokens + p.cached_tokens;
+    if denom > 0 {
+        lines.push(format!(
+            "cached {} ({})",
+            compact(p.cached_tokens),
+            pct(p.cached_tokens as f64 * 100.0 / denom as f64),
+        ));
+    }
+    if let Some(s) = day_summary(p) {
+        lines.push(s);
+    }
+    lines
+}
+
+/// Tooltip lines for the single-count charts.
+fn count_tip(p: &DailyPoint, pick: fn(&DailyPoint) -> u64, noun: &str) -> Vec<String> {
+    vec![p.date.clone(), format!("{} {}", thousands(pick(p)), noun)]
+}
+
+/// Tooltip lines for the cache hit chart.
+fn cache_tip(p: &DailyPoint) -> Vec<String> {
+    let denom = p.input_tokens + p.cached_tokens;
+    let hit = if denom == 0 {
+        0.0
+    } else {
+        p.cached_tokens as f64 * 100.0 / denom as f64
+    };
+    let mut lines = vec![p.date.clone(), format!("hit {}", pct(hit))];
+    if denom > 0 {
+        lines.push(format!("cached {}", compact(p.cached_tokens)));
+        lines.push(format!("uncached {}", compact(p.input_tokens)));
+    }
+    lines
+}
+
+/// Tooltip lines for the hour-of-day chart.
+fn hour_tip(hour: usize, v: u64, total: u64, peak_hour: usize) -> Vec<String> {
+    let mut lines = vec![
+        format!("{hour:02}:00 UTC"),
+        format!("{} requests", thousands(v)),
+    ];
+    if total > 0 && v > 0 {
+        lines.push(format!("{} of total", pct(v as f64 * 100.0 / total as f64)));
+    }
+    if v > 0 && hour == peak_hour {
+        lines.push("busiest hour".to_string());
+    }
+    lines
+}
+
 /// `MM-DD` from an ISO date, for the x axis.
 fn short_date(date: &str) -> String {
     match date.get(5..10) {
@@ -114,6 +292,127 @@ fn Grid(max: u64, format: fn(u64) -> String) -> impl IntoView {
     }
 }
 
+/// Vertical line marking the hovered slot.
+#[component]
+fn GuideLine(count: usize, hovered: RwSignal<Option<usize>>) -> impl IntoView {
+    let x = move || hovered.get().map(|i| slot_center(i, count));
+    view! {
+        <g class="stats-guide" pointer-events="none">
+            {move || {
+                x().map(|x| {
+                    view! { <line x1=x x2=x y1=PAD_T y2={PAD_T + plot_h()}/> }
+                })
+            }}
+        </g>
+    }
+}
+
+/// The hovered slot's tooltip: date on top, then the chart's own lines.
+#[component]
+fn Tip(count: usize, hovered: RwSignal<Option<usize>>, tips: Vec<Vec<String>>) -> impl IntoView {
+    // One derived value for everything the box needs, so the position and the
+    // text can never disagree about which slot is hovered.
+    let state = Memo::new(move |_| {
+        hovered.get().and_then(|i| {
+            let lines = tips.get(i)?;
+            let (bw, bh) = tip_box(lines);
+            let cx = slot_center(i, count);
+            Some((lines.clone(), tip_origin_x(cx, bw), bw, bh))
+        })
+    });
+    view! {
+        <g class="stats-tip" pointer-events="none">
+            {move || {
+                state.get().map(|(lines, x, bw, bh)| {
+                    let y = PAD_T + 4.0;
+                    let baseline0 = y + TIP_PAD_Y + 10.0;
+                    let tx = x + TIP_PAD_X;
+                    view! {
+                        <g>
+                            <rect class="stats-tip-bg" x=x y=y width=bw height=bh rx="6"/>
+                            <text class="stats-tip-text">
+                                {lines.into_iter().enumerate().map(|(n, line)| {
+                                    let ly = baseline0 + n as f64 * TIP_LINE_H;
+                                    let cls = if n == 0 {
+                                        Some("stats-tip-date")
+                                    } else {
+                                        None
+                                    };
+                                    view! {
+                                        <tspan class=cls x=tx y=ly>{line}</tspan>
+                                    }
+                                }).collect_view()}
+                            </text>
+                        </g>
+                    }
+                })
+            }}
+        </g>
+    }
+}
+
+/// One invisible hit rect per slot, drawn last so it sits above the marks.
+///
+/// The rect spans the full slot width and the full plot height, so the gaps
+/// between bars and the space above short bars answer too, and a zero-value
+/// day has a target where its zero-height bar has none.
+#[component]
+fn HoverSlots(count: usize, hovered: RwSignal<Option<usize>>) -> impl IntoView {
+    view! {
+        <g>
+            {(0..count).map(move |i| {
+                let sw = slot_w(count);
+                let x = PAD_L + sw * i as f64;
+                let set = move |_| hovered.set(Some(i));
+                // A touch tap would otherwise clear the tooltip the moment the
+                // finger lifts, so only a mouse leaving the slot clears it.
+                let clear = move |pe: ev::PointerEvent| {
+                    if pe.pointer_type() == "mouse" && hovered.get() == Some(i) {
+                        hovered.set(None);
+                    }
+                };
+                view! {
+                    <rect class="stats-hit" x=x y=PAD_T width=sw height=plot_h()
+                        fill="transparent"
+                        on:pointerenter=set
+                        on:pointerdown=set
+                        on:pointerleave=clear/>
+                }
+            }).collect_view()}
+        </g>
+    }
+}
+
+/// Shared SVG frame: grid and marks from the caller, then the guide, the
+/// tooltip and the hit targets on top. Owns the keyboard access so every
+/// chart gets it for free: focus the chart, arrows step through the days.
+#[component]
+fn ChartSvg(
+    aria: String,
+    count: usize,
+    hovered: RwSignal<Option<usize>>,
+    tips: Vec<Vec<String>>,
+    children: Children,
+) -> impl IntoView {
+    let nav = move |kb: ev::KeyboardEvent| {
+        if let Some(next) = hover_key(&kb.key(), hovered.get(), count) {
+            hovered.set(Some(next));
+            kb.prevent_default();
+        }
+    };
+    view! {
+        <svg viewBox=format!("0 0 {W} {H}") role="img" aria-label=aria
+            tabindex="0"
+            on:keydown=nav
+            on:blur=move |_| hovered.set(None)>
+            {children()}
+            <GuideLine count=count hovered=hovered/>
+            <Tip count=count hovered=hovered tips=tips/>
+            <HoverSlots count=count hovered=hovered/>
+        </svg>
+    }
+}
+
 /// The x axis: the first, middle and last dates of the range.
 #[component]
 fn DateAxis(points: Vec<DailyPoint>) -> impl IntoView {
@@ -153,24 +452,29 @@ pub fn RequestsBars(points: Vec<DailyPoint>) -> impl IntoView {
     let count = values.len();
     let total: u64 = values.iter().sum();
     let peak = values.iter().copied().max().unwrap_or(0);
+    let hovered = RwSignal::new(None);
+    let tips: Vec<Vec<String>> = points.iter().map(|p| requests_tip(p, total)).collect();
     let axis = points.clone();
 
     view! {
-        <svg viewBox=format!("0 0 {W} {H}") role="img"
-            aria-label=format!("Requests per day, {} in total, peak {}", thousands(total), thousands(peak))>
+        <ChartSvg
+            aria=format!("Requests per day, {} in total, peak {}", thousands(total), thousands(peak))
+            count=count
+            hovered=hovered
+            tips=tips
+        >
             <Grid max=max format=compact/>
             {points.into_iter().enumerate().map(|(i, p)| {
                 let (x, w) = slot(i, count);
                 let h = bar_height(p.requests, max);
                 let y = PAD_T + plot_h() - h;
                 view! {
-                    <rect x=x y=y width=w height=h fill="#d76414" rx="1.5">
-                        <title>{format!("{} requests", thousands(p.requests))}</title>
-                    </rect>
+                    <rect class:stats-hl=move || hovered.get() == Some(i)
+                        x=x y=y width=w height=h fill="#d76414" rx="1.5"/>
                 }
             }).collect_view()}
             <DateAxis points=axis/>
-        </svg>
+        </ChartSvg>
         <Legend items=vec![("#d76414", "requests".to_string())]/>
     }
 }
@@ -186,11 +490,17 @@ pub fn TokenBars(points: Vec<DailyPoint>) -> impl IntoView {
     let count = points.len();
     let total_in: u64 = inputs.iter().sum();
     let total_out: u64 = outputs.iter().sum();
+    let hovered = RwSignal::new(None);
+    let tips: Vec<Vec<String>> = points.iter().map(tokens_tip).collect();
     let axis = points.clone();
 
     view! {
-        <svg viewBox=format!("0 0 {W} {H}") role="img"
-            aria-label=format!("Tokens per day, {} in and {} out", compact(total_in), compact(total_out))>
+        <ChartSvg
+            aria=format!("Tokens per day, {} in and {} out", compact(total_in), compact(total_out))
+            count=count
+            hovered=hovered
+            tips=tips
+        >
             <Grid max=max format=compact/>
             {points.into_iter().enumerate().map(|(i, p)| {
                 let (x, w) = slot(i, count);
@@ -199,16 +509,14 @@ pub fn TokenBars(points: Vec<DailyPoint>) -> impl IntoView {
                 let y_in = PAD_T + plot_h() - h_in;
                 let y_out = y_in - h_out;
                 view! {
-                    <rect x=x y=y_in width=w height=h_in fill="#d76414" rx="1.5">
-                        <title>{format!("{} input", compact(p.input_tokens))}</title>
-                    </rect>
-                    <rect x=x y=y_out width=w height=h_out fill="#f0a35e" rx="1.5">
-                        <title>{format!("{} output", compact(p.output_tokens))}</title>
-                    </rect>
+                    <rect class:stats-hl=move || hovered.get() == Some(i)
+                        x=x y=y_in width=w height=h_in fill="#d76414" rx="1.5"/>
+                    <rect class:stats-hl=move || hovered.get() == Some(i)
+                        x=x y=y_out width=w height=h_out fill="#f0a35e" rx="1.5"/>
                 }
             }).collect_view()}
             <DateAxis points=axis/>
-        </svg>
+        </ChartSvg>
         <Legend items=vec![("#d76414", "input".to_string()), ("#f0a35e", "output".to_string())]/>
     }
 }
@@ -225,6 +533,8 @@ pub fn CacheLine(points: Vec<DailyPoint>) -> impl IntoView {
     // Percentages, so the axis is fixed at 0..100 and a good day is visibly
     // good rather than relative to the worst day in the window.
     let max = 100u64;
+    let hovered = RwSignal::new(None);
+    let tips: Vec<Vec<String>> = points.iter().map(cache_tip).collect();
     let coords: Vec<(f64, f64, f64)> = points
         .iter()
         .enumerate()
@@ -249,8 +559,12 @@ pub fn CacheLine(points: Vec<DailyPoint>) -> impl IntoView {
     let axis = points.clone();
 
     view! {
-        <svg viewBox=format!("0 0 {W} {H}") role="img"
-            aria-label=format!("Cache hit rate per day, latest {}", pct(latest))>
+        <ChartSvg
+            aria=format!("Cache hit rate per day, latest {}", pct(latest))
+            count=count
+            hovered=hovered
+            tips=tips
+        >
             <Grid max=max format=pct_label/>
             {if count > 1 {
                 Some(view! {
@@ -260,13 +574,12 @@ pub fn CacheLine(points: Vec<DailyPoint>) -> impl IntoView {
             } else {
                 None
             }}
-            {coords.into_iter().map(|(x, y, v)| view! {
-                <circle cx=x cy=y r="3" fill="#6fd08c">
-                    <title>{pct(v)}</title>
-                </circle>
+            {coords.into_iter().enumerate().map(|(i, (x, y, _))| view! {
+                <circle class:stats-hl=move || hovered.get() == Some(i)
+                    cx=x cy=y r="3" fill="#6fd08c"/>
             }).collect_view()}
             <DateAxis points=axis/>
-        </svg>
+        </ChartSvg>
         <Legend items=vec![("#6fd08c", "cache hit rate".to_string())]/>
     }
 }
@@ -288,19 +601,28 @@ pub fn HourBars(points: Vec<HourlyPoint>) -> impl IntoView {
         .max_by_key(|(_, v)| **v)
         .map(|(h, _)| h)
         .unwrap_or(0);
+    let hovered = RwSignal::new(None);
+    let tips: Vec<Vec<String>> = values
+        .iter()
+        .enumerate()
+        .map(|(hour, v)| hour_tip(hour, *v, total, peak_hour))
+        .collect();
 
     view! {
-        <svg viewBox=format!("0 0 {W} {H}") role="img"
-            aria-label=format!("Requests by hour, busiest at {peak_hour}:00 UTC")>
+        <ChartSvg
+            aria=format!("Requests by hour, busiest at {peak_hour}:00 UTC")
+            count=24
+            hovered=hovered
+            tips=tips
+        >
             <Grid max=max format=compact/>
             {values.into_iter().enumerate().map(|(hour, v)| {
                 let (x, w) = slot(hour, 24);
                 let h = bar_height(v, max);
                 let y = PAD_T + plot_h() - h;
                 view! {
-                    <rect x=x y=y width=w height=h fill="#d76414" rx="1.5">
-                        <title>{format!("{hour:02}:00 UTC, {} requests", thousands(v))}</title>
-                    </rect>
+                    <rect class:stats-hl=move || hovered.get() == Some(hour)
+                        x=x y=y width=w height=h fill="#d76414" rx="1.5"/>
                 }
             }).collect_view()}
             {[0usize, 6, 12, 18, 23].into_iter().map(|hour| {
@@ -313,7 +635,7 @@ pub fn HourBars(points: Vec<HourlyPoint>) -> impl IntoView {
                     </text>
                 }
             }).collect_view()}
-        </svg>
+        </ChartSvg>
         <Legend items=vec![("#d76414", format!("requests, {} total", thousands(total)))]/>
     }
 }
@@ -333,11 +655,17 @@ fn count_bars(
     let max = scale_max(&values);
     let count = values.len();
     let peak = values.iter().copied().max().unwrap_or(0);
+    let hovered = RwSignal::new(None);
+    let tips: Vec<Vec<String>> = points.iter().map(|p| count_tip(p, pick, legend)).collect();
     let axis = points.clone();
 
     view! {
-        <svg viewBox=format!("0 0 {W} {H}") role="img"
-            aria-label=format!("{aria}, peak {}", thousands(peak))>
+        <ChartSvg
+            aria=format!("{aria}, peak {}", thousands(peak))
+            count=count
+            hovered=hovered
+            tips=tips
+        >
             <Grid max=max format=compact/>
             {points.into_iter().enumerate().map(|(i, p)| {
                 let value = pick(&p);
@@ -345,13 +673,12 @@ fn count_bars(
                 let h = bar_height(value, max);
                 let y = PAD_T + plot_h() - h;
                 view! {
-                    <rect x=x y=y width=w height=h fill=color rx="1.5">
-                        <title>{format!("{} {}", thousands(value), legend)}</title>
-                    </rect>
+                    <rect class:stats-hl=move || hovered.get() == Some(i)
+                        x=x y=y width=w height=h fill=color rx="1.5"/>
                 }
             }).collect_view()}
             <DateAxis points=axis/>
-        </svg>
+        </ChartSvg>
         <Legend items=vec![(color, format!("{legend}, peak {}", thousands(peak)))]/>
     }
 }
@@ -383,6 +710,22 @@ pub fn UniqueClientsBars(points: Vec<DailyPoint>) -> impl IntoView {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A daily point with everything at zero except what the caller sets.
+    fn mk_day(date: &str, requests: u64, input: u64, output: u64, cached: u64) -> DailyPoint {
+        DailyPoint {
+            date: date.to_string(),
+            requests,
+            input_tokens: input,
+            output_tokens: output,
+            cached_tokens: cached,
+            median_latency_ms: 0,
+            unique_ips: 0,
+            unique_clients: 0,
+            uptime_pct: None,
+            truncated_pct: None,
+        }
+    }
 
     #[test]
     fn an_empty_series_still_has_a_scale() {
@@ -450,5 +793,154 @@ mod tests {
     fn a_full_day_sits_at_the_top_of_the_plot() {
         assert_eq!(y_for(100, 100), PAD_T);
         assert_eq!(y_for(0, 100), PAD_T + plot_h());
+    }
+
+    #[test]
+    fn hit_slots_tile_the_whole_plot() {
+        assert_eq!(slot_w(0), 0.0);
+        for count in [1usize, 4, 24, 63] {
+            let total: f64 = (0..count).map(|_| slot_w(count)).sum();
+            assert!(
+                (total - plot_w()).abs() < 0.001,
+                "{count} slots must cover the plot width"
+            );
+            // A bar never sticks out past its own slot.
+            let (x0, w0) = slot(0, count);
+            assert!(x0 + w0 <= PAD_L + slot_w(count) + 0.001);
+        }
+        assert_eq!(slot_center(0, 1), PAD_L + plot_w() / 2.0);
+        let c = slot_center(62, 63);
+        assert!(c > PAD_L && c < W - PAD_R);
+    }
+
+    #[test]
+    fn tip_box_grows_with_its_lines() {
+        let (w, h) = tip_box(&["2026-12-13".to_string()]);
+        assert_eq!(w, 10.0 * TIP_CHAR_W + 2.0 * TIP_PAD_X);
+        assert_eq!(h, TIP_LINE_H + 2.0 * TIP_PAD_Y);
+        // A very long line is capped instead of pushing the box off the plot.
+        let long = "x".repeat(200);
+        assert_eq!(tip_box(&[long]).0, TIP_MAX_W);
+        assert_eq!(tip_box(&[]), (TIP_MIN_W, 2.0 * TIP_PAD_Y));
+    }
+
+    #[test]
+    fn tooltip_flips_to_the_left_near_the_right_edge() {
+        let bw = 100.0;
+        // Early slot: the box sits right of the anchor.
+        let cx = slot_center(1, 4);
+        assert_eq!(tip_origin_x(cx, bw), cx + TIP_GAP);
+        // Last slot: flipped so the box stays inside the plot.
+        let cx = slot_center(3, 4);
+        assert!(tip_origin_x(cx, bw) + bw <= W - PAD_R);
+        // And the box never leaves the plot on the left either.
+        let cx = slot_center(0, 4);
+        assert!(tip_origin_x(cx, bw) >= PAD_L);
+    }
+
+    #[test]
+    fn arrow_keys_step_through_the_days() {
+        assert_eq!(hover_key("ArrowRight", None, 3), Some(0));
+        assert_eq!(hover_key("ArrowRight", Some(0), 3), Some(1));
+        assert_eq!(hover_key("ArrowRight", Some(2), 3), Some(2));
+        assert_eq!(hover_key("ArrowLeft", None, 3), Some(2));
+        assert_eq!(hover_key("ArrowLeft", Some(0), 3), Some(2));
+        assert_eq!(hover_key("ArrowLeft", Some(1), 3), Some(0));
+        assert_eq!(hover_key("Home", Some(2), 3), Some(0));
+        assert_eq!(hover_key("End", None, 3), Some(2));
+        assert_eq!(hover_key("Escape", Some(1), 3), None);
+        assert_eq!(hover_key("Enter", Some(1), 3), Some(1));
+        assert_eq!(hover_key("ArrowRight", None, 0), None);
+    }
+
+    #[test]
+    fn day_summary_only_carries_present_fields() {
+        let mut p = mk_day("2026-12-13", 0, 0, 0, 0);
+        // A dead day has nothing to summarise.
+        assert_eq!(day_summary(&p), None);
+        p.requests = 100;
+        p.median_latency_ms = 5_096;
+        assert_eq!(day_summary(&p).as_deref(), Some("median 5.1s"));
+        p.uptime_pct = Some(100.0);
+        p.truncated_pct = Some(0.4);
+        assert_eq!(
+            day_summary(&p).as_deref(),
+            Some("median 5.1s · up 100.00% · trunc 0.4%")
+        );
+    }
+
+    #[test]
+    fn requests_tip_leads_with_the_date() {
+        let mut p = mk_day("2026-12-13", 100, 0, 0, 0);
+        p.median_latency_ms = 420;
+        let lines = requests_tip(&p, 400);
+        assert_eq!(lines[0], "2026-12-13");
+        assert_eq!(lines[1], "100 requests");
+        assert_eq!(lines[2], "25.0% of range");
+        assert_eq!(lines[3], "median 420ms");
+        // A dead day in an all-zero range says so without a share line.
+        let dead = mk_day("2026-12-14", 0, 0, 0, 0);
+        let lines = requests_tip(&dead, 0);
+        assert_eq!(
+            lines,
+            vec!["2026-12-14".to_string(), "0 requests".to_string()]
+        );
+    }
+
+    #[test]
+    fn tokens_tip_carries_every_series_at_once() {
+        let mut p = mk_day("2026-12-13", 10, 1_000, 500, 3_000);
+        p.median_latency_ms = 420;
+        let lines = tokens_tip(&p);
+        assert_eq!(
+            lines,
+            vec![
+                "2026-12-13".to_string(),
+                "in 1.00K".to_string(),
+                "out 500".to_string(),
+                "total 1.50K".to_string(),
+                "cached 3.00K (75.0%)".to_string(),
+                "median 420ms".to_string(),
+            ]
+        );
+        // No tokens at all: no cached line, since 0/0 says nothing.
+        let empty = mk_day("2026-12-14", 0, 0, 0, 0);
+        assert_eq!(tokens_tip(&empty).len(), 4);
+    }
+
+    #[test]
+    fn cache_tip_reports_the_hit_and_the_split() {
+        let p = mk_day("2026-12-13", 10, 1_000, 0, 3_000);
+        let lines = cache_tip(&p);
+        assert_eq!(lines[0], "2026-12-13");
+        assert_eq!(lines[1], "hit 75.0%");
+        assert_eq!(lines[2], "cached 3.00K");
+        assert_eq!(lines[3], "uncached 1.00K");
+        // A day with no token traffic sits at zero, not at NaN.
+        let empty = mk_day("2026-12-14", 0, 0, 0, 0);
+        assert_eq!(cache_tip(&empty)[1], "hit 0.0%");
+    }
+
+    #[test]
+    fn hour_tip_flags_only_the_busiest_hour() {
+        let lines = hour_tip(14, 2_000, 24_000, 14);
+        assert_eq!(lines[0], "14:00 UTC");
+        assert_eq!(lines[1], "2,000 requests");
+        assert_eq!(lines[2], "8.3% of total");
+        assert_eq!(lines[3], "busiest hour");
+        // Same traffic on a non-peak hour: no flag.
+        assert_eq!(hour_tip(9, 2_000, 24_000, 14).len(), 3);
+        // A dead hour: no share, no flag.
+        assert_eq!(hour_tip(3, 0, 24_000, 14).len(), 2);
+    }
+
+    #[test]
+    fn count_tip_says_what_is_counted() {
+        let mut p = mk_day("2026-12-13", 10, 0, 0, 0);
+        p.unique_ips = 3;
+        assert_eq!(
+            count_tip(&p, |q| q.unique_ips, "unique IPs"),
+            vec!["2026-12-13".to_string(), "3 unique IPs".to_string()]
+        );
     }
 }
