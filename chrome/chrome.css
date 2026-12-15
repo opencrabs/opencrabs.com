@@ -61,12 +61,15 @@
     align-items: center;
     gap: 30px;
     height: 100%;
-    max-width: 1280px;
+    /* The same column as the rest of the page: the cap and the side padding
+       of the page's `.container` and of the footer's. At 1280px the bar was
+       86px wider on each side than everything under it. */
+    max-width: 1100px;
     /* Centred here, not by the page's `.container` rule: /404.html has none,
-       so above 1280px its nav sat flush left while every other page's was
+       so above 1100px its nav sat flush left while every other page's was
        centred. */
     margin: 0 auto;
-    padding: 0 32px;
+    padding: 0 28px;
 }
 
 .nav-brand {
@@ -682,8 +685,10 @@ footer::before {
 }
 
 /* ── Navigation responsive system ────────────────────────────── */
+/* Only the gaps tighten in this range. The padding stays at 28px so the
+   brand and the last action keep the page column's edge. */
 @media (max-width: 1279px) and (min-width: 1101px) {
-    .site-nav .container { gap: 20px; padding: 0 24px; }
+    .site-nav .container { gap: 20px; }
     .nav-link-index { display: none; }
     .nav-actions { gap: 7px; }
     .nav-actions .btn-github { padding: 0 10px; }

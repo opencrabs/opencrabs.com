@@ -686,13 +686,50 @@ mod tests {
     #[test]
     fn nav_uses_distinct_brand_switcher_and_action_zones() {
         let container = rule(CHROME_CSS, ".site-nav .container {");
-        assert!(container.contains("max-width: 1280px"));
+        assert!(container.contains("max-width: 1100px"));
         assert!(container.contains("grid-template-columns: auto minmax(0, 1fr) auto"));
         assert!(CHROME_LIB.contains("<nav class=\"site-nav\">"));
         assert!(!CHROME_CSS.contains("\nnav {"));
         assert!(CHROME_LIB.contains("class=\"container nav-shell\""));
         assert!(CHROME_LIB.contains("data-chrome-section=\"features\""));
         assert!(CHROME_LIB.contains("data-chrome-section=\"integrations\""));
+    }
+
+    // The header, the sections and the footer sit on one column. The bar was
+    // capped at 1280px with 32px sides while the page and the footer were
+    // capped at 1100px with 28px, so it stood 86px outside both edges of
+    // everything under it. The three containers are pinned to one pair of
+    // values, and no breakpoint moves the bar's edge on its own.
+    #[test]
+    fn nav_footer_and_page_share_one_column() {
+        const PAGE_CSS: &str = include_str!("../style.css");
+        for (name, container) in [
+            ("nav", rule(CHROME_CSS, ".site-nav .container {")),
+            ("footer", rule(CHROME_CSS, "footer > .container {")),
+            ("page", rule(PAGE_CSS, ".container {")),
+        ] {
+            assert!(
+                container.contains("max-width: 1100px"),
+                "{name} container is not capped at the page width"
+            );
+            assert!(
+                container.contains("padding: 0 28px"),
+                "{name} container does not sit 28px from the column edge"
+            );
+        }
+
+        // Between the menu breakpoint and the old 1280px cap the bar only
+        // tightens its gaps. A slimmer side padding there slid its content
+        // 4px off the column the page below it was on.
+        let compact = media_blocks(CHROME_CSS)
+            .into_iter()
+            .find(|(width, block)| *width == 1279 && block.contains(".site-nav .container {"))
+            .map(|(_, block)| block)
+            .expect("the narrower desktop block restyles the nav container");
+        assert!(
+            !rule(&compact, ".site-nav .container {").contains("padding"),
+            "a side padding in the 1279px block moves the bar off the page column"
+        );
     }
 
     #[test]
