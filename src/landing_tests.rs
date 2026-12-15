@@ -370,6 +370,58 @@ fn hero_headline_fits_the_copy_column() {
     }
 }
 
+// At 800px and under the hero stacks and the headline takes the page
+// column, so there each English line has to hold on one line too: the two
+// spans are the title, and a third line pushes the rest of the copy down
+// the first screen. At 320px the phone clamp's floor sat above its
+// viewport term, 40.8px against 38.4px, so the clamp could not shrink
+// enough and "Already at work." took 295px of a 280px column. The column
+// and both sizes come from the rules, the narrower block winning as in
+// the cascade.
+#[test]
+fn stacked_hero_headline_holds_two_lines() {
+    // The wider English line in Inter 800 in Chrome, measured. The phone
+    // sizes never budgeted more: at 360px the line keeps 2% of the column.
+    const WIDEST_LINE_EM: f32 = 7.24;
+
+    let wide_at = SECTION_CSS
+        .find("@media (max-width: 800px)")
+        .expect("800px block");
+    let narrow_at = SECTION_CSS
+        .find("@media (max-width: 560px)")
+        .expect("560px block");
+    assert!(
+        narrow_at > wide_at,
+        "the 560px block comes last, so its headline size wins on a phone"
+    );
+    let stacked = media_block(SECTION_CSS, 800);
+    let narrow = media_block(SECTION_CSS, 560);
+    let tablet = headline_size(rule(&stacked, ".hero h1 {"));
+    let phone = headline_size(rule(&narrow, ".hero h1 {"));
+
+    let container = rule(BASE_CSS, ".container {");
+    let cap = number(container, "max-width: ");
+    let side = number(container, "padding: 0 ");
+    let narrow_side = number(&narrow, ".container { padding: 0 ");
+    let copy_cap = number(&stacked, ".hero-copy { max-width: ");
+
+    for viewport in [320, 360, 375, 390, 480, 560, 561, 600, 768, 800] {
+        let (size, padding) = if viewport <= 560 {
+            (phone.at(viewport), narrow_side)
+        } else {
+            (tablet.at(viewport), side)
+        };
+        let column = (viewport as f32).min(cap) - 2.0 * padding;
+        let column = column.min(copy_cap);
+        let line = size * WIDEST_LINE_EM;
+        assert!(
+            column >= line,
+            "at {viewport}px the stacked column is {column:.0}px and the widest \
+             headline line needs {line:.0}px"
+        );
+    }
+}
+
 // pt-PT and es say more in the same two lines: "Já está a trabalhar." is
 // 8.24em and "Ya está trabajando." 8.43em, so at the English size the title
 // stacked four and three lines from about 1320px up. They get the English
