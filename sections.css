@@ -207,7 +207,6 @@
 
 @media (max-width: 1000px) {
     .hero-layout { gap: 32px; }
-    .hero h1 { font-size: clamp(3rem, 5.7vw, 4rem); }
     .hero-kicker { font-size: 0.58rem; }
     .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .workflow-step:nth-child(3) { border-left: 0; border-top: 1px solid #e9e4dd; padding-left: 0; }

@@ -182,7 +182,7 @@ fn landing_palette_uses_the_opencrabs_brand_pair() {
 fn responsive_rules_stack_every_two_column_story() {
     let hero = rule(BASE_CSS, ".hero-layout {");
     assert!(hero.contains("display: grid"));
-    assert!(hero.contains("grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr)"));
+    assert!(hero.contains("grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr)"));
 
     let tablet = media_block(SECTION_CSS, 800);
     for selector in [
@@ -201,6 +201,103 @@ fn responsive_rules_stack_every_two_column_story() {
     assert!(mobile.contains(".workflow-steps { grid-template-columns: 1fr; }"));
     assert!(mobile.contains(".hero-cta { align-items: stretch; flex-direction: column; }"));
     assert!(SECTION_CSS.contains("@media (prefers-reduced-motion: reduce)"));
+}
+
+// The headline is two spans and each has to hold on one line wherever the
+// hero is two columns. The wider one is the orange "Already at work.", 7.24em
+// in Inter 800 at the hero's letter spacing (measured in Chrome); the test
+// budgets 7.6em so a wider fallback font still holds the line. At the old
+// 4.9rem cap it needed 587px in a 458px column and the title stacked four
+// lines. The column and the size are computed from the rules, so a larger
+// clamp or a different split has to keep paying for the line it wraps.
+#[test]
+fn hero_headline_fits_the_copy_column() {
+    const WIDEST_LINE_EM: f32 = 7.6;
+
+    fn number(css: &str, declaration: &str) -> f32 {
+        let at = css
+            .find(declaration)
+            .unwrap_or_else(|| panic!("no {declaration} in {css}"));
+        let digits: String = css[at + declaration.len()..]
+            .chars()
+            .take_while(|c| c.is_ascii_digit() || *c == '.')
+            .collect();
+        digits
+            .parse()
+            .unwrap_or_else(|_| panic!("unreadable {declaration} in {css}"))
+    }
+
+    // rem is read at the 16px the page pins on html.
+    let root = number(rule(BASE_CSS, "html {"), "font-size: ");
+    assert!(rule(BASE_CSS, "html {").contains("font-size: 16px"));
+
+    let layout = rule(BASE_CSS, ".hero-layout {");
+    let columns: Vec<f32> = layout
+        .match_indices("minmax(0, ")
+        .map(|(at, _)| number(&layout[at..], "minmax(0, "))
+        .collect();
+    assert_eq!(columns.len(), 2, "the hero is two columns: {layout}");
+    let copy_share = columns[0] / (columns[0] + columns[1]);
+    let wide_gap = number(layout, "gap: ");
+
+    let h1 = rule(BASE_CSS, ".hero h1 {");
+    // The clamp is <rem>, <vw>, <rem>. Read as bare numbers it compares rem
+    // with pixels and every clamp fits, so each part carries its unit.
+    let parts: Vec<&str> = h1
+        .split("clamp(")
+        .nth(1)
+        .expect("the headline size is a clamp")
+        .split(')')
+        .next()
+        .expect("the clamp closes")
+        .split(',')
+        .map(str::trim)
+        .collect();
+    assert_eq!(parts.len(), 3, "floor, viewport term and cap: {h1}");
+    let sized = |part: &str, unit: &str| -> f32 {
+        part.strip_suffix(unit)
+            .and_then(|digits| digits.parse().ok())
+            .unwrap_or_else(|| panic!("{part} is not in {unit}: {h1}"))
+    };
+    let [min, vw, max] = [
+        sized(parts[0], "rem") * root,
+        sized(parts[1], "vw"),
+        sized(parts[2], "rem") * root,
+    ];
+
+    let container = rule(BASE_CSS, ".container {");
+    let cap = number(container, "max-width: ") as u32;
+    let side = number(container, "padding: 0 ");
+
+    // Above 800px the hero is two columns, and below 1000px the two sit
+    // closer together. The base clamp is already at its 48px floor at 1001px,
+    // so a larger size in the 1000px block would shrink the title as the
+    // viewport grows.
+    let stacked = media_block(SECTION_CSS, 800);
+    assert!(stacked.contains(".hero-layout { grid-template-columns: 1fr; }"));
+    let closer = media_block(SECTION_CSS, 1000);
+    assert!(
+        !closer.contains(".hero h1"),
+        "the 1000px block sizes the headline: the base clamp is 48px at 1001px"
+    );
+    let narrow_gap = number(&closer, ".hero-layout { gap: ");
+
+    for viewport in [801, 900, 1000, 1001, 1280, 1440, 1920, 2560] {
+        let page = viewport.min(cap) as f32 - 2.0 * side;
+        let gap = if viewport <= 1000 {
+            narrow_gap
+        } else {
+            wide_gap
+        };
+        let column = (page - gap) * copy_share;
+        let font = (viewport as f32 * vw / 100.0).clamp(min, max);
+        let line = font * WIDEST_LINE_EM;
+        assert!(
+            column >= line,
+            "at {viewport}px the copy column is {column:.0}px and the widest \
+             headline line needs {line:.0}px"
+        );
+    }
 }
 
 fn rule<'a>(css: &'a str, selector: &str) -> &'a str {
