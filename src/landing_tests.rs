@@ -347,12 +347,14 @@ fn hero_headline_fits_the_copy_column() {
 // pt-PT and es say more in the same two lines: "Já está a trabalhar." is
 // 8.24em and "Ya está trabajando." 8.43em, so at the English size the title
 // stacked four and three lines from about 1320px up. They get the English
-// clamp scaled to their line, never larger than it, and each budget is its
-// measured width plus 5%. The rule keys on the locale, so the app has to
-// write it to <html lang>.
+// clamp scaled to their line, never larger than it. The rule keys on the
+// locale, so the app has to write it to <html lang>.
 #[test]
 fn pt_and_es_headline_hold_two_lines() {
-    const WIDEST_LINE_EM: [f32; 2] = [8.65, 8.85];
+    // Widest lines in Inter 800 in Chrome, and the room each line is given.
+    const WIDEST_LINE_EM: [f32; 2] = [8.24, 8.43];
+    const ENGLISH_WIDEST_LINE_EM: f32 = 7.24;
+    const ROOM: f32 = 1.05;
     let selector = "html[lang=\"pt-PT\"] .hero h1,";
     let at = BASE_CSS
         .find(selector)
@@ -376,16 +378,27 @@ fn pt_and_es_headline_hold_two_lines() {
         "only the two long locales: {block}"
     );
 
+    // Each part is the English part scaled to the longer line, within 5%.
+    // The fit alone cannot tell a rescaled clamp from a bigger one: a larger
+    // viewport term still holds two lines under the cap.
     let size = headline_size(block);
     let english = headline_size(rule(BASE_CSS, ".hero h1 {"));
-    assert!(
-        size.min < english.min && size.vw < english.vw && size.max < english.max,
-        "the long locales read smaller than English, never larger"
-    );
+    let scale = ENGLISH_WIDEST_LINE_EM / WIDEST_LINE_EM[1];
+    for (part, ratio) in [
+        ("floor", size.min / english.min),
+        ("viewport term", size.vw / english.vw),
+        ("cap", size.max / english.max),
+    ] {
+        assert!(
+            (ratio / scale - 1.0).abs() <= 0.05,
+            "the {part} is the English one scaled to the longer line, never \
+             larger: {ratio:.3} against {scale:.3}"
+        );
+    }
     for viewport in [801, 900, 1000, 1001, 1101, 1280, 1440, 1920, 2560] {
         let column = copy_column_at(viewport);
         for em in WIDEST_LINE_EM {
-            let line = size.at(viewport) * em;
+            let line = size.at(viewport) * em * ROOM;
             assert!(
                 column >= line,
                 "at {viewport}px the copy column is {column:.0}px and a {em}em \
