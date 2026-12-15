@@ -701,7 +701,6 @@ footer::before {
         display: flex;
         justify-content: space-between;
         gap: 12px;
-        padding: 0 20px;
     }
 
     .nav-brand { gap: 9px; }
@@ -811,8 +810,15 @@ footer::before {
     .nav-toggle { display: flex; }
 }
 
+/* The bar keeps the page column below 1100px too. It used to drop to 20px
+   there and to 16px at 360px on its own, while the page and the footer
+   stayed at 28px until 560px: the brand sat 8px outside the hero and the
+   footer edges, 4px on a small phone. It narrows where they narrow. */
+@media (max-width: 560px) {
+    .site-nav .container { padding: 0 20px; }
+}
+
 @media (max-width: 360px) {
-    .site-nav .container { padding: 0 16px; }
     .nav-actions { gap: 6px; }
     .nav-wordmark { font-size: 0.96rem; }
 }

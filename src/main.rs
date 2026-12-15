@@ -732,6 +732,65 @@ mod tests {
         );
     }
 
+    // Below 1100px the bar is the menu button row, and it stays on the page
+    // column there too. It dropped to 20px at 1100px and to 16px at 360px
+    // on its own, while the page and the footer kept 28px until 560px: the
+    // brand sat 8px outside the hero and the footer edges, 4px on a small
+    // phone. The bar narrows at the page's own 560px breakpoint, to the same
+    // value, and nowhere else.
+    #[test]
+    fn nav_side_padding_narrows_where_the_page_narrows() {
+        const SECTION_CSS: &str = include_str!("../sections.css");
+
+        fn side_padding(rule: &str) -> Option<u32> {
+            let at = rule.find("padding: 0 ")?;
+            let digits: String = rule[at + "padding: 0 ".len()..]
+                .chars()
+                .take_while(|c| c.is_ascii_digit())
+                .collect();
+            digits.parse().ok()
+        }
+
+        let footer_narrow = media_blocks(CHROME_CSS)
+            .into_iter()
+            .find(|(width, block)| *width == 560 && block.contains("footer > .container {"))
+            .map(|(_, block)| block)
+            .expect("the 560px block narrows the footer container");
+        let footer_padding = side_padding(rule(&footer_narrow, "footer > .container {"))
+            .expect("the narrow footer rule sets a side padding");
+        let page_narrow = media_blocks(SECTION_CSS)
+            .into_iter()
+            .find(|(width, block)| *width == 560 && block.contains("\n    .container {"))
+            .map(|(_, block)| block)
+            .expect("the 560px block narrows the page container");
+        let page_padding = side_padding(rule(&page_narrow, "\n    .container {"))
+            .expect("the narrow page rule sets a side padding");
+
+        let mut narrow_bars = 0;
+        for (width, block) in media_blocks(CHROME_CSS) {
+            let Some(at) = block.find(".site-nav .container {") else {
+                continue;
+            };
+            let Some(padding) = side_padding(rule(&block[at..], ".site-nav .container {")) else {
+                continue;
+            };
+            narrow_bars += 1;
+            assert_eq!(width, 560, "the bar sets its own side padding at {width}px");
+            assert_eq!(
+                padding, footer_padding,
+                "the bar and the footer narrow by different amounts"
+            );
+            assert_eq!(
+                padding, page_padding,
+                "the bar and the page narrow by different amounts"
+            );
+        }
+        assert!(
+            narrow_bars > 0,
+            "the bar never narrows: at 560px it sits outside the page column"
+        );
+    }
+
     #[test]
     fn nav_labels_stay_short_instead_of_recycling_section_headlines() {
         // The switcher sits between the brand and the utilities, so a section
