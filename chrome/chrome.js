@@ -140,13 +140,51 @@
     navFrame = window.requestAnimationFrame(updateNavigation);
   }
 
+  var navObserverForHeight = null;
+
+  // The header is fixed, so the page has to start under it. It publishes its
+  // real height as --nav-h and the page's top paddings read it: a bar whose
+  // content is taller than its declared height, on another engine's fonts or
+  // at another zoom, pushed itself onto the first section while the section
+  // still cleared only the declared height. The fallback in the CSS is the
+  // declared height, so nothing moves before this runs or without it.
+  function updateNavHeight() {
+    var nav = document.querySelector(".site-nav");
+    if (!nav) return;
+    var height = Math.round(nav.getBoundingClientRect().height * 100) / 100;
+    if (height > 0) document.documentElement.style.setProperty("--nav-h", height + "px");
+  }
+
+  function watchNavHeight() {
+    var nav = document.querySelector(".site-nav");
+    if (!nav || typeof ResizeObserver === "undefined") return;
+    // Leptos replaces the header on a locale change, so the observer is
+    // re-attached from the oc-lang handler below.
+    if (navObserverForHeight && navObserverForHeight.target === nav) return;
+    if (navObserverForHeight) navObserverForHeight.disconnect();
+    navObserverForHeight = new ResizeObserver(updateNavHeight);
+    navObserverForHeight.target = nav;
+    navObserverForHeight.observe(nav);
+  }
+
   window.addEventListener("scroll", scheduleNavigation, { passive: true });
-  window.addEventListener("resize", scheduleNavigation);
-  window.addEventListener("load", scheduleNavigation);
+  window.addEventListener("resize", function () {
+    scheduleNavigation();
+    updateNavHeight();
+  });
+  window.addEventListener("load", function () {
+    scheduleNavigation();
+    updateNavHeight();
+    watchNavHeight();
+  });
   window.addEventListener("oc-lang", function () {
     // Leptos replaces the shared markup after this event. Query the new links
     // on the next frame; the delegated menu behaviour needs no rebinding.
-    setTimeout(scheduleNavigation, 0);
+    setTimeout(function () {
+      scheduleNavigation();
+      updateNavHeight();
+      watchNavHeight();
+    }, 0);
   });
 
   // The shared script can finish before the wasm landing mounts its chrome.
@@ -156,10 +194,19 @@
       if (!document.querySelector("[data-chrome-section]")) return;
       navObserver.disconnect();
       scheduleNavigation();
+      updateNavHeight();
+      watchNavHeight();
     });
     navObserver.observe(document.body, { childList: true, subtree: true });
   }
   scheduleNavigation();
+  // Publish the height as soon as there is a header, and again when the fonts
+  // are in: a swap can change the row after every other event has fired.
+  updateNavHeight();
+  watchNavHeight();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(updateNavHeight);
+  }
 
   // GitHub stars. The markup renders the count when the page already knows it,
   // so this only fills empty slots: the desktop pill and the panel button both

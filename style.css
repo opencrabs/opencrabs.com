@@ -29,11 +29,13 @@
 html {
     font-size: 16px;
     scroll-behavior: smooth;
-    scroll-padding-top: 124px;
+    /* The fixed header's real height plus 20px of air, the same --nav-h the
+       hero clears. */
+    scroll-padding-top: calc(var(--nav-h, 104px) + 20px);
 }
 
 @media (max-width: 1100px) {
-    html { scroll-padding-top: 96px; }
+    html { scroll-padding-top: calc(var(--nav-h, 76px) + 20px); }
 }
 
 body {
@@ -136,13 +138,16 @@ p { text-wrap: pretty; }
    reports 944px for it. The old 1100px cap left up to 1560px of the next
    section on a 2560x1330 window at 50% zoom. Where the content is taller
    than the viewport, on a stacked phone layout, nothing changes. */
+/* The hero clears the fixed header by its real height, published as --nav-h
+   by chrome.js. The fallbacks are the declared heights: 104px, 76px at
+   1100px and below. 44px is the gap between the bar and the kicker. */
 .hero {
     align-content: center;
     display: grid;
     min-height: 100vh;
     min-height: 100lvh;
     overflow: hidden;
-    padding: 148px 0 96px;
+    padding: calc(var(--nav-h, 104px) + 44px) 0 96px;
     position: relative;
 }
 .hero::after {

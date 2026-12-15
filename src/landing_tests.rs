@@ -137,6 +137,116 @@ fn hero_fills_the_first_screen() {
     );
 }
 
+// The header is fixed and the hero starts under it. The clearance used to be
+// a constant, 148px, so it was right only while the bar was exactly its
+// declared 104px. The bar publishes its measured height as --nav-h (chrome.js,
+// nav_height_is_published_for_the_page) and every top padding that clears it
+// reads that, with the declared height as the fallback. The gaps are the ones
+// the constants already had: 44px on desktop, 50px at 800px, 36px at 560px.
+#[test]
+fn hero_clears_the_header_by_its_real_height() {
+    assert!(
+        rule(BASE_CSS, ".hero {").contains("padding: calc(var(--nav-h, 104px) + 44px) 0 96px;"),
+        "the hero clears the measured bar: {}",
+        rule(BASE_CSS, ".hero {")
+    );
+    assert!(
+        media_block(SECTION_CSS, 800)
+            .contains(".hero { padding: calc(var(--nav-h, 76px) + 50px) 0 76px; }"),
+        "the stacked hero clears the compact bar: {}",
+        media_block(SECTION_CSS, 800)
+    );
+    assert!(
+        media_block(SECTION_CSS, 560)
+            .contains(".hero { padding: calc(var(--nav-h, 76px) + 36px) 0 60px; }"),
+        "the phone hero clears the compact bar: {}",
+        media_block(SECTION_CSS, 560)
+    );
+    assert!(
+        rule(BASE_CSS, "html {").contains("scroll-padding-top: calc(var(--nav-h, 104px) + 20px);"),
+        "anchor jumps land under the measured bar"
+    );
+    assert!(
+        media_block(BASE_CSS, 1100)
+            .contains("html { scroll-padding-top: calc(var(--nav-h, 76px) + 20px); }"),
+        "anchor jumps land under the compact bar"
+    );
+}
+
+// --nav-h has to come from somewhere. The script measures the bar and writes
+// the variable on the root once at start, again on resize, on load, after a
+// locale change and once the fonts are in, and follows the bar with a
+// ResizeObserver so a taller row is caught without a window event.
+#[test]
+fn nav_height_is_published_for_the_page() {
+    let chrome_js = include_str!("../chrome/chrome.js");
+    let at = chrome_js
+        .find("function updateNavHeight()")
+        .expect("the script measures the header");
+    let body = &chrome_js[at..];
+    let body = &body[..body.find("\n  }\n").expect("function end")];
+    assert!(
+        body.contains("document.querySelector(\".site-nav\")"),
+        "it measures the header itself: {body}"
+    );
+    assert!(
+        body.contains("nav.getBoundingClientRect().height"),
+        "the measured height, not a constant: {body}"
+    );
+    assert!(
+        body.contains("document.documentElement.style.setProperty(\"--nav-h\""),
+        "published on the root, where every page rule can read it: {body}"
+    );
+    assert!(
+        chrome_js.contains("new ResizeObserver(updateNavHeight)"),
+        "a taller bar is caught without a window event"
+    );
+    assert!(
+        chrome_js.contains("document.fonts.ready.then(updateNavHeight)"),
+        "the height is read again when the fonts are in: a swap can change the row"
+    );
+    // Before any event: the script runs at the end of the body, where a
+    // static page already has its header, so the first paint clears it.
+    let boot_at = chrome_js
+        .rfind("scheduleNavigation();")
+        .expect("the script schedules its first navigation");
+    let boot = &chrome_js[boot_at..];
+    let boot = &boot[..boot.find("watchNavHeight();").expect("the bar is watched")];
+    assert!(
+        boot.contains("updateNavHeight();"),
+        "the height is published once at start, not only on the next event: {boot}"
+    );
+
+    // A handler written inline holds semicolons of its own, so the statement
+    // is cut at the first one outside its braces. Cut at the next closing
+    // line instead, and a handler that lost its refresh borrowed the one
+    // from the handler after it.
+    for event in ["\"resize\"", "\"load\"", "\"oc-lang\""] {
+        let at = chrome_js
+            .find(&format!("window.addEventListener({event}"))
+            .unwrap_or_else(|| panic!("no {event} handler"));
+        let handler = statement_from(chrome_js, at);
+        assert!(
+            handler.contains("updateNavHeight()"),
+            "the {event} handler refreshes --nav-h: {handler}"
+        );
+    }
+}
+
+// The statement that starts at `at`: up to the first semicolon outside every
+// brace it opened.
+fn statement_from(src: &str, at: usize) -> &str {
+    let mut depth = 0usize;
+    for (i, c) in src[at..].char_indices() {
+        match c {
+            '{' => depth += 1,
+            '}' => depth = depth.saturating_sub(1),
+            ';' if depth == 0 => return &src[at..at + i + 1],
+            _ => {}
+        }
+    }
+    &src[at..]
+}
 // Every page carries the same language picker. The static pages save the
 // choice and send the visitor to the landing, so the landing has to open in
 // it. The saved language has to be the context's initial locale: the context
