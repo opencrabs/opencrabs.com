@@ -61,9 +61,9 @@ PAGES = [
         "slug": "home",
         "url": f"{SITE}/",
         "title": "OpenCrabs",
-        "subtitle": "Free AI agent for your terminal and your chats",
+        "subtitle": "Your AI agent, already at work",
         "badges": ["macOS", "Linux", "Windows", "Telegram", "Discord", "Slack", "WhatsApp"],
-        "alt": "OpenCrabs: the free AI agent for your terminal and your chats",
+        "alt": "OpenCrabs: your AI agent, already at work",
     },
     {
         "html": "src/root-files/download/index.html",
