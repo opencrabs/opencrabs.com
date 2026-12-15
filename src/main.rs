@@ -6,111 +6,17 @@ use gloo_net::http::Request;
 use leptos::prelude::*;
 use leptos::wasm_bindgen::JsCast;
 use serde::Deserialize;
-use web_sys::{HtmlElement, window};
+use web_sys::window;
 
 leptos_i18n::load_locales!();
 
 use crate::i18n::{Locale, use_i18n};
 use leptos_i18n::{t, t_string};
 
-fn copy_terminal_code() {
-    // Index-based detection: tab labels are localized, so never match on text.
-    let tab_idx: u8 = document()
-        .query_selector_all(".terminal-tabs button")
-        .ok()
-        .and_then(|nodes| {
-            (0..nodes.length()).find(|&i| {
-                nodes
-                    .item(i)
-                    .and_then(|n| n.dyn_into::<web_sys::Element>().ok())
-                    .map(|el| el.class_list().contains("active"))
-                    .unwrap_or(false)
-            })
-        })
-        .unwrap_or(0) as u8;
-
-    let os = detect_os();
-    let _tag = document()
-        .query_selector(".hero-badge")
-        .ok()
-        .flatten()
-        .and_then(|el| el.dyn_into::<HtmlElement>().ok())
-        .map(|el| el.inner_text())
-        .unwrap_or_default();
-
-    let commands: Vec<String> = match (tab_idx, os) {
-        (0, "windows") => vec![
-            "$t=((iwr -useb https://api.github.com/repos/opencrabs/opencrabs/releases/latest).Content|ConvertFrom-Json).tag_name; iwr \"https://github.com/opencrabs/opencrabs/releases/download/$t/opencrabs-$t-windows-amd64.zip\" -OutFile opencrabs.zip".into(),
-            "Expand-Archive opencrabs.zip -DestinationPath .; .\\opencrabs.exe".into(),
-        ],
-        // The one-liner is the whole install on both platforms: it fetches the
-        // release for the machine it runs on, unpacks it, and links the binary
-        // onto PATH. The old three-command sequence needed jq, called the
-        // anonymous GitHub API (rate limited by IP reputation), and on macOS
-        // ended in a bare binary path while the tarball unpacks to
-        // OpenCrabs.app/Contents/MacOS/opencrabs, so the last command failed.
-        (0, _) => vec![
-            "curl -fsSL https://opencrabs.com/install.sh | bash".into(),
-            "opencrabs".into(),
-        ],
-        (1, _) => vec![
-            "cargo install opencrabs".into(),
-            "opencrabs".into(),
-        ],
-        (2, _) => vec![
-            "curl -fsSL https://raw.githubusercontent.com/opencrabs/opencrabs/main/src/scripts/setup.sh | bash".into(),
-            "git clone https://github.com/opencrabs/opencrabs.git && cd opencrabs".into(),
-            "cargo build --release && ./target/release/opencrabs".into(),
-        ],
-        (3, _) => vec![
-            "brew install opencrabs".into(),
-            "opencrabs".into(),
-        ],
-        _ => vec![],
-    };
-
-    let text = commands.join("\n");
-    if let Some(w) = window() {
-        let _ = w.navigator().clipboard().write_text(&text);
-    }
-}
-
 fn copy_inline(text: &'static str) {
     if let Some(w) = window() {
         let _ = w.navigator().clipboard().write_text(text);
     }
-}
-
-fn detect_os() -> &'static str {
-    let window = leptos::prelude::window();
-    let nav: web_sys::Navigator = window.navigator();
-    let ua = nav.user_agent().unwrap_or_default().to_lowercase();
-    let platform = nav.platform().unwrap_or_default().to_lowercase();
-
-    if platform.contains("win") || ua.contains("windows") {
-        "windows"
-    } else if platform.contains("mac") || ua.contains("macintosh") {
-        "macos"
-    } else {
-        "linux"
-    }
-}
-
-fn download_asset(os: &str) -> &'static str {
-    match os {
-        "macos" => "opencrabs-macos-arm64.tar.gz",
-        "windows" => "opencrabs-windows-amd64.zip",
-        _ => "opencrabs-linux-amd64.tar.gz",
-    }
-}
-
-fn build_download_url_full(tag: &str, os: &str) -> String {
-    let asset = download_asset(os);
-    let name = asset.replace("opencrabs-", &format!("opencrabs-{}-", tag));
-    format!(
-        "https://github.com/opencrabs/opencrabs/releases/download/{}/{}",
-        tag, name
-    )
 }
 
 #[derive(Deserialize, Clone, Debug)]
@@ -192,24 +98,15 @@ fn App() -> impl IntoView {
         callers: callers.get().flatten().unwrap_or(0),
     });
 
-    let release = LocalResource::new(fetch_latest_release);
-    let tag_signal = Signal::derive(move || {
-        release
-            .get()
-            .flatten()
-            .map(|r| r.tag_name.clone())
-            .unwrap_or_default()
-    });
-
     view! {
         <ChromeNav counts=counts />
         <Hero />
-        <Testimonials />
-        <QuickStart tag=tag_signal />
+        <Workflow />
         <Features />
         <Integrations />
-        <Community />
-        // <Newsletter /> - coming soon
+        <Testimonials />
+        <QuickStart />
+        <Closing />
         <ChromeFooter counts=counts />
     }
 }
@@ -260,7 +157,7 @@ fn ChromeNav(counts: Signal<chrome::Counts>) -> impl IntoView {
         let labels = chrome::NavLabels {
             docs: t_string!(i18n, nav_docs).to_string(),
             features: t_string!(i18n, nav_features).to_string(),
-            integrations: t_string!(i18n, sec_integrations).to_string(),
+            integrations: t_string!(i18n, nav_integrations).to_string(),
             download: t_string!(i18n, nav_download).to_string(),
             github: t_string!(i18n, nav_github).to_string(),
             callers: t_string!(i18n, nav_callers).to_string(),
@@ -306,122 +203,130 @@ fn ChromeFooter(counts: Signal<chrome::Counts>) -> impl IntoView {
             callers: t_string!(i18n, nav_callers).to_string(),
             built_by: t_string!(i18n, footer_built_by).to_string(),
             and_community: t_string!(i18n, footer_and_community).to_string(),
+            pitch: t_string!(i18n, footer_pitch).to_string(),
+            column_product: t_string!(i18n, footer_column_product).to_string(),
+            column_resources: t_string!(i18n, footer_column_resources).to_string(),
         };
         chrome::footer_html(&labels, &current)
     };
     view! { <div class="chrome-footer-host" inner_html=markup></div> }
 }
 
-// ── Hero ────────────────────────────────────────────────────────────────────
+// ── Product-led landing ─────────────────────────────────────────────────────
 
-#[derive(Deserialize, Clone, Debug)]
-struct GitHubRelease {
-    tag_name: String,
-    name: Option<String>,
-    published_at: Option<String>,
-}
+const INSTALL_COMMAND: &str = "curl -fsSL https://opencrabs.com/install.sh | bash";
 
-async fn fetch_latest_release() -> Option<GitHubRelease> {
-    Request::get("https://api.github.com/repos/opencrabs/opencrabs/releases/latest")
-        .header("Accept", "application/vnd.github+json")
-        .send()
-        .await
-        .ok()?
-        .json::<GitHubRelease>()
-        .await
-        .ok()
-}
+#[component]
+fn InstallCommand() -> impl IntoView {
+    let i18n = use_i18n();
+    let (copied, set_copied) = signal(false);
 
-fn format_release_date(published_at: &str) -> String {
-    // "2026-03-07T01:44:48Z" → "Mar 7, 2026"
-    let parts: Vec<&str> = published_at
-        .split('T')
-        .next()
-        .unwrap_or("")
-        .split('-')
-        .collect();
-    if parts.len() == 3 {
-        let month = match parts[1] {
-            "01" => "Jan",
-            "02" => "Feb",
-            "03" => "Mar",
-            "04" => "Apr",
-            "05" => "May",
-            "06" => "Jun",
-            "07" => "Jul",
-            "08" => "Aug",
-            "09" => "Sep",
-            "10" => "Oct",
-            "11" => "Nov",
-            "12" => "Dec",
-            _ => parts[1],
-        };
-        let day = parts[2].trim_start_matches('0');
-        format!("{} {}, {}", month, day, parts[0])
-    } else {
-        published_at.to_string()
+    view! {
+        <div class="install-command">
+            <span class="install-prompt" aria-hidden="true">"$"</span>
+            <code>{INSTALL_COMMAND}</code>
+            <button
+                type="button"
+                class="install-copy"
+                on:click=move |_| {
+                    copy_inline(INSTALL_COMMAND);
+                    set_copied.set(true);
+                }
+                aria-label=move || t_string!(i18n, copy_install_aria).to_string()
+            >
+                {move || if copied.get() {
+                    t_string!(i18n, copy_installed).to_string()
+                } else {
+                    t_string!(i18n, copy_install).to_string()
+                }}
+            </button>
+        </div>
     }
 }
 
 #[component]
 fn Hero() -> impl IntoView {
     let i18n = use_i18n();
-    let release = LocalResource::new(fetch_latest_release);
-
-    let badge_text = move || {
-        match release.get() {
-            Some(Some(r)) => {
-                let version = r.tag_name.clone();
-                let name = r.name.as_deref().unwrap_or("").to_string();
-                let date = r
-                    .published_at
-                    .as_deref()
-                    .map(format_release_date)
-                    .unwrap_or_default();
-
-                // Use release name if available, otherwise just version + date
-                if name.is_empty() || name == version {
-                    format!("{} - {}", version, date)
-                } else {
-                    format!("{} - {} - {}", version, date, name)
-                }
-            }
-            _ => t_string!(i18n, loading_release).to_string(),
-        }
-    };
 
     view! {
-        <section class="hero">
-            <div class="container">
-                <img class="hero-crab" src="public/opencrabs-logo.png" alt="OpenCrabs" />
-                <h1>"OpenCrabs"</h1>
-                <p class="hero-tagline">{move || t!(i18n, hero_tagline)}</p>
-                <p class="hero-description">
-                    {move || t!(i18n, hero_description)}
-                </p>
-                // The primary action lives in the hero, not three screens
-                // down: every visitor lands here, and the page that explains
-                // the install is /download/, not a GitHub release archive.
-                <div class="hero-cta">
-                    <a href="/download/" class="btn-primary">{move || t!(i18n, cta_download)}</a>
-                    <span class="brew-chip">
-                        <code>{move || t_string!(i18n, cta_brew_copy)}</code>
-                        <button
-                            class="copy-inline"
-                            on:click=move |_| copy_inline("brew install opencrabs")
-                            aria-label="Copy the brew command"
-                        >"⧉"</button>
-                    </span>
+        <section class="hero hero-product">
+            <div class="container hero-layout">
+                <div class="hero-copy">
+                    <p class="hero-kicker">
+                        <img src="public/opencrabs-logo.png" alt="" />
+                        <span>{move || t!(i18n, hero_kicker)}</span>
+                    </p>
+                    <h1>
+                        <span>{move || t!(i18n, hero_title)}</span>
+                        <span class="hero-title-accent">{move || t!(i18n, hero_title_accent)}</span>
+                    </h1>
+                    <p class="hero-description">{move || t!(i18n, hero_description)}</p>
+                    <div class="hero-cta">
+                        <a href="/download/" class="btn-primary">{move || t!(i18n, cta_get_started)}</a>
+                        <a href="#workflow" class="btn-secondary">{move || t!(i18n, cta_workflow)}</a>
+                    </div>
+                    <InstallCommand />
+                    <p class="hero-note">{move || t!(i18n, hero_note)}</p>
                 </div>
-                <a href="https://github.com/opencrabs/opencrabs/releases/latest" class="hero-badge">
-                    <span class="badge-new">{move || t!(i18n, badge_latest)}</span>
-                    {badge_text}
-                    <span class="arrow">" →"</span>
-                </a>
-                <p class="release-note">
-                    {move || t!(i18n, latest_release_note)}
-                </p>
-                // Xiaomi collab ended - MiMo is now a normal keyed provider
+
+                <figure class="hero-product-shot">
+                    <div class="product-window">
+                        <div class="product-window-bar">
+                            <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                            <span class="product-window-title">"OpenCrabs / agent session"</span>
+                            <span class="product-local">{move || t!(i18n, product_local)}</span>
+                        </div>
+                        <img
+                            src="public/opencrabs-agent-at-work.png"
+                            alt=move || t_string!(i18n, hero_product_alt).to_string()
+                            width="1600"
+                            height="801"
+                        />
+                    </div>
+                    <figcaption>
+                        <span>{move || t!(i18n, hero_product_label)}</span>
+                        <p>{move || t!(i18n, hero_product_caption)}</p>
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+    }
+}
+
+#[component]
+fn Workflow() -> impl IntoView {
+    let i18n = use_i18n();
+
+    view! {
+        <section id="workflow" class="workflow">
+            <div class="container">
+                <header class="section-heading">
+                    <p class="section-kicker">{move || t!(i18n, workflow_kicker)}</p>
+                    <h2>{move || t!(i18n, workflow_title)}</h2>
+                    <p>{move || t!(i18n, workflow_lead)}</p>
+                </header>
+                <div class="workflow-steps">
+                    <article class="workflow-step">
+                        <span class="step-number">"01"</span>
+                        <h3>{move || t!(i18n, workflow_ask_title)}</h3>
+                        <p>{move || t!(i18n, workflow_ask_body)}</p>
+                    </article>
+                    <article class="workflow-step">
+                        <span class="step-number">"02"</span>
+                        <h3>{move || t!(i18n, workflow_work_title)}</h3>
+                        <p>{move || t!(i18n, workflow_work_body)}</p>
+                    </article>
+                    <article class="workflow-step">
+                        <span class="step-number">"03"</span>
+                        <h3>{move || t!(i18n, workflow_approve_title)}</h3>
+                        <p>{move || t!(i18n, workflow_approve_body)}</p>
+                    </article>
+                    <article class="workflow-step">
+                        <span class="step-number">"04"</span>
+                        <h3>{move || t!(i18n, workflow_continue_title)}</h3>
+                        <p>{move || t!(i18n, workflow_continue_body)}</p>
+                    </article>
+                </div>
             </div>
         </section>
     }
@@ -430,182 +335,27 @@ fn Hero() -> impl IntoView {
 // ── Quick Start ─────────────────────────────────────────────────────────────
 
 #[component]
-fn QuickStart(tag: Signal<String>) -> impl IntoView {
+fn QuickStart() -> impl IntoView {
     let i18n = use_i18n();
-    let (active_tab, set_active_tab) = signal(0u8);
 
     view! {
-        <section id="quickstart">
-            <div class="container">
-                <h2 class="section-title">
-                    <span class="chevron">"›"</span>
-                    {move || t!(i18n, qs_title)}
-                </h2>
-                <div class="terminal">
-                    <div class="terminal-header">
-                        <div class="terminal-dots">
-                            <span class="red"></span>
-                            <span class="yellow"></span>
-                            <span class="green"></span>
-                        </div>
-                        <div class="terminal-tabs">
-                            <button
-                                class:active=move || active_tab.get() == 0
-                                on:click=move |_| set_active_tab.set(0)
-                            >{move || t!(i18n, tab_binary)}</button>
-                            <button
-                                class:active=move || active_tab.get() == 1
-                                on:click=move |_| set_active_tab.set(1)
-                            >{move || t!(i18n, tab_cargo)}</button>
-                            <button
-                                class:active=move || active_tab.get() == 2
-                                on:click=move |_| set_active_tab.set(2)
-                            >{move || t!(i18n, tab_source)}</button>
-                            <button
-                                class:active=move || active_tab.get() == 3
-                                on:click=move |_| set_active_tab.set(3)
-                            >{move || t!(i18n, tab_homebrew)}</button>
-                        </div>
-                        <span class="terminal-platform">{move || t!(i18n, qs_platform)}</span>
-                        <button class="terminal-copy-btn" on:click=move |_| copy_terminal_code()>
-                            "📋"
-                        </button>
-                    </div>
-                    <div class="terminal-body" style:display=move || if active_tab.get() == 0 { "block" } else { "none" }>
-                        {move || {
-                            let os = detect_os();
-                            let t = tag.get();
-                            let label = match os {
-                                "macos" => t_string!(i18n, dl_macos).to_string(),
-                                "windows" => t_string!(i18n, dl_windows).to_string(),
-                                _ => t_string!(i18n, dl_linux).to_string(),
-                            };
-                            let url = if t.is_empty() {
-                                "https://github.com/opencrabs/opencrabs/releases/latest".to_string()
-                            } else {
-                                build_download_url_full(&t, os)
-                            };
-                            view! {
-                                {if os == "macos" {
-                                    view! {
-                                        <div class="brew-hero">
-                                            <div class="brew-cmd-row">
-                                                <span class="terminal-prompt">"$ "</span>
-                                                <span class="terminal-cmd"><strong>"brew install opencrabs"</strong></span>
-                                                <button class="copy-inline" on:click=move |_| copy_inline("brew install opencrabs")>"📋"</button>
-                                            </div>
-                                            <div class="terminal-comment">{move || t!(i18n, brew_rec_cmt)}</div>
-                                        </div>
-                                        <div class="download-row" style="margin-top:12px">
-                                            <a href=url class="download-all">"⬇ "{move || t!(i18n, dl_macos)}</a>
-                                            <a href="/download/" class="download-all">{move || t!(i18n, all_platforms)}</a>
-                                        </div>
-                                        <div class="download-divider">{move || t!(i18n, or_via_terminal)}</div>
-                                        <div>
-                                            <span class="terminal-prompt">"$ "</span>
-                                            <span class="terminal-cmd">"curl -fsSL https://opencrabs.com/install.sh | bash"</span>
-                                        </div>
-                                        <div>
-                                            <span class="terminal-prompt">"$ "</span>
-                                            <span class="terminal-cmd">"opencrabs"</span>
-                                        </div>
-                                    }.into_any()
-                                } else {
-                                    view! {
-                                        <div class="download-row">
-                                            <a href=url class="download-btn">{label}</a>
-                                            <a href="/download/" class="download-all">{move || t!(i18n, all_platforms)}</a>
-                                        </div>
-                                        <div class="download-divider">{move || t!(i18n, or_via_terminal)}</div>
-                                        {if os == "windows" {
-                                    view! {
-                                        <div>
-                                            <span class="terminal-comment">{move || t!(i18n, cmt_powershell)}</span>
-                                        </div>
-                                        <div>
-                                            <span class="terminal-prompt">"PS> "</span>
-                                            <span class="terminal-cmd">"Invoke-WebRequest -Uri https://github.com/opencrabs/opencrabs/releases/latest/download/opencrabs-windows-amd64.zip -OutFile opencrabs.zip"</span>
-                                        </div>
-                                        <div>
-                                            <span class="terminal-prompt">"PS> "</span>
-                                            <span class="terminal-cmd">"Expand-Archive opencrabs.zip -DestinationPath . && .\\opencrabs.exe"</span>
-                                        </div>
-                                    }.into_any()
-                                } else {
-                                    view! {
-                                        <div>
-                                            <span class="terminal-prompt">"$ "</span>
-                                            <span class="terminal-cmd">"curl -fsSL https://opencrabs.com/install.sh | bash"</span>
-                                        </div>
-                                        <div>
-                                            <span class="terminal-prompt">"$ "</span>
-                                            <span class="terminal-cmd">"opencrabs"</span>
-                                        </div>
-                                    }.into_any()
-                                }}
-                                    }.into_any()
-                                }}
-                            }
-                        }}
-                    </div>
-                    <div class="terminal-body" style:display=move || if active_tab.get() == 1 { "block" } else { "none" }>
-                        <div>
-                            <span class="terminal-comment">{move || t!(i18n, cmt_cargo)}</span>
-                        </div>
-                        <div>
-                            <span class="terminal-prompt">"$ "</span>
-                            <span class="terminal-cmd">"cargo install opencrabs"</span>
-                        </div>
-                        <div>
-                            <span class="terminal-prompt">"$ "</span>
-                            <span class="terminal-cmd">"opencrabs"</span>
-                        </div>
-                    </div>
-                    <div class="terminal-body" style:display=move || if active_tab.get() == 2 { "block" } else { "none" }>
-                        <div>
-                            <span class="terminal-comment">{move || t!(i18n, cmt_deps)}</span>
-                        </div>
-                        <div>
-                            <span class="terminal-prompt">"$ "</span>
-                            <span class="terminal-cmd">"curl -fsSL https://raw.githubusercontent.com/opencrabs/opencrabs/main/src/scripts/setup.sh | bash"</span>
-                        </div>
-                        <div>
-                            <span class="terminal-comment">{move || t!(i18n, cmt_clone)}</span>
-                        </div>
-                        <div>
-                            <span class="terminal-prompt">"$ "</span>
-                            <span class="terminal-cmd">"git clone https://github.com/opencrabs/opencrabs.git && cd opencrabs"</span>
-                        </div>
-                        <div>
-                            <span class="terminal-prompt">"$ "</span>
-                            <span class="terminal-cmd">"cargo build --release && ./target/release/opencrabs"</span>
-                        </div>
-                    </div>
-                    <div class="terminal-body" style:display=move || if active_tab.get() == 3 { "block" } else { "none" }>
-                        <div>
-                            <span class="terminal-comment">{move || t!(i18n, cmt_homebrew)}</span>
-                        </div>
-                        <div>
-                            <span class="terminal-prompt">"$ "</span>
-                            <span class="terminal-cmd">"brew install opencrabs"</span>
-                        </div>
-                        <div>
-                            <span class="terminal-prompt">"$ "</span>
-                            <span class="terminal-cmd">"opencrabs"</span>
-                        </div>
+        <section id="quickstart" class="quickstart">
+            <div class="container quickstart-layout">
+                <div class="quickstart-copy">
+                    <p class="section-kicker">{move || t!(i18n, install_kicker)}</p>
+                    <h2>{move || t!(i18n, install_title)}</h2>
+                    <p>{move || t!(i18n, install_body)}</p>
+                </div>
+                <div class="quickstart-action">
+                    <InstallCommand />
+                    <p class="quickstart-platform">{move || t!(i18n, qs_platform)}</p>
+                    <div class="quickstart-links">
+                        <a href="/download/" class="btn-primary">{move || t!(i18n, cta_get_started)}</a>
+                        <a href="https://docs.opencrabs.com/getting-started/installation.html" target="_blank" rel="noopener" class="text-link">
+                            {move || t!(i18n, install_options)}<span aria-hidden="true">" ↗"</span>
+                        </a>
                     </div>
                 </div>
-                <p class="terminal-note">
-                    {move || t!(i18n, note_a)}
-                    <strong>{move || t!(i18n, note_evolve)}</strong>
-                    {move || t!(i18n, note_b)}
-                </p>
-                // The desktop app ships beside the terminal in the same
-                // archive, so the note sends people to the page that explains
-                // which artifact is which instead of naming one.
-                <p class="desktop-note">
-                    <a href="/download/">{move || t!(i18n, cta_desktop_note)}</a>
-                </p>
             </div>
         </section>
     }
@@ -616,145 +366,69 @@ fn QuickStart(tag: Signal<String>) -> impl IntoView {
 #[component]
 fn Features() -> impl IntoView {
     let i18n = use_i18n();
-    let features = vec![
-        (
-            "🖥️",
-            "Remote Crabs (v0.6.2)",
-            "Pair the desktop app to a crab on another machine: one switch swaps between them, and a remote tool approval is answered from a card above the composer.",
-        ),
-        (
-            "🎙️",
-            "Kokoro Voice Engine (v0.6.2)",
-            "Kokoro-82M joins Piper as a local voice engine: 54 voices across nine languages, downloaded and previewed on a worker lane.",
-        ),
-        (
-            "🎤",
-            "Voice Messages (v0.6.1)",
-            "Record from the composer, hear it back with a seekable waveform, and the agent answers aloud for the turn you spoke to.",
-        ),
-        (
-            "🔗",
-            "Instance Rail (v0.6.1)",
-            "Pair one OpenCrabs window to another, hand a crab across, and read the remote transcript in place.",
-        ),
-        (
-            "💻",
-            "Desktop App (v0.6.0)",
-            "Every archive now ships the app beside the terminal. Same agent, same config, native window on macOS, Linux and Windows.",
-        ),
-        (
-            "🔍",
-            "Seeker (v0.6.0)",
-            "alt+space opens one search across sessions, messages, files and settings, from the app or the terminal.",
-        ),
-        (
-            "✏️",
-            "Message Actions (v0.6.0)",
-            "Edit, react, reply, forward and copy any message without leaving the transcript.",
-        ),
-        (
-            "🆓",
-            "Free AI Out of the Box",
-            "Ships with a free built-in provider. No account, no API key, no card, and it is already running on your first turn.",
-        ),
-        (
-            "🖥️",
-            "One Binary, Every OS",
-            "About 35 MB for macOS, Linux and Windows. Zero telemetry, not even opt-in: the only traffic is what you ask for.",
-        ),
-        (
-            "💬",
-            "Any Chat App",
-            "Telegram, Discord, Slack, WhatsApp and Trello, with native tables, code blocks, polls and live streaming.",
-        ),
-        (
-            "🧠",
-            "Remembers You",
-            "Your preferences, context and past decisions persist across sessions and stay searchable long after.",
-        ),
-        (
-            "⚡",
-            "50+ Built-in Tools",
-            "Files, bash, web, browser automation, image generation, documents and voice. Nothing to install first.",
-        ),
-        (
-            "🪟",
-            "Split Panes",
-            "Run ten sessions side by side, each with its own provider and context, all working at once.",
-        ),
-        (
-            "🎯",
-            "Mission Control",
-            "One dashboard for analytics, the improvement inbox, recent activity and the job schedule.",
-        ),
-        (
-            "🤖",
-            "Multi-Agent Teams",
-            "Typed sub-agents and parallel teams, each child in its own worktree so a fan-out cannot clobber your tree.",
-        ),
-        (
-            "🔄",
-            "Autonomous Goals",
-            "Set a goal with /goal and it executes, judges its own work and corrects until done or out of budget.",
-        ),
-        (
-            "🌐",
-            "Browser Automation",
-            "Native headless Chrome. Click, type, screenshot and read any page, including shadow-DOM components.",
-        ),
-        (
-            "🔒",
-            "Security Gates",
-            "SSH keys, .env files and credentials stay private. Owner-only gates on updates, commands and channel actions.",
-        ),
-        (
-            "🛡️",
-            "Self-Healing",
-            "Repairs a corrupt config, fails over between providers, compacts before the context wall, never poisons last-good.",
-        ),
-        (
-            "🔧",
-            "Self-Improving",
-            "Reads its own failure ledger and updates its brain files, proposing new tools and skills for your review.",
-        ),
-        (
-            "👤",
-            "Multi-Profile",
-            "Several isolated instances from one binary, each with its own config, brain, sessions and daemon.",
-        ),
-        (
-            "📁",
-            "Projects",
-            "Group work into projects with their own sessions, brain overlay and archived file artifacts.",
-        ),
-        (
-            "📋",
-            "Reads Your Repo Rules",
-            "Picks up CLAUDE.md, GEMINI.md, .cursorrules and AGENTS.md with no import step, and ships its own CODE.md.",
-        ),
-    ];
 
     view! {
-        <section id="features">
+        <section id="features" class="capabilities">
             <div class="container">
-                <h2 class="section-title">
-                    <span class="chevron">"›"</span>
-                    {move || t!(i18n, sec_features)}
-                </h2>
-                <div class="features-grid">
-                    {features.into_iter().map(|(icon, title, desc)| view! {
-                        <div class="feature-card">
-                            <span class="feature-icon">{icon}</span>
-                            <h3>{title}</h3>
-                            <p>{desc}</p>
+                <header class="section-heading section-heading-wide">
+                    <p class="section-kicker">{move || t!(i18n, capabilities_kicker)}</p>
+                    <h2>{move || t!(i18n, capabilities_title)}</h2>
+                    <p>{move || t!(i18n, capabilities_lead)}</p>
+                </header>
+
+                <article class="capability-story">
+                    <div class="capability-copy">
+                        <span class="capability-number">"01"</span>
+                        <h3>{move || t!(i18n, capability_surfaces_title)}</h3>
+                        <p>{move || t!(i18n, capability_surfaces_body)}</p>
+                    </div>
+                    <div class="surface-map" aria-label=move || t_string!(i18n, surfaces_map_label).to_string()>
+                        <span>"TERMINAL"</span>
+                        <span>"DESKTOP"</span>
+                        <span>"CHAT"</span>
+                        <small>{move || t!(i18n, surfaces_map_note)}</small>
+                    </div>
+                </article>
+
+                <article class="capability-story capability-reverse">
+                    <figure class="capability-screenshot">
+                        <img
+                            src="public/opencrabs-sessions.png"
+                            alt=move || t_string!(i18n, capability_sessions_alt).to_string()
+                            width="1400"
+                            height="684"
+                            loading="lazy"
+                        />
+                        <figcaption>{move || t!(i18n, capability_sessions_caption)}</figcaption>
+                    </figure>
+                    <div class="capability-copy">
+                        <span class="capability-number">"02"</span>
+                        <h3>{move || t!(i18n, capability_work_title)}</h3>
+                        <p>{move || t!(i18n, capability_work_body)}</p>
+                    </div>
+                </article>
+
+                <article class="capability-story capability-control">
+                    <div class="capability-copy">
+                        <span class="capability-number">"03"</span>
+                        <h3>{move || t!(i18n, capability_control_title)}</h3>
+                        <p>{move || t!(i18n, capability_control_body)}</p>
+                    </div>
+                    <div class="control-list">
+                        <div>
+                            <span>{move || t!(i18n, control_local_label)}</span>
+                            <strong>{move || t!(i18n, control_local_value)}</strong>
                         </div>
-                    }).collect::<Vec<_>>()}
-                </div>
-                // Twenty-one cards make the case; the strip gives it an exit.
-                <div class="features-cta">
-                    <p class="features-cta-title">{move || t!(i18n, cta_features_title)}</p>
-                    <a href="/download/" class="btn-primary">{move || t!(i18n, cta_download)}</a>
-                </div>
+                        <div>
+                            <span>{move || t!(i18n, control_provider_label)}</span>
+                            <strong>{move || t!(i18n, control_provider_value)}</strong>
+                        </div>
+                        <div>
+                            <span>{move || t!(i18n, control_approval_label)}</span>
+                            <strong>{move || t!(i18n, control_approval_value)}</strong>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
     }
@@ -765,65 +439,31 @@ fn Features() -> impl IntoView {
 #[component]
 fn Integrations() -> impl IntoView {
     let i18n = use_i18n();
-    let channels = vec![
-        "📱 Telegram",
-        "💬 Discord",
-        "🔔 Slack",
-        "📞 WhatsApp",
-        "📋 Trello",
-    ];
-    let providers = vec![
-        "🤖 Anthropic",
-        "🧠 OpenAI",
-        "💎 Gemini",
-        "🌐 OpenRouter",
-        "🐙 GitHub Copilot",
-        "🇨🇳 Xiaomi MiMo",
-        "🇨🇳 z.ai GLM",
-        "🏠 Ollama",
-        "📡 LM Studio",
-        "🔮 MiniMax",
-        "💻 Claude CLI",
-        "⌨️ OpenCode CLI",
-        "🤖 Codex CLI",
-    ];
-    let tools = vec![
-        "🐙 GitHub CLI",
-        "📧 Gmail",
-        "📅 Calendar",
-        "🐦 Twitter/X",
-        "📸 Instagram",
-        "💼 LinkedIn",
-        "🔍 Brave Search",
-        "🎙️ Local STT/TTS",
-        "🐳 Docker",
-        "🌐 Browser (CDP)",
-    ];
 
     view! {
-        <section id="integrations">
-            <div class="container">
-                <h2 class="section-title">
-                    <span class="chevron">"›"</span>
-                    {move || t!(i18n, sec_integrations)}
-                </h2>
-                <div class="integrations-row">
-                    {channels.into_iter().map(|name| view! {
-                        <span class="integration-badge">{name}</span>
-                    }).collect::<Vec<_>>()}
-                </div>
-                <div class="integrations-row">
-                    {providers.into_iter().map(|name| view! {
-                        <span class="integration-badge">{name}</span>
-                    }).collect::<Vec<_>>()}
-                </div>
-                <div class="integrations-row">
-                    {tools.into_iter().map(|name| view! {
-                        <span class="integration-badge">{name}</span>
-                    }).collect::<Vec<_>>()}
-                </div>
-                <div class="integrations-links">
-                    <a href="https://docs.opencrabs.com/channels/overview.html" target="_blank">{move || t!(i18n, view_integrations)}</a>
+        <section id="integrations" class="integrations">
+            <div class="container integrations-layout">
+                <header class="section-heading">
+                    <p class="section-kicker">{move || t!(i18n, integrations_kicker)}</p>
+                    <h2>{move || t!(i18n, integrations_title)}</h2>
+                    <p>{move || t!(i18n, integrations_lead)}</p>
+                    <a href="https://docs.opencrabs.com/channels/overview.html" target="_blank" rel="noopener" class="text-link">
+                        {move || t!(i18n, view_integrations)}<span aria-hidden="true">" ↗"</span>
+                    </a>
+                </header>
+                <div class="integration-index">
+                    <div class="integration-group">
+                        <h3>{move || t!(i18n, integration_channels)}</h3>
+                        <p>"Telegram · Discord · Slack · WhatsApp · Trello"</p>
+                    </div>
+                    <div class="integration-group">
+                        <h3>{move || t!(i18n, integration_models)}</h3>
+                        <p>"Anthropic · OpenAI · Gemini · OpenRouter · GitHub Copilot · Xiaomi MiMo · z.ai GLM · Ollama · LM Studio · MiniMax · Claude CLI · OpenCode CLI · Codex CLI"</p>
+                    </div>
+                    <div class="integration-group">
+                        <h3>{move || t!(i18n, integration_tools)}</h3>
+                        <p>"GitHub CLI · Gmail · Calendar · Twitter/X · Instagram · LinkedIn · Brave Search · Local STT/TTS · Docker · Browser (CDP)"</p>
+                    </div>
                 </div>
             </div>
         </section>
@@ -835,16 +475,12 @@ fn Integrations() -> impl IntoView {
 #[component]
 fn Testimonials() -> impl IntoView {
     let i18n = use_i18n();
-    let quotes: Vec<(&str, &str, &str)> = vec![
+    // Quotes stay verbatim and linked to their source in every locale.
+    let quotes = [
         (
             "I've been an openclaw user since launch (still am), but opencrabs definitely feels polished, lightweight, and stable. It treats Telegram as a first-class channel: TG support means I am using my agent on every device I have.",
             "@arfonzo",
             "https://x.com/arfonzo/status/2094934506796916828",
-        ),
-        (
-            "Outperforms Hermes because it's in Rust and very tight use case wise. Reminds me of what I hoped OpenClaw would be.",
-            "@5fakb48",
-            "https://x.com/5fakb48/status/2069564004104561125",
         ),
         (
             "I tested OpenCrabs with OpenRouter and a random Nvidia free model, and right off the bat I like it more than the alternatives. Setup was a lot easier.",
@@ -852,58 +488,33 @@ fn Testimonials() -> impl IntoView {
             "https://x.com/mariodian/status/2031545206559170847",
         ),
         (
-            "Local STT + TTS in ~135MB is impressive. Feels like the voice layer for local agents is getting a lot more practical.",
-            "@AlexBuildsCo",
-            "https://x.com/AlexBuildsCo/status/2031037889094562160",
-        ),
-        (
-            "After I was using OpenClaw and Hermes, OpenCrabs is the first agent I click with.",
-            "@anschmieg",
-            "https://github.com/opencrabs/opencrabs/pull/61#issuecomment-4201983933",
-        ),
-        (
-            "I decided to check out Opencrabs. I installed it on Ubuntu Linux and it just works. Lot better than openclaw and if continued development it may even get enough traction among developers.",
-            "@0xMaheshK",
-            "https://x.com/0xMaheshK/status/2062763007529320646",
-        ),
-        (
-            "My favorite agent harness right now is @opencrabs. It comes with a free license to DeepSeek 4 Flash so I've been playing with that model lately.",
-            "@abraxas_null",
-            "https://x.com/abraxas_null/status/2115990452679938558",
-        ),
-        (
-            "The agent personality is the best thing about OpenCrabs. Hard to explain.",
-            "Declutter · @declutterKE",
-            "https://x.com/declutterKE/status/2079883087979159823",
+            "Outperforms Hermes because it's in Rust and very tight use case wise. Reminds me of what I hoped OpenClaw would be.",
+            "@5fakb48",
+            "https://x.com/5fakb48/status/2069564004104561125",
         ),
     ];
 
     view! {
-        <section id="testimonials">
+        <section id="testimonials" class="testimonials proof">
             <div class="container">
-                <div class="testimonials-header">
-                    <h2 class="section-title" style="margin-bottom: 0">
-                        <span class="chevron">"›"</span>
-                        {move || t!(i18n, sec_testimonials)}
-                    </h2>
-                </div>
+                <header class="section-heading proof-heading">
+                    <div>
+                        <p class="section-kicker">{move || t!(i18n, proof_kicker)}</p>
+                        <h2>{move || t!(i18n, sec_testimonials)}</h2>
+                    </div>
+                    <a href="https://docs.opencrabs.com/user-stories.html" target="_blank" rel="noopener" class="text-link">
+                        {move || t!(i18n, stories_cta)}<span aria-hidden="true">" ↗"</span>
+                    </a>
+                </header>
                 <div class="testimonials-grid">
                     {quotes.into_iter().map(|(quote, author, link)| view! {
-                        <div class="testimonial-card">
-                            <p>"\""{ quote }"\""</p>
-                            {if link.is_empty() {
-                                view! { <span class="testimonial-author">{author}</span> }.into_any()
-                            } else {
-                                view! { <a class="testimonial-author" href={link} target="_blank" rel="noopener">{author}</a> }.into_any()
-                            }}
-                        </div>
+                        <blockquote class="testimonial-card">
+                            <p>"“"{quote}"”"</p>
+                            <footer>
+                                <a class="testimonial-author" href=link target="_blank" rel="noopener">{author}</a>
+                            </footer>
+                        </blockquote>
                     }).collect::<Vec<_>>()}
-                </div>
-                <div class="stories-cta-wrap">
-                    <a class="stories-cta" href="https://docs.opencrabs.com/user-stories.html" target="_blank" rel="noopener">
-                        {move || t!(i18n, stories_cta)}
-                        <span class="arrow">" →"</span>
-                    </a>
                 </div>
             </div>
         </section>
@@ -913,80 +524,33 @@ fn Testimonials() -> impl IntoView {
 // ── Community ───────────────────────────────────────────────────────────────
 
 #[component]
-fn Community() -> impl IntoView {
+fn Closing() -> impl IntoView {
     let i18n = use_i18n();
+
     view! {
-        <section id="community">
-            <div class="container">
-                <h2 class="section-title">
-                    <span class="chevron">"›"</span>
-                    {move || t!(i18n, sec_community)}
-                </h2>
-                <div class="community-grid">
-                    <a href="https://www.youtube.com/@OpenCrabs" class="community-card" target="_blank">
-                        <span class="icon">
-                            <svg viewBox="0 0 24 24" width="30" height="30" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        </span>
-                        <h3>{move || t!(i18n, comm_youtube_t)}</h3>
-                        <p>{move || t!(i18n, comm_youtube_d)}</p>
-                    </a>
-                    <a href="https://github.com/opencrabs/opencrabs/issues" class="community-card" target="_blank">
-                        <span class="icon">"🐛"</span>
-                        <h3>{move || t!(i18n, comm_issues_t)}</h3>
-                        <p>{move || t!(i18n, comm_issues_d)}</p>
-                    </a>
-                    <a href="https://github.com/opencrabs/opencrabs/blob/main/CHANGELOG.md" class="community-card" target="_blank">
-                        <span class="icon">"📋"</span>
-                        <h3>{move || t!(i18n, comm_changelog_t)}</h3>
-                        <p>{move || t!(i18n, comm_changelog_d)}</p>
-                    </a>
-                    <a href="https://docs.opencrabs.com" class="community-card" target="_blank">
-                        <span class="icon">"📖"</span>
-                        <h3>{move || t!(i18n, comm_docs_t)}</h3>
-                        <p>{move || t!(i18n, comm_docs_d)}</p>
-                    </a>
-                    <a href="https://t.me/opencrabs" class="community-card" target="_blank">
-                        <span class="icon">
-                            <svg viewBox="0 0 24 24" width="30" height="30" fill="#26A5E4" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-                        </span>
-                        <h3>{move || t!(i18n, comm_telegram_t)}</h3>
-                        <p>{move || t!(i18n, comm_telegram_d)}</p>
-                    </a>
-                    <a href="https://discord.gg/dJwCRawb6h" class="community-card" target="_blank">
-                        <span class="icon">
-                            <svg viewBox="0 0 24 24" width="30" height="30" fill="#5865F2" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>
-                        </span>
-                        <h3>{move || t!(i18n, comm_discord_t)}</h3>
-                        <p>{move || t!(i18n, comm_discord_d)}</p>
-                    </a>
+        <section id="community" class="closing">
+            <div class="container closing-layout">
+                <div class="closing-copy">
+                    <p class="section-kicker">{move || t!(i18n, sec_community)}</p>
+                    <h2>{move || t!(i18n, closing_title)}</h2>
+                    <p>{move || t!(i18n, closing_body)}</p>
+                </div>
+                <div class="closing-actions">
+                    <a href="/download/" class="btn-primary">{move || t!(i18n, cta_get_started)}</a>
+                    <nav class="closing-links" aria-label=move || t_string!(i18n, sec_community).to_string()>
+                        <a href="https://github.com/opencrabs/opencrabs" target="_blank" rel="noopener">{move || t!(i18n, footer_github)}</a>
+                        <a href="https://docs.opencrabs.com" target="_blank" rel="noopener">{move || t!(i18n, footer_docs)}</a>
+                        <a href="https://t.me/opencrabs" target="_blank" rel="noopener">{move || t!(i18n, footer_telegram)}</a>
+                        <a href="https://discord.gg/dJwCRawb6h" target="_blank" rel="noopener">{move || t!(i18n, footer_discord)}</a>
+                    </nav>
                 </div>
             </div>
         </section>
     }
 }
 
-// ── Newsletter (coming soon - self-hosted on droplet with Resend) ───────────
-//
-// #[component]
-// fn Newsletter() -> impl IntoView {
-//     view! {
-//         <section>
-//             <div class="container">
-//                 <div class="newsletter">
-//                     <h2>
-//                         <span class="chevron">"› "</span>
-//                         "Stay in the Loop"
-//                     </h2>
-//                     <p>"Get updates on new features, integrations, and crab wisdom. No spam, unsubscribe anytime."</p>
-//                     <div class="newsletter-form">
-//                         <input type="email" placeholder="your@email.com" />
-//                         <button>"Subscribe →"</button>
-//                     </div>
-//                 </div>
-//             </div>
-//         </section>
-//     }
-// }
+#[cfg(test)]
+mod landing_tests;
 
 #[cfg(test)]
 mod tests {
@@ -1054,128 +618,150 @@ mod tests {
         out
     }
 
-    // One bar, two shapes. Above 900px the trio is a row on the bar itself:
-    // logo left, three links dead-centre in the grid's middle column, the live
-    // cluster right. Below 900px the same list collapses into the panel and the
-    // hamburger is the only way in. Exactly one breakpoint may do the
-    // collapsing; a second one is the old per-page drift coming back.
+    // The desktop switcher contains Features, Integrations and Docs. Download
+    // is an action, not a fourth section. Only the 1100px block may collapse
+    // the switcher; the narrower desktop tuning and reduced-motion rules do
+    // not own any row-to-panel geometry.
     #[test]
     fn nav_row_is_visible_on_desktop() {
         let links = rule(CHROME_CSS, ".nav-links {");
-        assert!(
-            links.contains("display: flex"),
-            "above the breakpoint the trio is a row on the bar"
-        );
-        assert!(
-            links.contains("justify-self: center"),
-            "the row sits in the grid's centre column, not drifting left"
-        );
+        assert!(links.contains("display: flex"));
+        assert!(links.contains("justify-self: center"));
+        assert!(links.contains("border: 1px solid var(--border)"));
 
         let toggle = rule(CHROME_CSS, ".nav-toggle {");
-        assert!(
-            toggle.contains("display: none"),
-            "the hamburger does not exist above the breakpoint"
-        );
+        assert!(toggle.contains("display: none"));
 
         let panel_only = rule(CHROME_CSS, ".nav-links li.nav-panel-only {");
-        assert!(
-            panel_only.contains("display: none"),
-            "panel-only items (GitHub, callers, socials, Integrations) are hidden on the desktop bar"
-        );
-        assert!(
-            panel_only.matches('.').count() >= 2,
-            "the hiding selector must be at least as specific as `.nav-links li`, or duplicate badges leak onto desktop"
-        );
+        assert!(panel_only.contains("display: none"));
+        assert!(panel_only.matches('.').count() >= 2);
 
-        let mut collapse_blocks = Vec::new();
-        for (width, block) in media_blocks(CHROME_CSS) {
-            let touches_menu = block.contains(".nav-links {") || block.contains(".nav-toggle {");
-            if touches_menu {
-                collapse_blocks.push((width, block));
-            } else {
-                assert!(
-                    !block.contains(".nav-links") && !block.contains(".nav-toggle"),
-                    "{width}px: a second block reaches into the menu without restyling it"
-                );
-            }
-        }
-        assert_eq!(
-            collapse_blocks.len(),
-            1,
-            "exactly one breakpoint owns the row-to-panel collapse"
-        );
+        let collapse_blocks: Vec<(u32, String)> = media_blocks(CHROME_CSS)
+            .into_iter()
+            .filter(|(_, block)| block.contains(".nav-links {") || block.contains(".nav-toggle {"))
+            .collect();
+        assert_eq!(collapse_blocks.len(), 1);
         let (width, block) = &collapse_blocks[0];
-        assert_eq!(
-            *width, 900,
-            "the collapse lives at 900px: the widest locale (pt-PT) needs 769px, and narrower locales must not push the row over 900"
-        );
-        assert!(
-            block.contains(".nav-toggle {") && block.contains("display: flex"),
-            "the same block that hides the row must show the hamburger"
-        );
-        assert!(
-            block.contains(".nav-actions .nav-desktop {") && block.contains("display: none"),
-            "the same block must hide the desktop cluster with enough specificity to beat `.nav-actions .btn-github`"
-        );
+        assert_eq!(*width, 1100);
+        assert!(block.contains(".nav-toggle {") && block.contains("display: flex"));
+        assert!(block.contains(".nav-actions .nav-desktop {") && block.contains("display: none"));
     }
 
-    // The panel hangs off the right edge of the page, under the bar, and sizes
-    // to its own content so a long label does not push it off screen. It exists
-    // only inside the 900px block: above the breakpoint the links are a row,
-    // and the base rule must never carry the floating-panel geometry.
+    // Mobile uses a full-width menu, not the retired floating pill panel.
     #[test]
-    fn nav_panel_lives_under_900px_only() {
+    fn nav_panel_is_a_full_width_mobile_menu() {
         let links = rule(CHROME_CSS, ".nav-links {");
-        assert!(
-            !links.contains("position: absolute"),
-            "the base rule is a row on the bar, not a floating panel"
-        );
+        assert!(!links.contains("position: absolute"));
 
         let (width, block) = media_blocks(CHROME_CSS)
             .into_iter()
             .find(|(_, b)| b.contains(".nav-links {"))
             .expect("the collapse block restyles .nav-links");
-        assert_eq!(
-            width, 900,
-            "the panel geometry lives only in the 900px block"
-        );
+        assert_eq!(width, 1100);
 
         for needle in [
             "display: none",
             "position: absolute",
             "top: 100%",
-            "right: 24px",
-            "width: max-content",
-            "min-width: 240px",
-            "max-width: calc(100vw - 48px)",
+            "right: 0",
+            "left: 0",
+            "width: 100%",
+            "max-width: none",
+            "max-height: calc(100dvh - 76px)",
             "flex-direction: column",
+            "border-radius: 0",
         ] {
             assert!(block.contains(needle), "the panel is missing {needle}");
         }
-        assert!(
-            block.contains(".nav-links.open"),
-            "the panel opens through the .open class that chrome.js sets"
-        );
-        assert!(
-            block.contains(".nav-links li.nav-panel-only {"),
-            "the same block reveals the panel-only items"
-        );
+        assert!(block.contains(".nav-links.open"));
+        assert!(block.contains(".nav-links li.nav-panel-only {"));
+        assert!(block.contains(".nav-links .nav-panel-download {"));
+        assert!(block.contains(".nav-links .nav-callers[hidden] {"));
     }
 
-    // The bar carries the logo and the action cluster and nothing else, so it
-    // lines up with the page's own content column instead of needing a wider
-    // one. The wider 1200px container existed only to fit six links in a row.
     #[test]
-    fn nav_fits_the_content_column() {
-        let container = rule(CHROME_CSS, "nav .container {");
-        assert!(
-            container.contains("max-width: 1100px"),
-            "the bar takes the page column"
-        );
-        assert!(
-            container.contains("grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr)"),
-            "three zones: logo start, trio auto-centred, cluster end, with equal side columns so the middle lands on the page centre"
-        );
+    fn nav_uses_distinct_brand_switcher_and_action_zones() {
+        let container = rule(CHROME_CSS, ".site-nav .container {");
+        assert!(container.contains("max-width: 1280px"));
+        assert!(container.contains("grid-template-columns: auto minmax(0, 1fr) auto"));
+        assert!(CHROME_LIB.contains("<nav class=\"site-nav\">"));
+        assert!(!CHROME_CSS.contains("\nnav {"));
+        assert!(CHROME_LIB.contains("class=\"container nav-shell\""));
+        assert!(CHROME_LIB.contains("data-chrome-section=\"features\""));
+        assert!(CHROME_LIB.contains("data-chrome-section=\"integrations\""));
+    }
+
+    #[test]
+    fn nav_labels_stay_short_instead_of_recycling_section_headlines() {
+        // The switcher sits between the brand and the utilities, so a section
+        // headline such as "Works With Everything" stretches the pill and
+        // squeezes both neighbours. It needs its own short key.
+        let source = include_str!("main.rs");
+        assert!(source.contains("integrations: t_string!(i18n, nav_integrations)"));
+        for (locale, json) in [
+            ("en", include_str!("../locales/en.json")),
+            ("pt-PT", include_str!("../locales/pt-PT.json")),
+            ("es", include_str!("../locales/es.json")),
+            ("fr", include_str!("../locales/fr.json")),
+            ("ru", include_str!("../locales/ru.json")),
+            ("id", include_str!("../locales/id.json")),
+        ] {
+            let value: serde_json::Value = serde_json::from_str(json).expect("valid locale JSON");
+            assert!(
+                value.get("sec_integrations").is_none(),
+                "{locale}: the retired section headline key is still present"
+            );
+            for key in ["nav_features", "nav_integrations", "nav_docs"] {
+                let label = value[key]
+                    .as_str()
+                    .unwrap_or_else(|| panic!("{locale}: missing {key}"));
+                assert!(
+                    label.chars().count() <= 16,
+                    "{locale}: {key} is a headline, not a nav label: {label}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn desktop_nav_is_taller_and_mobile_stays_compact() {
+        let nav = rule(CHROME_CSS, ".site-nav {");
+        for needle in [
+            "box-sizing: border-box",
+            "height: 104px",
+            "padding: 0",
+            "--accent: #d76414",
+            "--cyan: #5fbfbf",
+        ] {
+            assert!(nav.contains(needle), "the desktop bar is missing {needle}");
+        }
+        assert!(rule(CHROME_CSS, ".site-nav .container {").contains("height: 100%"));
+        assert!(rule(CHROME_CSS, ".nav-links a {").contains("min-height: 40px"));
+        assert!(rule(CHROME_CSS, ".nav-download {").contains("min-height: 46px"));
+
+        let (width, block) = media_blocks(CHROME_CSS)
+            .into_iter()
+            .find(|(width, block)| *width == 1100 && block.contains(".site-nav {"))
+            .expect("the compact header shares the menu breakpoint");
+        assert_eq!(width, 1100);
+        assert!(block.contains("height: 76px"));
+    }
+
+    #[test]
+    fn navigation_has_scroll_and_current_page_states() {
+        for needle in [
+            "data-chrome-section",
+            "aria-current\", \"location",
+            "aria-current\", \"page",
+            "window.addEventListener(\"scroll\"",
+            "window.addEventListener(\"oc-lang\"",
+        ] {
+            assert!(CHROME_JS.contains(needle), "chrome.js is missing {needle}");
+        }
+        let active = rule(CHROME_CSS, ".nav-links .nav-row a.active {");
+        assert!(active.contains("border-color: var(--cyan)"));
+        assert!(active.contains("color: var(--cyan)"));
+        assert!(CHROME_CSS.contains(".nav-download.active"));
     }
 
     // Every page loads the same two files. A page that links its own copy of
@@ -1227,6 +813,7 @@ mod tests {
     fn page_sheets_do_not_duplicate_the_chrome() {
         let page_sheets = [
             ("landing style.css", include_str!("../style.css")),
+            ("landing sections.css", include_str!("../sections.css")),
             ("stats.css", include_str!("../stats/stats.css")),
             (
                 "download inline CSS",
@@ -1253,14 +840,36 @@ mod tests {
         }
     }
 
-    // The fixed header is 77px tall (16px padding either side of the 44px logo
-    // plus its border). A page whose body starts closer than that has its first
-    // row tucked under the bar, which is what the stats page did at 620px and
-    // down: the mobile override set 72px of top padding under a 77px header.
-    // Every rule that sets the top padding counts, not just the base one.
+    // The shared chrome speaks the desktop/TUI brand pair: orange for the one
+    // action it asks for, cyan for everything that moves. The old yellow star
+    // is gone from both ends of the page.
+    #[test]
+    fn chrome_speaks_the_brand_pair() {
+        assert!(
+            !CHROME_CSS.contains("#f0c040"),
+            "the chrome still paints something with the old yellow"
+        );
+        for needle in [
+            "--accent: #d76414;",
+            "--accent-soft: #fc7c20;",
+            "--cyan: #5fbfbf;",
+            ".footer-brand-mark",
+            ".footer-star-cta",
+        ] {
+            assert!(
+                CHROME_CSS.contains(needle),
+                "the chrome is missing {needle}"
+            );
+        }
+    }
+
+    // The fixed header is 104px on desktop and 76px at the 1100px compact
+    // breakpoint. The base padding must clear the desktop bar, while every
+    // override must at least clear the compact one.
     #[test]
     fn pages_clear_the_fixed_header() {
-        const HEADER_H: u32 = 77;
+        const DESKTOP_HEADER_H: u32 = 104;
+        const COMPACT_HEADER_H: u32 = 76;
         let stats_css = include_str!("../stats/stats.css");
         let download = include_str!("root-files/download/index.html");
         let not_found = include_str!("root-files/404.html");
@@ -1289,14 +898,17 @@ mod tests {
                     .unwrap_or_else(|_| panic!("{name}: unreadable padding {value:?}"));
                 tops.push(top);
             }
+            let desktop = *tops
+                .first()
+                .unwrap_or_else(|| panic!("{name}: no {selector} rule sets a padding"));
             assert!(
-                !tops.is_empty(),
-                "{name}: no {selector} rule sets a padding"
+                desktop >= DESKTOP_HEADER_H,
+                "{name}: the base {selector} rule starts {desktop}px down, under the {DESKTOP_HEADER_H}px desktop header"
             );
             let smallest = *tops.iter().min().expect("at least one padding");
             assert!(
-                smallest >= HEADER_H,
-                "{name}: a {selector} rule starts {smallest}px down, under the {HEADER_H}px header"
+                smallest >= COMPACT_HEADER_H,
+                "{name}: a {selector} override starts {smallest}px down, under the {COMPACT_HEADER_H}px compact header"
             );
         }
     }
@@ -1326,12 +938,12 @@ mod tests {
             .collect();
         assert!(
             !widths.contains(&380),
-            "the 380px patch block is retired; width guards are the compact picker and the 900px collapse now"
+            "the 380px patch block is retired; width guards are the compact picker and the 1100px collapse now"
         );
         let compact = rule(CHROME_CSS, ".lang-switcher-compact {");
         assert!(
-            compact.contains("width: 51px") && compact.contains("max-width: 51px"),
-            "the compact picker is capped at 51px so six locales can never widen the bar"
+            compact.contains("width: 66px") && compact.contains("max-width: 66px"),
+            "the compact picker is capped at 66px so six locales can never widen the bar"
         );
     }
 

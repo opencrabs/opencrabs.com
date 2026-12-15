@@ -1,6 +1,6 @@
 /* The shared site chrome behaviour: one script for every page.
  *
- * It owns the header menu, the footer community popover, the language picker
+ * It owns the header menu, the language picker
  * and the two live counts (GitHub stars and distinct callers). The markup
  * comes from the `chrome` crate, so this file only ever looks for the data
  * hooks that markup carries, never for a page.
@@ -13,10 +13,9 @@
   "use strict";
 
   var REPO = "opencrabs/opencrabs";
-  // The breakpoint the stylesheet collapses at. The menu is only a panel below
-  // it; above it the links are a row that is always visible, so the dismissal
-  // rules must not run there.
-  var PANEL_MAX = "(max-width: 900px)";
+  // The switcher becomes a full-width panel when the complete navigation no
+  // longer fits. Keep this query aligned with chrome.css.
+  var PANEL_MAX = "(max-width: 1100px)";
 
   function num(n) {
     return Number(n).toLocaleString("en-US");
@@ -64,17 +63,6 @@
       return;
     }
 
-    var comm = target.closest(".footer-comm-toggle");
-    if (comm) {
-      ev.preventDefault();
-      var wrap = comm.closest(".footer-comm-wrap");
-      var panel = wrap && wrap.querySelector(".footer-comm-popover");
-      if (!panel) return;
-      var open = panel.classList.toggle("open");
-      comm.setAttribute("aria-expanded", open ? "true" : "false");
-      return;
-    }
-
     var copyButton = target.closest("[data-chrome-copy]");
     if (copyButton) {
       ev.preventDefault();
@@ -84,7 +72,7 @@
 
     // The menu is a panel over the page, so a click outside it dismisses it.
     // There is no panel above the breakpoint, hence the guard.
-    if (isPanel() && !target.closest("nav")) setMenu(false);
+    if (isPanel() && !target.closest(".site-nav")) setMenu(false);
   });
 
   // Escape closes the menu and returns focus to the hamburger.
@@ -110,6 +98,68 @@
       window.location.href = "/";
     }
   });
+
+  // The section switcher reflects the landing's scroll position. Other pages
+  // keep those links neutral and mark Download when it is the current page.
+  var navFrame = null;
+
+  function updateNavigation() {
+    navFrame = null;
+    var onHome = window.location.pathname === "/" || window.location.pathname === "/index.html";
+    var current = "";
+    var marker = window.scrollY + Math.min(window.innerHeight * 0.38, 360);
+    var links = document.querySelectorAll("[data-chrome-section]");
+
+    if (onHome) {
+      Array.prototype.forEach.call(links, function (link) {
+        var section = document.getElementById(link.getAttribute("data-chrome-section"));
+        if (section && section.offsetTop <= marker) {
+          current = section.id;
+        }
+      });
+    }
+
+    Array.prototype.forEach.call(links, function (link) {
+      var active = onHome && link.getAttribute("data-chrome-section") === current;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+
+    var onDownload = window.location.pathname.indexOf("/download/") === 0;
+    var downloads = document.querySelectorAll("[data-chrome-download]");
+    Array.prototype.forEach.call(downloads, function (link) {
+      link.classList.toggle("active", onDownload);
+      if (onDownload) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  function scheduleNavigation() {
+    if (navFrame !== null) return;
+    navFrame = window.requestAnimationFrame(updateNavigation);
+  }
+
+  window.addEventListener("scroll", scheduleNavigation, { passive: true });
+  window.addEventListener("resize", scheduleNavigation);
+  window.addEventListener("load", scheduleNavigation);
+  window.addEventListener("oc-lang", function () {
+    // Leptos replaces the shared markup after this event. Query the new links
+    // on the next frame; the delegated menu behaviour needs no rebinding.
+    setTimeout(scheduleNavigation, 0);
+  });
+
+  // The shared script can finish before the wasm landing mounts its chrome.
+  // Observe only until that first navigation exists, then disconnect.
+  if (!document.querySelector("[data-chrome-section]")) {
+    var navObserver = new MutationObserver(function () {
+      if (!document.querySelector("[data-chrome-section]")) return;
+      navObserver.disconnect();
+      scheduleNavigation();
+    });
+    navObserver.observe(document.body, { childList: true, subtree: true });
+  }
+  scheduleNavigation();
 
   // GitHub stars. The markup renders the count when the page already knows it,
   // so this only fills empty slots: the desktop pill and the panel button both

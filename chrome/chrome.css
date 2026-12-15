@@ -1,8 +1,8 @@
 /* The shared site chrome: the header and the footer of every page on
    opencrabs.com. Load this before the page's own stylesheet.
 
-   Everything here is namespaced by what it styles: `nav`, `.nav-*`, `footer`,
-   `.footer-*`. Nothing else. The landing's `style.css`, the download page and
+   Everything here is namespaced by what it styles: `.site-nav`, `.nav-*`,
+   `footer`, `.footer-*`. Nothing else. The landing's `style.css`, the download page and
    the stats dashboard all load this same file, so the two ends of every page
    are the same shape at every width, by construction rather than by copy.
 
@@ -21,70 +21,109 @@
     --text-muted: #55556a;
     --accent: #e84040;
     --accent-soft: #ff6b6b;
+    --cyan: #5fbfbf;
+    --cyan-glow: #5fbfbf24;
     --green: #4ade80;
     --font-mono: 'JetBrains Mono', 'SF Mono', monospace;
 }
 
 /* ── Navigation ──────────────────────────────────────────────── */
-nav {
+.site-nav {
+    /* Keep the shared chrome on the same desktop/TUI brand pair as the landing. */
+    --bg-primary: #101010;
+    --bg-secondary: #161616;
+    --bg-card: #1a1a1a;
+    --bg-card-hover: #242424;
+    --border: #242424;
+    --text-primary: #f0f0f0;
+    --text-secondary: #d0d0d0;
+    --text-muted: #909090;
+    --accent: #d76414;
+    --accent-soft: #fc7c20;
+    --accent-glow: #d7641426;
+    --cyan: #5fbfbf;
+    --cyan-glow: #5fbfbf24;
+    --green: #72d6a0;
     position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
+    inset: 0 0 auto;
     z-index: 100;
-    padding: 16px 0;
+    box-sizing: border-box;
+    height: 104px;
+    padding: 0;
     border-bottom: 1px solid var(--border);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    background: rgba(8, 8, 13, 0.85);
+    background: var(--bg-primary, #101010);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.24);
 }
 
-/* One bar, three zones: the logo on the left, the three section links centred,
-   and the live cluster on the right. The side columns split the free space
-   equally, so the middle column lands on the page's true centre instead of
-   drifting with whatever the right cluster happens to hold that day. */
-nav .container {
+.site-nav .container {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    max-width: 1100px;
-    gap: 16px;
+    gap: 30px;
+    height: 100%;
+    max-width: 1280px;
+    /* Centred here, not by the page's `.container` rule: /404.html has none,
+       so above 1280px its nav sat flush left while every other page's was
+       centred. */
+    margin: 0 auto;
+    padding: 0 32px;
 }
 
-.nav-logo {
+.nav-brand {
+    display: inline-flex;
+    align-items: center;
     justify-self: start;
-    font-family: var(--font-mono);
-    font-size: 1.2rem;
-    font-weight: 700;
+    gap: 11px;
     color: var(--text-primary);
     text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 8px;
     white-space: nowrap;
 }
 
-.nav-logo .crab-icon {
-    width: 44px;
-    height: 44px;
-    object-fit: contain;
-    position: relative;
-    top: 1px;
+.nav-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-card, #1a1a1a);
+    transition: border-color 160ms ease, background 160ms ease;
 }
 
-/* The three section links, as a row on the bar. The same list is the panel
-   under 900px: the trio is the only part that is visible in both shapes, so it
-   is the one element the layout reuses rather than duplicates. Panel-only
-   items need the parent selector too: the general `.nav-links li` flex rule
-   must never outrank their desktop hiding. */
+.nav-brand:hover .nav-brand-mark {
+    border-color: var(--cyan);
+    background: var(--bg-card-hover, #242424);
+}
+
+.nav-brand .crab-icon {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.nav-wordmark {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+/* The section switcher is one self-contained control. Download is deliberately
+   absent: navigation and conversion are different jobs and look different. */
 .nav-links {
-    justify-self: center;
     display: flex;
     align-items: center;
-    gap: 2px;
+    justify-self: center;
+    gap: 3px;
+    min-height: 50px;
     margin: 0;
-    padding: 0;
+    padding: 4px;
     list-style: none;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--bg-secondary, #161616);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
 }
 
 .nav-links li {
@@ -97,249 +136,358 @@ nav .container {
 }
 
 .nav-links a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-weight: 500;
-    white-space: nowrap;
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    transition: color 0.2s, background 0.2s;
-}
-
-.nav-links a:hover {
-    color: var(--text-primary);
-}
-
-.nav-links .btn-github {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text-primary);
-    font-weight: 600;
-    transition: all 0.2s;
-}
-
-.nav-links .btn-github:hover {
-    border-color: var(--accent);
-    background: var(--bg-card-hover);
-}
-
-.github-stars {
-    color: #f0c040;
-    font-size: 0.8rem;
-    margin-left: 2px;
-}
-
-/* Download is the one accent in the row: the page's primary action, so it
-   reads as a button rather than a fourth link. */
-.nav-download {
-    background: var(--accent);
-    color: white !important;
-    padding: 6px 16px !important;
-    border-radius: 6px;
-    font-size: 0.85rem !important;
-    font-weight: 600;
-    transition: opacity 0.2s;
-}
-
-.nav-download:hover {
-    opacity: 0.85;
-}
-
-/* The GitHub mark carries the star count beside it, so the button is icon plus
-   number instead of a word plus number. */
-.nav-actions .btn-github {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 7px 12px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text-primary);
-    font-weight: 600;
-    font-size: 0.85rem;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: all 0.2s;
-}
-
-.nav-actions .btn-github:hover {
-    border-color: var(--accent);
-    background: var(--bg-card-hover);
-}
-
-.nav-actions .btn-github svg {
-    width: 18px;
-    height: 18px;
-    flex-shrink: 0;
-}
-
-/* Distinct callers of the inference endpoint, read from the public stats
-   snapshot. Sits next to the GitHub button and links to the numbers behind it. */
-.nav-callers {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 13px;
-    border: 1px solid var(--border);
-    border-radius: 999px;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 7px;
     color: var(--text-secondary);
+    text-decoration: none;
     font-size: 0.82rem;
     font-weight: 600;
     white-space: nowrap;
-    transition: color 0.2s, border-color 0.2s;
+    transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.nav-link-index {
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.56rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 160ms ease;
+}
+
+.nav-external {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    line-height: 1;
+}
+
+.nav-links .nav-row a:hover,
+.nav-links .nav-row a.active {
+    border-color: var(--cyan);
+    background: var(--cyan-glow, #242424);
+    color: var(--cyan);
+}
+
+.nav-links .nav-row a:hover .nav-link-index,
+.nav-links .nav-row a.active .nav-link-index,
+.nav-links .nav-row a.active .nav-external {
+    color: var(--cyan);
+}
+
+/* Utilities stay quiet; the install action owns the only orange fill. */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    justify-self: end;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.nav-actions .btn-github {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-primary);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: border-color 160ms ease, background 160ms ease;
+}
+
+.nav-actions .btn-github:hover {
+    border-color: var(--cyan);
+    background: var(--bg-card, #1a1a1a);
+}
+
+.nav-actions .btn-github svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.github-stars {
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 500;
+}
+
+.github-stars:not(:empty)::first-letter {
+    color: var(--accent-soft, #fc7c20);
+}
+
+.nav-callers {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 0 4px;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 160ms ease;
 }
 
 .nav-callers::before {
     content: "";
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--green);
-    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.16);
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.1);
     flex-shrink: 0;
 }
 
 .nav-callers:hover {
     color: var(--text-primary);
-    border-color: var(--green);
 }
 
-/* `hidden` has to beat the display rules above, or a pill with no count yet
-   still shows up empty. */
+.nav-callers .nav-panel-label {
+    display: none;
+}
+
 .nav-callers[hidden],
 .footer-callers[hidden] {
     display: none;
 }
 
-
-/* ── Nav actions (live cluster + hamburger) ──────────────────── */
-.nav-actions {
-    justify-self: end;
+.nav-language {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
+    min-height: 44px;
 }
 
-/* The hamburger is the small-screen shape of the menu, so it is only there
-   when the bar cannot hold the row. A JS-less page still gets it: the media
-   block below flips it on with no script involved. */
+.nav-language > span {
+    position: absolute;
+    left: 10px;
+    z-index: 1;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.lang-switcher {
+    min-height: 44px;
+    max-width: 96px;
+    padding: 0 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+}
+
+.lang-switcher:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+}
+
+.lang-switcher:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+.lang-switcher option {
+    background: var(--bg-card, #1a1a1a);
+    color: var(--text-primary);
+}
+
+.lang-switcher-compact {
+    width: 66px;
+    max-width: 66px;
+    padding: 0 7px 0 27px;
+    text-align: center;
+    text-align-last: center;
+}
+
+.nav-download {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    min-height: 46px;
+    padding: 0 17px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--accent);
+    color: #101010;
+    font-size: 0.82rem;
+    font-weight: 750;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.nav-download:hover {
+    background: var(--accent-soft);
+    box-shadow: 0 8px 22px var(--accent-glow, rgba(215, 100, 20, 0.18));
+    transform: translateY(-1px);
+}
+
+.nav-download.active {
+    box-shadow: 0 0 0 3px var(--accent-glow, rgba(215, 100, 20, 0.18));
+}
+
 .nav-toggle {
     display: none;
     flex-direction: column;
+    align-items: center;
     justify-content: center;
-    gap: 5px;
-    width: 42px;
-    height: 42px;
-    padding: 0 10px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 6px;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-secondary, #161616);
     cursor: pointer;
 }
 
 .nav-toggle .bar {
     display: block;
-    height: 2px;
-    width: 100%;
-    background: rgba(255, 255, 255, 0.85);
+    width: 18px;
+    height: 1.5px;
     border-radius: 2px;
-    transition: transform 0.25s ease, opacity 0.25s ease;
+    background: var(--text-primary);
+    transition: transform 180ms ease;
 }
 
-.nav-toggle:hover .bar { background: #fff; }
-
-.nav-toggle.active .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.nav-toggle.active .bar:nth-child(2) { opacity: 0; }
-.nav-toggle.active .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* ── Language switcher ───────────────────────────────────────── */
-.lang-switcher {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 6px;
-    color: rgba(255, 255, 255, 0.75);
-    font-size: 0.72rem;
-    font-weight: 600;
-    font-family: inherit;
-    padding: 4px 8px;
-    max-width: 96px;
-    cursor: pointer;
-    letter-spacing: 0.02em;
-    appearance: none;
-    -webkit-appearance: none;
-    flex-shrink: 0;
-}
-
-.lang-switcher:hover {
-    color: #fff;
-    border-color: rgba(255, 255, 255, 0.25);
-}
-
-.lang-switcher:focus {
-    outline: none;
-    border-color: rgba(255, 108, 62, 0.6);
-}
-
-.lang-switcher option {
-    background: #16181d;
-    color: rgba(255, 255, 255, 0.85);
-}
-
-/* The header renders the compact variant: one short code, 51px, so six locales
-   of full names can never widen the bar and push the middle row off centre.
-   The landing still honours the change live; a static page persists it. */
-.lang-switcher-compact {
-    width: 51px;
-    max-width: 51px;
-    padding: 4px 4px;
-    text-align: center;
-    text-align-last: center;
-}
+.nav-toggle.active .bar:nth-child(1) { transform: translateY(3.75px) rotate(45deg); }
+.nav-toggle.active .bar:nth-child(2) { transform: translateY(-3.75px) rotate(-45deg); }
 
 /* ── Footer ──────────────────────────────────────────────────── */
 footer {
-    padding: 48px 0;
-    text-align: center;
+    /* The footer speaks the same brand pair as the header: the desktop/TUI
+       orange for the one thing it asks for, cyan for everything that moves.
+       The brand colours are scoped on the element so a page that brings its
+       own `:root` palette cannot repaint the shared chrome. */
+    --accent: #d76414;
+    --accent-soft: #fc7c20;
+    --accent-glow: #d7641426;
+    --cyan: #5fbfbf;
+    --cyan-glow: #5fbfbf24;
+    --green: #72d6a0;
+    --border: #242424;
+    --bg-card: #1a1a1a;
+    --bg-card-hover: #242424;
+    width: 100%;
+    padding: 68px 0 30px;
+    text-align: left;
+    /* The footer sets its own line height instead of inheriting the page's.
+       /404.html gives its body none, so there the footer fell back to
+       `normal`: links 17px tall instead of 23px, buttons 37px instead of
+       43px, and the whole footer 106px shorter than on the other pages. */
+    line-height: 1.6;
     border-top: 1px solid var(--border);
     position: relative;
     z-index: 1;
+    background: var(--bg-primary, #101010);
 }
 
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    justify-content: center;
-    margin-bottom: 16px;
-    padding: 0 16px;
+/* The footer lays out its own container instead of borrowing the page's
+   `.container` rule. Borrowed, its left edge sat at a different x on every
+   page: 44px on /download/, 28px on /stats/, and 0px on /404.html, where the
+   text touched the screen edge. The values are the landing's. `width` on the
+   footer stops a page that centres its children (/download/) from shrinking
+   the footer to its content. */
+footer > .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 28px;
 }
 
-.footer-links a {
-    color: var(--text-secondary);
-    text-decoration: none;
-    font-size: 0.85rem;
-    transition: color 0.2s;
+/* The brand pair as one hairline along the top edge: the shell on the left,
+   the claw tip on the right. */
+footer::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent) 0%, var(--cyan) 100%);
+    opacity: 0.75;
 }
 
-.footer-links a:hover {
+/* The footer is two rows: a three-zone main block and a thin base bar. */
+.footer-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 2fr);
+    gap: 48px 56px;
+    align-items: start;
+}
+
+/* ── Zone one: the identity and the asks ─────────────────────── */
+
+/* The footer opens with the mark the header opens with, so the page ends on
+   the brand instead of on a loose row of links. */
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
     color: var(--text-primary);
+    text-decoration: none;
 }
 
-.footer-star-cta {
-    display: inline-block;
-    color: #f0c040;
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-decoration: none;
-    margin-bottom: 1.2rem;
-    padding: 8px 20px;
-    border: 1px solid #f0c04030;
-    border-radius: 8px;
-    transition: all 0.2s;
+.footer-brand-mark {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-card, #1a1a1a);
+    transition: border-color 160ms ease, background 160ms ease;
+}
+
+.footer-brand:hover .footer-brand-mark {
+    border-color: var(--cyan);
+    background: var(--bg-card-hover, #242424);
+}
+
+.footer-brand .crab-icon {
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.footer-wordmark {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+}
+
+/* One line that says what the thing is. The old footer had nothing but
+   links, so a visitor arriving from an article had no idea what this was. */
+.footer-pitch {
+    margin-top: 16px;
+    max-width: 34ch;
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+    line-height: 1.65;
 }
 
 /* The footer closes on the same two calls to action the nav carries: the
@@ -349,13 +497,29 @@ footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: 12px;
-    margin-bottom: 1.2rem;
+    margin-top: 24px;
 }
 
-.footer-ctas .footer-star-cta {
-    margin-bottom: 0;
+/* The star is the one thing the footer asks for, so it wears the brand orange
+   instead of the old yellow. */
+.footer-star-cta {
+    display: inline-block;
+    color: var(--accent-soft);
+    font-size: 0.9rem;
+    font-weight: 650;
+    text-decoration: none;
+    padding: 9px 18px;
+    border: 1px solid var(--accent-glow);
+    border-radius: 8px;
+    background: rgba(252, 124, 32, 0.06);
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.footer-star-cta:hover {
+    color: var(--accent-soft);
+    border-color: var(--accent-soft);
+    background: rgba(252, 124, 32, 0.12);
 }
 
 .footer-callers {
@@ -363,10 +527,10 @@ footer {
     align-items: center;
     gap: 7px;
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
-    padding: 8px 20px;
+    padding: 9px 18px;
     border: 1px solid var(--border);
     border-radius: 8px;
     white-space: nowrap;
@@ -379,18 +543,76 @@ footer {
     height: 7px;
     border-radius: 50%;
     background: var(--green);
-    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.16);
+    box-shadow: 0 0 0 3px rgba(114, 214, 160, 0.16);
     flex-shrink: 0;
 }
 
 .footer-callers:hover {
     color: var(--text-primary);
-    border-color: var(--green);
+    border-color: var(--cyan);
 }
 
-.footer-star-cta:hover {
-    border-color: #f0c040;
-    background: #f0c04010;
+/* ── Zone two: the link columns ───────────────────────────────── */
+
+/* Three columns instead of one wrapped row of eleven links. A visitor can
+   find "Docs" without reading past four other destinations. */
+.footer-columns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.footer-column-title {
+    margin-bottom: 5px;
+    color: var(--text-muted);
+    font-family: var(--font-mono, 'JetBrains Mono', 'SF Mono', monospace);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.footer-column a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+.footer-column a:hover {
+    color: var(--cyan);
+}
+
+.footer-column a svg {
+    width: 15px;
+    height: 15px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+/* ── The base bar ─────────────────────────────────────────────── */
+
+/* The base bar is the quiet last line: who built it and where it lives. It
+   is separated by its own hairline so the columns above keep the eye. */
+.footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    margin-top: 52px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
 }
 
 .footer-tagline {
@@ -399,142 +621,206 @@ footer {
 }
 
 .footer-tagline a {
-    color: var(--accent);
+    color: var(--cyan);
     text-decoration: none;
 }
 
-/* ── Footer community dropdown ───────────────────────────────── */
-.footer-comm-wrap {
-    position: relative;
-    display: inline-block;
+.footer-tagline a:hover {
+    text-decoration: underline;
 }
 
-.footer-comm-popover {
-    display: none;
-    position: absolute;
-    bottom: calc(100% + 10px);
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 200;
-    min-width: 190px;
-    background: var(--bg-card, #161b22);
-    border: 1px solid var(--border, #30363d);
-    border-radius: 8px;
-    padding: 8px 10px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-    flex-direction: column;
-    gap: 4px;
+/* The repo address has no spaces, so it is one unbreakable run. At its full
+   `https://` length it pushed the whole footer 14px past a 320px screen on
+   /download/ and /stats/. The footer prints the short address now, and
+   `anywhere` is the net under it: on a screen that is narrower still the
+   address breaks mid-word instead of widening the page. */
+.footer-license {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    font-family: var(--font-mono, 'JetBrains Mono', 'SF Mono', monospace);
+    overflow-wrap: anywhere;
 }
 
-.footer-comm-popover.open {
-    display: flex;
-}
-
-.footer-comm-popover a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 8px;
-    border-radius: 6px;
-    color: rgba(255, 255, 255, 0.8);
+.footer-license a {
+    color: var(--text-muted);
     text-decoration: none;
-    font-size: 0.85rem;
-    transition: background 0.2s ease, color 0.2s ease;
+    transition: color 0.2s;
 }
 
-.footer-comm-popover a:hover {
-    background: rgba(255, 255, 255, 0.06);
-    color: #fff;
+.footer-license a:hover {
+    color: var(--cyan);
 }
-
-.footer-comm-popover svg {
-    width: 16px;
-    height: 16px;
-    fill: currentColor;
-    flex-shrink: 0;
-}
-
-.footer-comm-popover a:first-child:hover { color: #26A5E4; }
-.footer-comm-popover a:last-child:hover { color: #5865F2; }
 
 /* ── Responsive ──────────────────────────────────────────────── */
-@media (max-width: 768px) {
-    .footer-ctas { padding: 0 16px; }
+
+/* The footer grid folds in the same order the page folds: the identity keeps
+   its own column while the three link columns collapse into a row of two,
+   then into one. The base bar stacks last. */
+@media (max-width: 900px) {
+    footer { padding: 52px 0 26px; }
+    .footer-main {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+    .footer-pitch { max-width: 46ch; }
+    .footer-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
+    .footer-base { margin-top: 40px; }
 }
 
-/* ── Collapse: the row becomes the panel under 900px ─────────── */
-/* 900 is the breakpoint because the widest locale (pt-PT, 721px of bar) needs
-   a 769px viewport to keep 48px of air on both sides; 768 would clip fr and
-   pt-PT. Below it the trio list turns into the dropdown panel and every
-   panel-only item joins it there, while the bar keeps the logo, the compact
-   picker and the hamburger. */
-@media (max-width: 900px) {
-    nav .container {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+@media (max-width: 560px) {
+    footer > .container { padding: 0 20px; }
+    .footer-columns { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .footer-base {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 34px;
     }
+    .footer-ctas { align-items: stretch; flex-direction: column; }
+    .footer-star-cta,
+    .footer-callers { text-align: center; justify-content: center; }
+}
+
+/* ── Navigation responsive system ────────────────────────────── */
+@media (max-width: 1279px) and (min-width: 1101px) {
+    .site-nav .container { gap: 20px; padding: 0 24px; }
+    .nav-link-index { display: none; }
+    .nav-actions { gap: 7px; }
+    .nav-actions .btn-github { padding: 0 10px; }
+}
+
+@media (max-width: 1100px) {
+    .site-nav { height: 76px; }
+
+    .site-nav .container {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 20px;
+    }
+
+    .nav-brand { gap: 9px; }
+    .nav-brand-mark { width: 38px; height: 38px; border-radius: 9px; }
+    .nav-brand .crab-icon { width: 31px; height: 31px; }
+    .nav-wordmark { font-size: 1rem; }
 
     .nav-links {
         display: none;
         position: absolute;
         top: 100%;
-        right: 24px;
-        width: max-content;
-        min-width: 240px;
-        max-width: calc(100vw - 48px);
-        max-height: calc(100vh - 96px);
+        right: 0;
+        left: 0;
+        width: 100%;
+        max-width: none;
+        max-height: calc(100vh - 76px);
+        max-height: calc(100dvh - 76px);
         overflow-y: auto;
         flex-direction: column;
         align-items: stretch;
-        gap: 4px;
-        padding: 12px 20px 20px;
-        background: rgba(8, 8, 13, 0.98);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+        gap: 0;
+        padding: 10px 20px 22px;
+        border: 0;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        background: var(--bg-primary, #101010);
+        box-shadow: 0 24px 48px rgba(0, 0, 0, 0.48);
     }
 
-    .nav-links.open {
-        display: flex;
-    }
+    .nav-links.open { display: flex; }
+    .nav-links li { width: 100%; }
+    .nav-links li.nav-panel-only { display: block; }
 
-    .nav-links li {
+    .nav-links .nav-row a {
         width: 100%;
+        min-height: 62px;
+        gap: 14px;
+        padding: 0 4px;
+        border: 0;
+        border-bottom: 1px solid var(--border);
+        border-radius: 0;
+        background: transparent;
+        font-size: 0.98rem;
     }
 
-    .nav-links li.nav-panel-only {
-        display: block;
+    .nav-links .nav-row a:hover,
+    .nav-links .nav-row a.active {
+        padding-left: 12px;
+        border-color: var(--cyan);
+        border-radius: 7px;
+        background: var(--cyan-glow, #1a1a1a);
     }
 
-    /* The GitHub button folds into the panel as a labelled row: icon and star
-       count side by side, left aligned, instead of the desktop pill. */
-    .nav-links .btn-github {
+    .nav-link-index { width: 24px; font-size: 0.64rem; }
+    .nav-external { margin-left: auto; padding-right: 8px; }
+
+    .nav-links .nav-row + .nav-panel-utility { margin-top: 12px; }
+
+    .nav-links .nav-panel-utility a {
+        display: flex;
+        width: 100%;
+        min-height: 54px;
+        gap: 10px;
+        padding: 0 4px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--text-primary);
+        font-size: 0.88rem;
+    }
+
+    .nav-links .btn-github svg { width: 17px; height: 17px; }
+    .nav-links .btn-github .github-stars { margin-left: auto; }
+
+    .nav-links .nav-callers {
+        width: 100%;
+        padding: 0 4px;
+        font-size: 0.78rem;
+    }
+
+    .nav-links .nav-callers .nav-panel-label {
+        display: inline;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 0.88rem;
+    }
+
+    .nav-links .nav-callers[hidden] { display: none; }
+    .nav-links .nav-callers .chrome-num { margin-left: auto; }
+    .nav-panel-install { margin-top: 12px; }
+
+    .nav-links .nav-panel-download {
         display: flex;
         align-items: center;
-        gap: 8px;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 52px;
+        padding: 0 18px;
+        border: 1px solid var(--accent);
+        border-radius: 8px;
+        background: var(--accent);
+        color: #101010;
+        font-size: 0.94rem;
+        font-weight: 750;
     }
 
-    /* The caller pill keeps its shape inside the panel: the full-width link
-       rule would otherwise stretch it into a bar. */
-    .nav-links .nav-callers {
-        display: inline-flex;
-        width: auto;
-        padding: 8px 13px;
-        font-size: 0.85rem;
+    .nav-actions .nav-desktop { display: none; }
+    .nav-toggle { display: flex; }
+}
+
+@media (max-width: 360px) {
+    .site-nav .container { padding: 0 16px; }
+    .nav-actions { gap: 6px; }
+    .nav-wordmark { font-size: 0.96rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nav-brand-mark,
+    .nav-links a,
+    .nav-actions a,
+    .nav-toggle .bar {
+        transition: none;
     }
 
-    .nav-actions .nav-desktop {
-        display: none;
-    }
-
-    /* The bar itself, in the same block so the panel and the control that opens
-       it are never described in two places. */
-    .nav-toggle {
-        display: flex;
-    }
+    .nav-download:hover { transform: none; }
 }
 
 /* The Leptos pages mount the chrome through `inner_html`, which needs one host

@@ -27,6 +27,11 @@ pub const FOOTER_END: &str = "<!-- /chrome:footer -->";
 
 const REPO: &str = "https://github.com/opencrabs/opencrabs";
 
+/// The repository address the way a person reads it. The footer prints this
+/// and links to `REPO`: the full address is one unbreakable run of about
+/// 300px, wider than a 320px phone can hold.
+const REPO_ADDRESS: &str = "github.com/opencrabs/opencrabs";
+
 /// The user stories wall: the page the footer link and the landing CTA
 /// both point at.
 const STORIES_URL: &str = "https://docs.opencrabs.com/user-stories.html";
@@ -120,6 +125,14 @@ pub struct FooterLabels {
     pub callers: String,
     pub built_by: String,
     pub and_community: String,
+    /// One line that says what the thing is, under the mark. The footer used
+    /// to carry only links, so a visitor who arrived from an article had no
+    /// idea what they had landed on.
+    pub pitch: String,
+    /// The three link columns. Headings let the right side of the footer be
+    /// scannable instead of one undifferentiated row of eleven links.
+    pub column_product: String,
+    pub column_resources: String,
 }
 
 impl Default for FooterLabels {
@@ -142,6 +155,9 @@ impl Default for FooterLabels {
             callers: "callers".into(),
             built_by: "Built with 🦀 by ".into(),
             and_community: " & the OpenCrabs community.".into(),
+            pitch: "A free, open-source AI agent for your terminal, desktop and chat apps.".into(),
+            column_product: "Product".into(),
+            column_resources: "Resources".into(),
         }
     }
 }
@@ -200,15 +216,15 @@ fn switcher(options: &[(&str, &str, &str)], current: &str, class: &str) -> Strin
 /// The header. `lang` is the picker markup from [`lang_switcher_compact`] when
 /// the page has one, `None` when it does not.
 ///
-/// One bar, three zones: the logo on the left, the three section links centred,
-/// and the live cluster on the right. The cluster carries the GitHub mark with
-/// its star count, the callers pill (dot and number only, the word moves to
-/// `aria-label`) and the picker. Below 900px the same markup becomes the panel:
-/// the trio stays where it is and everything panel-only joins it there, while
-/// the bar keeps the logo, the picker and the hamburger.
+/// One bar with three distinct jobs: brand, section switcher, and utilities.
+/// Features and Integrations carry hooks for the landing's active-section
+/// state. Download lives with the actions instead of pretending to be a
+/// section. Below 1100px the switcher becomes a full-width panel with labelled
+/// utility rows and its own install action; the bar keeps the brand, picker,
+/// and menu control.
 pub fn nav_html(labels: &NavLabels, counts: &Counts, lang: Option<&str>) -> String {
     let star_label = if counts.stars > 0 {
-        format!(" ★ {}", thousands(u64::from(counts.stars)))
+        format!("★ {}", thousands(u64::from(counts.stars)))
     } else {
         String::new()
     };
@@ -218,41 +234,71 @@ pub fn nav_html(labels: &NavLabels, counts: &Counts, lang: Option<&str>) -> Stri
         String::new()
     };
     let hidden = if counts.callers > 0 { "" } else { " hidden" };
-
-    let lang = lang.unwrap_or("");
+    let language = lang
+        .map(|picker| {
+            format!(r#"<div class="nav-language"><span aria-hidden="true">◎</span>{picker}</div>"#)
+        })
+        .unwrap_or_default();
 
     format!(
-        r##"<nav>
-    <div class="container">
-        <a href="/" class="nav-logo">
-            <img class="crab-icon" src="/public/opencrabs-logo.png" alt="" />
-            OpenCrabs
+        r##"<nav class="site-nav">
+    <div class="container nav-shell">
+        <a href="/" class="nav-brand" aria-label="OpenCrabs home">
+            <span class="nav-brand-mark"><img class="crab-icon" src="/public/opencrabs-logo.png" alt="" /></span>
+            <span class="nav-wordmark">OpenCrabs</span>
         </a>
         <ul class="nav-links" id="nav-links">
-            <li class="nav-row"><a href="https://docs.opencrabs.com" target="_blank">{docs}</a></li>
-            <li class="nav-row"><a href="/download/" class="nav-download" data-chrome-download>{download}</a></li>
-            <li class="nav-row"><a href="{features_href}">{features}</a></li>
-            <li class="nav-panel-only"><a href="{integrations_href}">{integrations}</a></li>
-            <li class="nav-panel-only">
-                <a href="{repo}" class="btn-github" target="_blank" aria-label="{github}">
+            <li class="nav-row">
+                <a href="{features_href}" data-chrome-section="features">
+                    <span class="nav-link-index" aria-hidden="true">01</span>
+                    <span>{features}</span>
+                </a>
+            </li>
+            <li class="nav-row">
+                <a href="{integrations_href}" data-chrome-section="integrations">
+                    <span class="nav-link-index" aria-hidden="true">02</span>
+                    <span>{integrations}</span>
+                </a>
+            </li>
+            <li class="nav-row">
+                <a href="https://docs.opencrabs.com" target="_blank" rel="noopener">
+                    <span class="nav-link-index" aria-hidden="true">03</span>
+                    <span>{docs}</span>
+                    <span class="nav-external" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="nav-panel-only nav-panel-utility">
+                <a href="{repo}" class="btn-github" target="_blank" rel="noopener" aria-label="{github}">
                     {github_icon}
+                    <span class="nav-panel-label">{github}</span>
                     <span class="github-stars" data-chrome-stars>{star_label}</span>
                 </a>
             </li>
-            <li class="nav-panel-only">
-                <a href="/stats/" class="nav-callers" data-chrome-callers{hidden} aria-label="{callers}"><span class="chrome-num" data-chrome-callers-num>{callers_num}</span></a>
+            <li class="nav-panel-only nav-panel-utility">
+                <a href="/stats/" class="nav-callers" data-chrome-callers{hidden} aria-label="{callers}">
+                    <span class="nav-panel-label">{callers}</span>
+                    <span class="chrome-num" data-chrome-callers-num>{callers_num}</span>
+                </a>
             </li>
-
+            <li class="nav-panel-only nav-panel-install">
+                <a href="/download/" class="nav-panel-download" data-chrome-download>
+                    <span>{download}</span><span aria-hidden="true">→</span>
+                </a>
+            </li>
         </ul>
         <div class="nav-actions">
-            <a href="{repo}" class="btn-github nav-desktop" target="_blank" aria-label="{github}">
+            <a href="{repo}" class="btn-github nav-desktop" target="_blank" rel="noopener" aria-label="{github}">
                 {github_icon}
                 <span class="github-stars" data-chrome-stars>{star_label}</span>
             </a>
-            <a href="/stats/" class="nav-callers nav-desktop" data-chrome-callers{hidden} aria-label="{callers}"><span class="chrome-num" data-chrome-callers-num>{callers_num}</span></a>
-            {lang}
+            <a href="/stats/" class="nav-callers nav-desktop" data-chrome-callers{hidden} aria-label="{callers}">
+                <span class="chrome-num" data-chrome-callers-num>{callers_num}</span>
+            </a>
+            {language}
+            <a href="/download/" class="nav-download nav-desktop" data-chrome-download>
+                <span>{download}</span><span aria-hidden="true">→</span>
+            </a>
             <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
-                <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
             </button>
@@ -271,7 +317,7 @@ pub fn nav_html(labels: &NavLabels, counts: &Counts, lang: Option<&str>) -> Stri
         callers_num = callers_num,
         hidden = hidden,
         callers = labels.callers,
-        lang = lang,
+        language = language,
         github_icon = GITHUB_ICON,
     )
 }
@@ -296,34 +342,51 @@ pub fn footer_html(labels: &FooterLabels, counts: &Counts) -> String {
     format!(
         r##"<footer>
     <div class="container">
-        <div class="footer-ctas">
-            <a href="{repo}" class="footer-star-cta" target="_blank" data-chrome-star-cta data-filled="{filled}" data-chrome-star-count="{star_cta_template}">{star_cta}</a>
-            <a href="/stats/" class="footer-callers" data-chrome-callers{hidden}>{callers}</a>
-        </div>
-        <div class="footer-links">
-            <a href="https://docs.opencrabs.com" target="_blank">{docs}</a>
-            <a href="/download/">{download}</a>
-            <a href="{stories_href}" target="_blank" rel="noopener">{stories}</a>
-            <a href="{repo}">{github}</a>
-            <a href="{repo}/blob/main/CHANGELOG.md">{changelog}</a>
-            <a href="/stats/">{stats}</a>
-            <span class="footer-comm-wrap">
-                <a href="#" class="footer-comm-toggle" aria-haspopup="true" aria-expanded="false">{community}</a>
-                <span class="footer-comm-popover">
+        <div class="footer-main">
+            <div class="footer-identity">
+                <a href="/" class="footer-brand" aria-label="OpenCrabs home">
+                    <span class="footer-brand-mark"><img class="crab-icon" src="/public/opencrabs-logo.png" alt="" /></span>
+                    <span class="footer-wordmark">OpenCrabs</span>
+                </a>
+                <p class="footer-pitch">{pitch}</p>
+                <div class="footer-ctas">
+                    <a href="{repo}" class="footer-star-cta" target="_blank" rel="noopener" data-chrome-star-cta data-filled="{filled}" data-chrome-star-count="{star_cta_template}">{star_cta}</a>
+                    <a href="/stats/" class="footer-callers" data-chrome-callers{hidden}>{callers}</a>
+                </div>
+            </div>
+            <nav class="footer-columns" aria-label="Footer">
+                <div class="footer-column">
+                    <h3 class="footer-column-title">{column_product}</h3>
+                    <a href="/download/">{download}</a>
+                    <a href="{stories_href}" target="_blank" rel="noopener">{stories}</a>
+                    <a href="/stats/">{stats}</a>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-column-title">{column_resources}</h3>
+                    <a href="https://docs.opencrabs.com" target="_blank" rel="noopener">{docs}</a>
+                    <a href="{repo}">{github}</a>
+                    <a href="{repo}/blob/main/CHANGELOG.md">{changelog}</a>
+                    <a href="{repo}/blob/main/LICENSE">{license}</a>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-column-title">{community}</h3>
                     <a href="https://t.me/opencrabs" target="_blank" rel="noopener noreferrer">{telegram_icon}{telegram}</a>
                     <a href="https://discord.gg/dJwCRawb6h" target="_blank" rel="noopener noreferrer">{discord_icon}{discord}</a>
-                </span>
-            </span>
-            <a href="https://github.com/sponsors/adolfousier" target="_blank">{sponsor}</a>
-            <a href="https://buymeacoffee.com/opencrabs" target="_blank">{coffee}</a>
-            <a href="{repo}/blob/main/LICENSE">{license}</a>
+                    <a href="https://github.com/sponsors/adolfousier" target="_blank" rel="noopener noreferrer">{sponsor}</a>
+                    <a href="https://buymeacoffee.com/opencrabs" target="_blank" rel="noopener noreferrer">{coffee}</a>
+                </div>
+            </nav>
         </div>
-        <p class="footer-tagline">
-            {built_by}<a href="https://github.com/adolfousier">Adolfo Usier</a>{and_community}
-        </p>
+        <div class="footer-base">
+            <p class="footer-tagline">
+                {built_by}<a href="https://github.com/adolfousier">Adolfo Usier</a>{and_community}
+            </p>
+            <p class="footer-license"><a href="{repo}" target="_blank" rel="noopener">{repo_address}</a></p>
+        </div>
     </div>
 </footer>"##,
         repo = REPO,
+        repo_address = REPO_ADDRESS,
         star_cta = labels.star_cta,
         star_cta_template = labels.star_cta_template,
         filled = filled,
@@ -344,6 +407,9 @@ pub fn footer_html(labels: &FooterLabels, counts: &Counts) -> String {
         license = labels.license,
         built_by = labels.built_by,
         and_community = labels.and_community,
+        pitch = labels.pitch,
+        column_product = labels.column_product,
+        column_resources = labels.column_resources,
         telegram_icon = TELEGRAM_ICON,
         discord_icon = DISCORD_ICON,
     )
@@ -394,7 +460,7 @@ mod tests {
             "href=\"/download/\"",
             "data-chrome-download",
             "class=\"nav-row\"",
-            "class=\"nav-panel-only\"",
+            "nav-panel-only",
             "nav-desktop",
             "/#features",
             "/#integrations",
@@ -418,21 +484,112 @@ mod tests {
     }
 
     #[test]
+    fn nav_separates_sections_utilities_and_install() {
+        let picker = lang_switcher_compact(LANG_OPTIONS, "en");
+        let nav = nav_html(&NavLabels::english(), &Counts::default(), Some(&picker));
+        let links = nav
+            .split("<ul class=\"nav-links\" id=\"nav-links\">")
+            .nth(1)
+            .expect("section switcher")
+            .split("</ul>")
+            .next()
+            .expect("switcher end");
+        assert_eq!(links.matches("class=\"nav-row\"").count(), 3);
+        assert!(links.contains("data-chrome-section=\"features\""));
+        assert!(links.contains("data-chrome-section=\"integrations\""));
+        assert!(links.contains("https://docs.opencrabs.com"));
+        assert!(!links.contains("class=\"nav-download nav-desktop\""));
+        assert!(links.contains("class=\"nav-panel-download\""));
+        assert!(links.contains("class=\"nav-panel-label\">GitHub</span>"));
+        assert!(links.contains("class=\"nav-panel-label\">callers</span>"));
+
+        let actions = nav
+            .split("<div class=\"nav-actions\">")
+            .nth(1)
+            .expect("navigation actions");
+        assert!(actions.contains("class=\"nav-download nav-desktop\""));
+        assert!(actions.contains("class=\"nav-language\""));
+        assert!(actions.contains("class=\"nav-toggle\""));
+        assert_eq!(nav.matches("data-chrome-download").count(), 2);
+        assert_eq!(nav.matches("class=\"bar\"").count(), 2);
+    }
+
+    #[test]
     fn footer_carries_every_destination() {
         let footer = footer_html(&FooterLabels::english(), &Counts::default());
         for needle in [
             "footer-star-cta",
             "footer-callers",
+            "footer-brand",
+            "footer-brand-mark",
             "href=\"/stats/\"",
             "href=\"/download/\"",
             "https://docs.opencrabs.com",
             STORIES_URL,
             "https://github.com/sponsors/adolfousier",
             "https://buymeacoffee.com/opencrabs",
-            "footer-comm-popover",
+            "https://t.me/opencrabs",
+            "https://discord.gg/dJwCRawb6h",
         ] {
             assert!(footer.contains(needle), "footer is missing {needle}");
         }
+
+        // The base bar prints the short address and still links to the full
+        // URL. Printing the full one made the footer wider than a 320px phone.
+        assert!(REPO.ends_with(REPO_ADDRESS));
+        assert!(footer.contains(&format!(
+            "href=\"{REPO}\" target=\"_blank\" rel=\"noopener\">{REPO_ADDRESS}</a>"
+        )));
+    }
+
+    // The footer is three zones, not one centred pile: the identity and its
+    // asks on the left, three titled link columns on the right, and a base bar
+    // under both. Each zone is pinned here so a future edit cannot quietly
+    // collapse the footer back into a single stack of links.
+    #[test]
+    fn footer_is_three_zones_with_titled_columns() {
+        let footer = footer_html(&FooterLabels::english(), &Counts::default());
+
+        assert!(footer.contains("class=\"footer-main\""));
+        assert!(footer.contains("class=\"footer-identity\""));
+        assert!(footer.contains("class=\"footer-columns\""));
+        assert!(footer.contains("class=\"footer-base\""));
+
+        // The identity carries the pitch and the two asks.
+        let identity = footer
+            .split("<div class=\"footer-identity\">")
+            .nth(1)
+            .expect("identity zone")
+            .split("</div>")
+            .next()
+            .expect("identity end");
+        assert!(identity.contains("class=\"footer-pitch\""));
+        assert!(identity.contains("footer-star-cta"));
+        assert!(identity.contains("footer-callers"));
+        assert!(identity.contains("footer-brand-mark"));
+
+        // Three columns, each with a title.
+        assert_eq!(footer.matches("class=\"footer-column\"").count(), 3);
+        assert_eq!(footer.matches("class=\"footer-column-title\"").count(), 3);
+        assert!(footer.contains(">Product</h3>"));
+        assert!(footer.contains(">Resources</h3>"));
+        assert!(footer.contains(">Community</h3>"));
+
+        // The base bar closes the page with the credits and the repo.
+        let base = footer
+            .split("<div class=\"footer-base\">")
+            .nth(1)
+            .expect("base bar")
+            .split("</div>")
+            .next()
+            .expect("base end");
+        assert!(base.contains("footer-tagline"));
+        assert!(base.contains("footer-license"));
+
+        // The community dropdown is retired: Telegram and Discord are plain
+        // links in the Community column, where a visitor can see them.
+        assert!(!footer.contains("footer-comm-popover"));
+        assert!(!footer.contains("footer-comm-toggle"));
     }
 
     #[test]
