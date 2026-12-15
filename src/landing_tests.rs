@@ -213,6 +213,98 @@ fn install_command_and_ctas_stay_real() {
     );
 }
 
+// The command was one line that could not break, inside a box that scrolls
+// sideways. On a phone the box had 110 to 269px for a line of 293px in
+// the hero and 336px in the quick start, so "| bash" was hidden until the
+// visitor swiped, in every language, and the hero box was cut the same
+// way from 801 to 900. The command wraps now.
+// The "$" opens the command inside the code, so it stays on the first line.
+// Its line box is held to its own size, or its bigger font makes the first
+// line taller than the rest. The pipe and "bash" are one piece, so a line
+// never ends in a bare "|".
+#[test]
+fn install_command_wraps_inside_the_box() {
+    // No breakpoint may bring the one-line box back.
+    let mut rules = 0;
+    for (name, css) in [("style.css", BASE_CSS), ("sections.css", SECTION_CSS)] {
+        for (at, _) in css.match_indices(".install-command code {") {
+            rules += 1;
+            let code = rule(&css[at..], ".install-command code {");
+            for retired in [
+                "white-space: nowrap",
+                "overflow-x:",
+                "overflow-wrap: normal",
+            ] {
+                assert!(
+                    !code.contains(retired),
+                    "{name}: the command would stop wrapping again: {code}"
+                );
+            }
+        }
+    }
+    assert!(
+        rules >= 2,
+        "the code rule and its breakpoint overrides are gone"
+    );
+
+    let code = rule(BASE_CSS, ".install-command code {");
+    for wanted in [
+        "overflow-wrap: break-word;",
+        "white-space: normal;",
+        "padding: 14px 10px 14px 14px;",
+    ] {
+        assert!(
+            code.contains(wanted),
+            "the command's rule lost {wanted}: {code}"
+        );
+    }
+
+    let prompt = rule(BASE_CSS, ".install-prompt {");
+    assert!(
+        prompt.contains("line-height: 1;"),
+        "a prompt taller than its own font lifts the first line: {prompt}"
+    );
+    assert!(
+        prompt.contains("margin-right: 10px;"),
+        "the gap between the prompt and the command is gone: {prompt}"
+    );
+    for retired in ["flex:", "padding-left"] {
+        assert!(
+            !prompt.contains(retired),
+            "the prompt is no longer a box beside the command: {prompt}"
+        );
+    }
+    assert_eq!(
+        rule(BASE_CSS, ".install-tail {"),
+        ".install-tail { white-space: nowrap; "
+    );
+
+    let source = landing_source();
+    let install = between(
+        source,
+        "fn InstallCommand() -> impl IntoView {",
+        "#[component]\nfn Hero()",
+    );
+    assert!(
+        install.contains(
+            "<code><span class=\"install-prompt\" aria-hidden=\"true\">\"$\"</span>{INSTALL_HEAD}{\" \"}<span class=\"install-tail\">{INSTALL_TAIL}</span></code>"
+        ),
+        "the prompt has to open the command inside the code: {install}"
+    );
+    assert!(
+        install.contains("copy_inline(INSTALL_COMMAND);"),
+        "the button copies the whole command, prompt excluded: {install}"
+    );
+
+    // What the box shows is what the button copies.
+    let literal = |name: &str| between(source, &format!("const {name}: &str = \""), "\";\n");
+    assert_eq!(
+        format!("{} {}", literal("INSTALL_HEAD"), literal("INSTALL_TAIL")),
+        literal("INSTALL_COMMAND"),
+        "the box and the button must agree on the command"
+    );
+}
+
 #[test]
 fn landing_palette_uses_the_opencrabs_brand_pair() {
     for needle in [

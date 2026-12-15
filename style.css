@@ -202,6 +202,15 @@ p { text-wrap: pretty; }
 }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 
+/* The command wraps, it never scrolls sideways. On a phone the box had
+   110 to 269px for a line of 293px in the hero and 336px in the quick
+   start, so the end of it, "| bash" included, was hidden until the
+   visitor swiped. A URL has no spaces: it may break, but only where it
+   cannot stand on a line of its own. The "$" opens the command inside
+   the code, so it stays on the first line and the lines under it start
+   at the same inset. Its line box is held to its own size, or its bigger
+   font would make the first line taller than the rest. The pipe and
+   "bash" are one piece, so a line never ends in a bare "|". */
 .install-command {
     align-items: center;
     background: #161616;
@@ -214,10 +223,10 @@ p { text-wrap: pretty; }
 }
 .install-prompt {
     color: var(--cyan);
-    flex: 0 0 auto;
     font-family: var(--font-mono);
     font-size: 0.78rem;
-    padding-left: 14px;
+    line-height: 1;
+    margin-right: 10px;
 }
 .install-command code {
     color: #d0d0d0;
@@ -226,11 +235,11 @@ p { text-wrap: pretty; }
     font-size: 0.67rem;
     line-height: 1.5;
     min-width: 0;
-    overflow-x: auto;
-    padding: 14px 10px;
-    scrollbar-width: thin;
-    white-space: nowrap;
+    overflow-wrap: break-word;
+    padding: 14px 10px 14px 14px;
+    white-space: normal;
 }
+.install-tail { white-space: nowrap; }
 .install-copy {
     align-self: stretch;
     background: transparent;

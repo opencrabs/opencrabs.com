@@ -239,7 +239,12 @@ fn ChromeFooter(counts: Signal<chrome::Counts>) -> impl IntoView {
 
 // ── Product-led landing ─────────────────────────────────────────────────────
 
+// The Copy buttons hand out the whole command. The box shows it in two
+// pieces: the pipe and "bash" stay together, so a wrapped line never ends
+// in a bare "|".
 const INSTALL_COMMAND: &str = "curl -fsSL https://opencrabs.com/install.sh | bash";
+const INSTALL_HEAD: &str = "curl -fsSL https://opencrabs.com/install.sh";
+const INSTALL_TAIL: &str = "| bash";
 
 #[component]
 fn InstallCommand() -> impl IntoView {
@@ -248,8 +253,7 @@ fn InstallCommand() -> impl IntoView {
 
     view! {
         <div class="install-command">
-            <span class="install-prompt" aria-hidden="true">"$"</span>
-            <code>{INSTALL_COMMAND}</code>
+            <code><span class="install-prompt" aria-hidden="true">"$"</span>{INSTALL_HEAD}{" "}<span class="install-tail">{INSTALL_TAIL}</span></code>
             <button
                 type="button"
                 class="install-copy"
