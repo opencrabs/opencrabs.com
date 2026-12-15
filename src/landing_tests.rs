@@ -109,6 +109,32 @@ fn hero_kicker_logo_keeps_its_aspect_ratio() {
     );
 }
 
+// The hero is the first screen. With the headline on two lines its content
+// is 456px tall, so the section was 700px at every width from 1101px up: 65%
+// of a 1910x1077 window, and it reached the fold only at 175% zoom. The
+// section is at least one viewport tall, 1100px at most so a 1440p screen
+// still shows what comes next, and the copy is centered in it. vh is
+// declared first for browsers without svh.
+#[test]
+fn hero_fills_the_first_screen() {
+    let hero = rule(BASE_CSS, ".hero {");
+    assert!(
+        hero.contains("display: grid;"),
+        "the hero is a grid: {hero}"
+    );
+    assert!(
+        hero.contains("align-content: center;"),
+        "the copy sits in the middle of the first screen: {hero}"
+    );
+    assert!(
+        hero.contains(concat!(
+            "min-height: min(100vh, 1100px);\n",
+            "    min-height: min(100svh, 1100px);"
+        )),
+        "at least one small viewport tall, capped at 1100px: {hero}"
+    );
+}
+
 // Every page carries the same language picker. The static pages save the
 // choice and send the visitor to the landing, so the landing has to open in
 // it. The saved language has to be the context's initial locale: the context

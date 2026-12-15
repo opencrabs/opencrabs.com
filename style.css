@@ -127,7 +127,19 @@ p { text-wrap: pretty; }
 
 /* Hero */
 
+/* The hero is the first screen. With the headline on two lines its content
+   is 456px tall, so on a 1910x1077 window the section was 700px and filled
+   65% of it. The section is at least one viewport tall, the small viewport
+   that is always visible, and the copy sits in the middle of it. vh comes
+   first for browsers without svh. The 1100px cap keeps a 1440p screen from
+   getting a large empty band under the nav: the hero fills 76% and the next
+   section starts on the first screen. Where the content is taller than the
+   viewport, on a stacked phone layout, nothing changes. */
 .hero {
+    align-content: center;
+    display: grid;
+    min-height: min(100vh, 1100px);
+    min-height: min(100svh, 1100px);
     overflow: hidden;
     padding: 148px 0 96px;
     position: relative;
