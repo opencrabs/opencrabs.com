@@ -1075,6 +1075,33 @@ mod tests {
         }
     }
 
+    // /download/ pads the body on each side and centres its children, so the
+    // footer came out 20px in from the screen edge and its text sat 20px off
+    // the nav's column (48px against 28px at 1101px). It stretches back out
+    // through that padding. Width has to be auto: the shared rule's 100% is
+    // the padded width, and negative margins alone only re-centre it.
+    #[test]
+    fn download_footer_spans_the_full_width() {
+        let download = include_str!("root-files/download/index.html");
+        let body = rule(download, "body {");
+        assert!(
+            body.contains("--page-side: 20px;")
+                && body.contains("padding: 128px var(--page-side) 48px;"),
+            "the body pads both sides by one named value: {body}"
+        );
+        let footer = rule(download, "body > footer {");
+        for declaration in [
+            "align-self: stretch;",
+            "width: auto;",
+            "margin: 0 calc(-1 * var(--page-side));",
+        ] {
+            assert!(
+                footer.contains(declaration),
+                "the footer needs {declaration}: {footer}"
+            );
+        }
+    }
+
     // The socials live in the panel, not on the desktop bar: the owner retired
     // the Telegram and Discord icons from the row, so they must sit inside a
     // panel-only list item. The 380px patch block of the old design is gone
