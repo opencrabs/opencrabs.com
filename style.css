@@ -169,6 +169,18 @@ p { text-wrap: pretty; }
 }
 .hero h1 span { display: block; }
 .hero-title-accent { color: var(--accent); }
+/* pt-PT and es say more in the same two lines. "Já está a trabalhar." is
+   8.24em and "Ya está trabajando." 8.43em, against the 7.24em of "Already
+   at work." (Inter 800 in Chrome), so at the shared size the title stacked
+   four and three lines on a wide screen. This is the English clamp scaled
+   to the wider line, so both hold two lines wherever the hero is two
+   columns and stay under the English size. Below 800px the hero stacks and
+   the mobile sizes apply to every language. It keys on the locale that the
+   app writes to <html lang>. */
+@media (min-width: 801px) {
+    html[lang="pt-PT"] .hero h1,
+    html[lang="es"] .hero h1 { font-size: clamp(2.6rem, 4.05vw, 3.65rem); }
+}
 .hero-description {
     color: var(--text-secondary);
     font-size: 1.06rem;

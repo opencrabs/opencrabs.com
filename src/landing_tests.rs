@@ -234,47 +234,39 @@ fn responsive_rules_stack_every_two_column_story() {
     assert!(SECTION_CSS.contains("@media (prefers-reduced-motion: reduce)"));
 }
 
-// The headline is two spans and each has to hold on one line wherever the
-// hero is two columns. The wider one is the orange "Already at work.", 7.24em
-// in Inter 800 at the hero's letter spacing (measured in Chrome); the test
-// budgets 7.6em so a wider fallback font still holds the line. At the old
-// 4.9rem cap it needed 587px in a 458px column and the title stacked four
-// lines. The column and the size are computed from the rules, so a larger
-// clamp or a different split has to keep paying for the line it wraps.
-#[test]
-fn hero_headline_fits_the_copy_column() {
-    const WIDEST_LINE_EM: f32 = 7.6;
+// One headline size. The clamp is <rem>, <vw>, <rem>: read as bare numbers it
+// compares rem with pixels and every clamp fits, so each part carries its
+// unit. rem is read at the 16px the page pins on html.
+struct Headline {
+    min: f32,
+    vw: f32,
+    max: f32,
+}
 
-    fn number(css: &str, declaration: &str) -> f32 {
-        let at = css
-            .find(declaration)
-            .unwrap_or_else(|| panic!("no {declaration} in {css}"));
-        let digits: String = css[at + declaration.len()..]
-            .chars()
-            .take_while(|c| c.is_ascii_digit() || *c == '.')
-            .collect();
-        digits
-            .parse()
-            .unwrap_or_else(|_| panic!("unreadable {declaration} in {css}"))
+impl Headline {
+    fn at(&self, viewport: u32) -> f32 {
+        (viewport as f32 * self.vw / 100.0).clamp(self.min, self.max)
     }
+}
 
-    // rem is read at the 16px the page pins on html.
-    let root = number(rule(BASE_CSS, "html {"), "font-size: ");
-    assert!(rule(BASE_CSS, "html {").contains("font-size: 16px"));
-
-    let layout = rule(BASE_CSS, ".hero-layout {");
-    let columns: Vec<f32> = layout
-        .match_indices("minmax(0, ")
-        .map(|(at, _)| number(&layout[at..], "minmax(0, "))
+fn number(css: &str, declaration: &str) -> f32 {
+    let at = css
+        .find(declaration)
+        .unwrap_or_else(|| panic!("no {declaration} in {css}"));
+    let digits: String = css[at + declaration.len()..]
+        .chars()
+        .take_while(|c| c.is_ascii_digit() || *c == '.')
         .collect();
-    assert_eq!(columns.len(), 2, "the hero is two columns: {layout}");
-    let copy_share = columns[0] / (columns[0] + columns[1]);
-    let wide_gap = number(layout, "gap: ");
+    digits
+        .parse()
+        .unwrap_or_else(|_| panic!("unreadable {declaration} in {css}"))
+}
 
-    let h1 = rule(BASE_CSS, ".hero h1 {");
-    // The clamp is <rem>, <vw>, <rem>. Read as bare numbers it compares rem
-    // with pixels and every clamp fits, so each part carries its unit.
-    let parts: Vec<&str> = h1
+fn headline_size(rule_text: &str) -> Headline {
+    let html = rule(BASE_CSS, "html {");
+    assert!(html.contains("font-size: 16px"));
+    let root = number(html, "font-size: ");
+    let parts: Vec<&str> = rule_text
         .split("clamp(")
         .nth(1)
         .expect("the headline size is a clamp")
@@ -284,51 +276,139 @@ fn hero_headline_fits_the_copy_column() {
         .split(',')
         .map(str::trim)
         .collect();
-    assert_eq!(parts.len(), 3, "floor, viewport term and cap: {h1}");
+    assert_eq!(parts.len(), 3, "floor, viewport term and cap: {rule_text}");
     let sized = |part: &str, unit: &str| -> f32 {
         part.strip_suffix(unit)
             .and_then(|digits| digits.parse().ok())
-            .unwrap_or_else(|| panic!("{part} is not in {unit}: {h1}"))
+            .unwrap_or_else(|| panic!("{part} is not in {unit}: {rule_text}"))
     };
-    let [min, vw, max] = [
-        sized(parts[0], "rem") * root,
-        sized(parts[1], "vw"),
-        sized(parts[2], "rem") * root,
-    ];
+    Headline {
+        min: sized(parts[0], "rem") * root,
+        vw: sized(parts[1], "vw"),
+        max: sized(parts[2], "rem") * root,
+    }
+}
 
-    let container = rule(BASE_CSS, ".container {");
-    let cap = number(container, "max-width: ") as u32;
-    let side = number(container, "padding: 0 ");
+// The copy column of the hero at a viewport, from the grid and the container
+// rules. Above 800px the hero is two columns, and below 1000px the two sit
+// closer together. The 1000px block must not size the headline: every clamp
+// is at its floor at 1001px, so a larger size there would shrink the title
+// as the viewport grows.
+fn copy_column_at(viewport: u32) -> f32 {
+    let layout = rule(BASE_CSS, ".hero-layout {");
+    let columns: Vec<f32> = layout
+        .match_indices("minmax(0, ")
+        .map(|(at, _)| number(&layout[at..], "minmax(0, "))
+        .collect();
+    assert_eq!(columns.len(), 2, "the hero is two columns: {layout}");
+    let copy_share = columns[0] / (columns[0] + columns[1]);
 
-    // Above 800px the hero is two columns, and below 1000px the two sit
-    // closer together. The base clamp is already at its 48px floor at 1001px,
-    // so a larger size in the 1000px block would shrink the title as the
-    // viewport grows.
     let stacked = media_block(SECTION_CSS, 800);
     assert!(stacked.contains(".hero-layout { grid-template-columns: 1fr; }"));
     let closer = media_block(SECTION_CSS, 1000);
     assert!(
         !closer.contains(".hero h1"),
-        "the 1000px block sizes the headline: the base clamp is 48px at 1001px"
+        "the 1000px block sizes the headline: the clamps are at their floors at 1001px"
     );
-    let narrow_gap = number(&closer, ".hero-layout { gap: ");
 
+    let container = rule(BASE_CSS, ".container {");
+    let cap = number(container, "max-width: ") as u32;
+    let side = number(container, "padding: 0 ");
+    let page = viewport.min(cap) as f32 - 2.0 * side;
+    let gap = if viewport <= 1000 {
+        number(&closer, ".hero-layout { gap: ")
+    } else {
+        number(layout, "gap: ")
+    };
+    (page - gap) * copy_share
+}
+
+// The headline is two spans and each has to hold on one line wherever the
+// hero is two columns. The column and the size are computed from the rules,
+// so a larger clamp or a different split has to keep paying for the line it
+// wraps. The wider English line is the orange "Already at work.", 7.24em in
+// Inter 800 at the hero's letter spacing (measured in Chrome); 7.6em is
+// budgeted so a wider fallback font still holds the line. At the old 4.9rem
+// cap it needed 587px in a 458px column and the title stacked four lines.
+#[test]
+fn hero_headline_fits_the_copy_column() {
+    let size = headline_size(rule(BASE_CSS, ".hero h1 {"));
     for viewport in [801, 900, 1000, 1001, 1280, 1440, 1920, 2560] {
-        let page = viewport.min(cap) as f32 - 2.0 * side;
-        let gap = if viewport <= 1000 {
-            narrow_gap
-        } else {
-            wide_gap
-        };
-        let column = (page - gap) * copy_share;
-        let font = (viewport as f32 * vw / 100.0).clamp(min, max);
-        let line = font * WIDEST_LINE_EM;
+        let column = copy_column_at(viewport);
+        let line = size.at(viewport) * 7.6;
         assert!(
             column >= line,
             "at {viewport}px the copy column is {column:.0}px and the widest \
              headline line needs {line:.0}px"
         );
     }
+}
+
+// pt-PT and es say more in the same two lines: "Já está a trabalhar." is
+// 8.24em and "Ya está trabajando." 8.43em, so at the English size the title
+// stacked four and three lines from about 1320px up. They get the English
+// clamp scaled to their line, never larger than it, and each budget is its
+// measured width plus 5%. The rule keys on the locale, so the app has to
+// write it to <html lang>.
+#[test]
+fn pt_and_es_headline_hold_two_lines() {
+    const WIDEST_LINE_EM: [f32; 2] = [8.65, 8.85];
+    let selector = "html[lang=\"pt-PT\"] .hero h1,";
+    let at = BASE_CSS
+        .find(selector)
+        .expect("pt-PT has its own headline size");
+    let media = BASE_CSS[..at]
+        .rfind("@media")
+        .expect("the size sits in a media block");
+    assert!(
+        BASE_CSS[media..].starts_with("@media (min-width: 801px) {"),
+        "below 800px the hero stacks and every language takes the mobile sizes"
+    );
+    let block = rule(BASE_CSS, selector);
+    let selectors = block.split('{').next().expect("selectors");
+    assert!(
+        selectors.contains("html[lang=\"es\"] .hero h1"),
+        "es says as much as pt-PT: {block}"
+    );
+    assert_eq!(
+        selectors.matches("html[lang=").count(),
+        2,
+        "only the two long locales: {block}"
+    );
+
+    let size = headline_size(block);
+    let english = headline_size(rule(BASE_CSS, ".hero h1 {"));
+    assert!(
+        size.min < english.min && size.vw < english.vw && size.max < english.max,
+        "the long locales read smaller than English, never larger"
+    );
+    for viewport in [801, 900, 1000, 1001, 1101, 1280, 1440, 1920, 2560] {
+        let column = copy_column_at(viewport);
+        for em in WIDEST_LINE_EM {
+            let line = size.at(viewport) * em;
+            assert!(
+                column >= line,
+                "at {viewport}px the copy column is {column:.0}px and a {em}em \
+                 headline line needs {line:.0}px"
+            );
+        }
+    }
+
+    let source = landing_source();
+    let app = between(source, "fn App() -> impl IntoView {", "// ── Shared chrome");
+    assert!(
+        app.contains("sync_document_lang(i18n);"),
+        "the app has to mirror the locale onto <html lang> for the rule to match"
+    );
+    let sync = between(source, "fn set_document_lang", "fn stored_locale");
+    assert!(
+        sync.contains("set_attribute(\"lang\"") && sync.contains("Effect::new"),
+        "the locale is written once and again on every change: {sync}"
+    );
+    assert!(
+        include_str!("../index.html").contains("<html lang=\"en\" data-oc-i18n>"),
+        "the landing opens marked as English"
+    );
 }
 
 fn rule<'a>(css: &'a str, selector: &str) -> &'a str {

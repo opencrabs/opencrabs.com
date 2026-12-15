@@ -86,6 +86,7 @@ fn App() -> impl IntoView {
     provide_context(i18n);
 
     listen_for_language_changes(i18n);
+    sync_document_lang(i18n);
 
     let stars = LocalResource::new(fetch_star_count);
     let callers = LocalResource::new(fetch_caller_count);
@@ -125,6 +126,26 @@ fn locale_code(locale: Locale) -> &'static str {
         Locale::ru => "ru",
         Locale::id => "id",
     }
+}
+
+/// Writes the locale onto `<html lang>`. leptos_i18n only does that through
+/// its directive, which this app does not use, so the attribute stayed "en"
+/// under every language: screen readers got the wrong voice and no rule
+/// could key on the language. The pt-PT and es headline sizes do.
+fn set_document_lang(code: &str) {
+    let html = window()
+        .and_then(|win| win.document())
+        .and_then(|doc| doc.document_element());
+    if let Some(html) = html {
+        let _ = html.set_attribute("lang", code);
+    }
+}
+
+/// Keeps `<html lang>` on the context's locale: once before the first paint,
+/// and again on every change.
+fn sync_document_lang<S: leptos_i18n::Scope<Locale>>(i18n: leptos_i18n::I18nContext<Locale, S>) {
+    set_document_lang(locale_code(i18n.get_locale_untracked()));
+    Effect::new(move |_| set_document_lang(locale_code(i18n.get_locale())));
 }
 
 /// The language the visitor picked on any page of the site. The shared chrome
