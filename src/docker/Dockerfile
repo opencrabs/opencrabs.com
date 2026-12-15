@@ -1,9 +1,12 @@
-FROM rust:1.94-bookworm AS builder
+# Pinned to the toolchain a local build uses (rustc 1.100.0, trunk 0.21.14), so
+# the same commit is compiled by the same compiler on both sides. Bump both
+# here when the local toolchain moves.
+FROM rust:1.100.0-bookworm AS builder
 
 RUN rustup target add wasm32-unknown-unknown
 
 # Use pre-built binaries to avoid dependency hell
-RUN curl -fsSL https://github.com/trunk-rs/trunk/releases/download/v0.21.7/trunk-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C /usr/local/bin
+RUN curl -fsSL https://github.com/trunk-rs/trunk/releases/download/v0.21.14/trunk-x86_64-unknown-linux-gnu.tar.gz | tar -xz -C /usr/local/bin
 
 WORKDIR /app
 COPY Cargo.toml Cargo.lock ./
