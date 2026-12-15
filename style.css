@@ -161,7 +161,7 @@ p { text-wrap: pretty; }
     line-height: 1.5;
     margin-bottom: 28px;
 }
-.hero-kicker img { height: 32px; width: 32px; }
+.hero-kicker img { height: 32px; width: auto; }
 .hero h1 {
     font-size: clamp(3rem, 4.7vw, 4.25rem);
     letter-spacing: -0.058em;

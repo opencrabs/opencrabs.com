@@ -78,6 +78,37 @@ fn hero_is_product_led_with_real_actions() {
     }
 }
 
+// The kicker logo is a 397x235 PNG. A square 32px box squeezed it to 59% of
+// its width, so the crab in the hero was crushed next to the ones in the
+// header and the footer. The height is set and the width follows the image,
+// at every breakpoint.
+#[test]
+fn hero_kicker_logo_keeps_its_aspect_ratio() {
+    let mut logos = 0;
+    for (name, css) in [("style.css", BASE_CSS), ("sections.css", SECTION_CSS)] {
+        for (at, _) in css.match_indices(".hero-kicker img {") {
+            logos += 1;
+            let logo = rule(&css[at..], ".hero-kicker img {");
+            assert!(
+                logo.contains("width: auto"),
+                "{name}: the logo is pinned to a width: {logo}"
+            );
+        }
+    }
+    assert!(logos >= 2, "the kicker logo rule is gone");
+    assert!(rule(BASE_CSS, ".hero-kicker img {").contains("height: 32px"));
+
+    // In the mobile row the logo is a flex item: a flex-basis sets the width
+    // of a flex item, whatever `width` says.
+    let mobile = media_block(SECTION_CSS, 560);
+    let logo = rule(&mobile, ".hero-kicker img {");
+    assert!(logo.contains("height: 28px"), "{logo}");
+    assert!(
+        logo.contains("flex: 0 0 auto"),
+        "a flex-basis on the logo squeezes it: {logo}"
+    );
+}
+
 // Every page carries the same language picker. The static pages save the
 // choice and send the visitor to the landing, so the landing has to open in
 // it. The saved language has to be the context's initial locale: the context
