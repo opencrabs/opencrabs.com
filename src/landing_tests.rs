@@ -112,9 +112,10 @@ fn hero_kicker_logo_keeps_its_aspect_ratio() {
 // The hero is the first screen. With the headline on two lines its content
 // is 456px tall, so the section was 700px at every width from 1101px up: 65%
 // of a 1910x1077 window, and it reached the fold only at 175% zoom. The
-// section is at least one viewport tall, 1100px at most so a 1440p screen
-// still shows what comes next, and the copy is centered in it. vh is
-// declared first for browsers without svh.
+// section is at least one large viewport tall, the whole window, with no
+// cap: the small viewport stopped 132px short on a 1920x1077 window, and an
+// 1100px cap left the next section showing on a tall one. The copy is
+// centered in it. vh is declared first for browsers without lvh.
 #[test]
 fn hero_fills_the_first_screen() {
     let hero = rule(BASE_CSS, ".hero {");
@@ -127,11 +128,12 @@ fn hero_fills_the_first_screen() {
         "the copy sits in the middle of the first screen: {hero}"
     );
     assert!(
-        hero.contains(concat!(
-            "min-height: min(100vh, 1100px);\n",
-            "    min-height: min(100svh, 1100px);"
-        )),
-        "at least one small viewport tall, capped at 1100px: {hero}"
+        hero.contains(concat!("min-height: 100vh;\n", "    min-height: 100lvh;")),
+        "at least one large viewport tall: {hero}"
+    );
+    assert!(
+        !hero.contains("1100px"),
+        "no cap on the first screen: {hero}"
     );
 }
 

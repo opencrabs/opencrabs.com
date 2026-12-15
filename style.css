@@ -129,17 +129,18 @@ p { text-wrap: pretty; }
 
 /* The hero is the first screen. With the headline on two lines its content
    is 456px tall, so on a 1910x1077 window the section was 700px and filled
-   65% of it. The section is at least one viewport tall, the small viewport
-   that is always visible, and the copy sits in the middle of it. vh comes
-   first for browsers without svh. The 1100px cap keeps a 1440p screen from
-   getting a large empty band under the nav: the hero fills 76% and the next
-   section starts on the first screen. Where the content is taller than the
-   viewport, on a stacked phone layout, nothing changes. */
+   65% of it. The section is at least one viewport tall and the copy sits in
+   the middle of it. vh comes first for browsers without lvh. The height is
+   the large viewport, the whole window, with no cap. The small viewport
+   stopped 132px short on a 1920x1077 window at zoom 1 in a browser that
+   reports 944px for it. The old 1100px cap left up to 1560px of the next
+   section on a 2560x1330 window at 50% zoom. Where the content is taller
+   than the viewport, on a stacked phone layout, nothing changes. */
 .hero {
     align-content: center;
     display: grid;
-    min-height: min(100vh, 1100px);
-    min-height: min(100svh, 1100px);
+    min-height: 100vh;
+    min-height: 100lvh;
     overflow: hidden;
     padding: 148px 0 96px;
     position: relative;
