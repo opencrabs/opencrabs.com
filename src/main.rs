@@ -768,16 +768,57 @@ mod tests {
         assert!(CHROME_CSS.contains(".nav-download.active"));
     }
 
-    // Every page loads the same two files. A page that links its own copy of
-    // the chrome is exactly the drift this module exists to stop, so the link
-    // and the script are pinned on all four.
+    /// The version on the chrome URLs: ten hex digits of SHA-256 over
+    /// `chrome.css` then `chrome.js`, the digest `scripts/stamp_chrome.py`
+    /// writes onto every reference. Change one, change both.
+    fn chrome_version() -> String {
+        use sha2::{Digest, Sha256};
+        let digest = Sha256::digest([CHROME_CSS.as_bytes(), CHROME_JS.as_bytes()].concat());
+        let mut version = String::with_capacity(10);
+        for byte in digest.iter().take(5) {
+            version.push_str(&format!("{byte:02x}"));
+        }
+        version
+    }
+
+    // Every page loads the same two files, at the version their content is.
+    // A page that links its own copy of the chrome is exactly the drift this
+    // module exists to stop, so the link and the script are pinned on all
+    // five. The URLs are fixed, and the stamp is what makes them new: the
+    // revamp shipped without one, so a browser could render the new pages
+    // with the `chrome.css` it had cached from the old ones.
     #[test]
     fn every_page_loads_the_shared_chrome() {
-        let sheet = format!("href=\"{}\"", "/chrome.css");
-        let script = format!("src=\"{}\"", "/chrome.js");
-        for (name, page) in PAGES {
-            assert!(page.contains(&sheet), "{name}: does not load /chrome.css");
-            assert!(page.contains(&script), "{name}: does not load /chrome.js");
+        let version = chrome_version();
+        let sheet = format!("href=\"/chrome.css?v={version}\"");
+        let script = format!("src=\"/chrome.js?v={version}\"");
+        let mut pages: Vec<(&str, &str)> = PAGES.to_vec();
+        pages.push((
+            "prerelease",
+            include_str!("../scripts/upload-prerelease.sh"),
+        ));
+        for (name, page) in &pages {
+            let fix = "run: python3 scripts/stamp_chrome.py";
+            assert!(
+                page.contains(&sheet),
+                "{name}: does not load /chrome.css at {version}, {fix}"
+            );
+            assert!(
+                page.contains(&script),
+                "{name}: does not load /chrome.js at {version}, {fix}"
+            );
+        }
+        // The bare URL is the copy a browser cached before the stamp existed.
+        // No page may fall back to it.
+        for (name, page) in &pages {
+            assert!(
+                !page.contains("href=\"/chrome.css\""),
+                "{name}: loads /chrome.css without its version stamp"
+            );
+            assert!(
+                !page.contains("src=\"/chrome.js\""),
+                "{name}: loads /chrome.js without its version stamp"
+            );
         }
     }
 

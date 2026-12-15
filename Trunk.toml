@@ -9,4 +9,7 @@ port = 19283
 # `data-trunk rel="copy-file"` links in index.html, next to `src/public` and the
 # other static files. They are NOT hashed on purpose: the download page, the 404
 # page and the stats dashboard all load them from `/chrome.css` and `/chrome.js`,
-# so the URL has to be the same for every build.
+# so the URL has to be the same for every build. The path stays put and the query
+# carries the version: every reference is stamped with `?v=<hash>` by
+# `scripts/stamp_chrome.py`, so a new chrome never lands on a browser's cached
+# copy of the old one.

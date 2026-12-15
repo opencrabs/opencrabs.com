@@ -294,6 +294,7 @@ dependencies = [
  "leptos_i18n",
  "serde",
  "serde_json",
+ "sha2",
  "wasm-bindgen-futures",
  "web-sys",
 ]

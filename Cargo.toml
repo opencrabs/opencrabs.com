@@ -27,6 +27,11 @@ serde_json = "1"
 wasm-bindgen-futures = "0.4"
 web-sys = { version = "0.3", features = ["Navigator", "Clipboard", "HtmlElement", "Storage", "DomTokenList", "Element", "CustomEvent"] }
 
+[dev-dependencies]
+# The version on the chrome URLs is SHA-256 of chrome.css + chrome.js, the
+# same digest scripts/stamp_chrome.py writes onto every reference.
+sha2 = "0.10"
+
 [package.metadata.leptos-i18n]
 default = "en"
 locales = ["en", "pt-PT", "es", "fr", "ru", "id"]
