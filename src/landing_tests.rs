@@ -78,6 +78,36 @@ fn hero_is_product_led_with_real_actions() {
     }
 }
 
+// Every page carries the same language picker. The static pages save the
+// choice and send the visitor to the landing, so the landing has to open in
+// it. The saved language has to be the context's initial locale: the context
+// re-applies that value on the tick after mount, which replaced the locale the
+// boot code used to set with the browser language.
+#[test]
+fn landing_opens_in_the_saved_language() {
+    let source = landing_source();
+    let app = between(source, "fn App() -> impl IntoView {", "// ── Shared chrome");
+    assert!(
+        app.contains("stored_locale()") && app.contains("init_i18n_subcontext"),
+        "the landing must hand the saved language to the context as its initial locale"
+    );
+    assert!(
+        !app.contains("set_locale("),
+        "a language set while booting is replaced by the browser language one tick later"
+    );
+
+    // Both halves of the hand-off must agree on the key, or the choice saved
+    // on a static page is never read here.
+    assert!(
+        source.contains("get_item(\"oc-lang\")"),
+        "the landing must read the key the picker saves under"
+    );
+    assert!(
+        include_str!("../chrome/chrome.js").contains("localStorage.setItem(\"oc-lang\""),
+        "the picker must keep saving under the key the landing reads"
+    );
+}
+
 #[test]
 fn workflow_and_capabilities_show_the_actual_product() {
     let source = landing_source();

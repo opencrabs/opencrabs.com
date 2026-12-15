@@ -77,19 +77,15 @@ fn main() {
 
 #[component]
 fn App() -> impl IntoView {
-    crate::i18n::provide_i18n_context();
-    // Restore persisted language (set after provide; runs once at mount).
-    if let Some(i18n) = leptos::prelude::use_context::<leptos_i18n::I18nContext<Locale>>()
-        && let Some(storage) = window().and_then(|w| w.local_storage().ok().flatten())
-        && let Ok(Some(saved)) = storage.get_item("oc-lang")
-        && let Ok(loc) = saved.parse::<Locale>()
-    {
-        i18n.set_locale(loc);
-    }
+    // A language picked earlier, here or on a static page, is the one the
+    // landing opens in. It goes in as the context's initial locale: the
+    // context re-applies that value on the tick after mount, so a locale set
+    // here once the context exists would be replaced by the browser language.
+    let initial_locale = stored_locale().map(|locale| Signal::derive(move || locale));
+    let i18n = leptos_i18n::context::init_i18n_subcontext::<Locale>(initial_locale);
+    provide_context(i18n);
 
-    if let Some(i18n) = leptos::prelude::use_context::<leptos_i18n::I18nContext<Locale>>() {
-        listen_for_language_changes(i18n);
-    }
+    listen_for_language_changes(i18n);
 
     let stars = LocalResource::new(fetch_star_count);
     let callers = LocalResource::new(fetch_caller_count);
@@ -129,6 +125,14 @@ fn locale_code(locale: Locale) -> &'static str {
         Locale::ru => "ru",
         Locale::id => "id",
     }
+}
+
+/// The language the visitor picked on any page of the site. The shared chrome
+/// script saves it under `oc-lang`. The static pages have their copy in
+/// English only, so they send the visitor to the landing, which reads it here.
+fn stored_locale() -> Option<Locale> {
+    let storage = window().and_then(|w| w.local_storage().ok().flatten())?;
+    storage.get_item("oc-lang").ok().flatten()?.parse().ok()
 }
 
 /// The language picker lives in the shared script, which cannot reach into the
