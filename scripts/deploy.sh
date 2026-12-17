@@ -119,12 +119,13 @@ else
 fi
 
 # The docs ship inside the image as committed HTML, so anything caught here is a
-# page that would otherwise go live wrong. None of the three checks needs a
+# page that would otherwise go live wrong. None of these checks needs a
 # browser or an mdbook install: they read the tree and the committed book, which
 # is exactly what the image will serve.
 step "Docs typography and SEO"
 if [ "$DRY_RUN" = 1 ]; then
     echo "+ python3 docs/scripts/book_stamp.py --check"
+    echo "+ python3 docs/scripts/searchindex_alias.py --check"
     echo "+ python3 docs/scripts/dedash.py --check"
     echo "+ python3 docs/scripts/seo.py --check"
     echo "+ python3 scripts/stamp_sitemap.py --check"
@@ -132,6 +133,10 @@ if [ "$DRY_RUN" = 1 ]; then
 else
     python3 docs/scripts/book_stamp.py --check || {
         echo "deploy: the committed docs book is stale, run: bash docs/build-all.sh" >&2
+        exit 1
+    }
+    python3 docs/scripts/searchindex_alias.py --check || {
+        echo "deploy: the searchindex.json alias is stale, run: bash docs/build-all.sh" >&2
         exit 1
     }
     python3 docs/scripts/dedash.py --check || {
