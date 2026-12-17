@@ -68,6 +68,13 @@ else
     python3 scripts/og_previews.py
 fi
 
+# The search index ships at a content-hashed name that changes on every
+# rebuild, so agents cannot hardcode the URL. Write the same index as pure
+# JSON at a fixed name (book/searchindex.json) next to it; the --check gate
+# in deploy.sh fails when the alias drifts from the hashed file.
+echo "==> Writing the stable search index alias"
+python3 scripts/searchindex_alias.py
+
 echo "==> Verifying SEO metadata"
 python3 scripts/seo.py --check
 
