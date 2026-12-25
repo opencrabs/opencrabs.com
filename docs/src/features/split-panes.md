@@ -110,6 +110,10 @@ When a turn produces a deliverable report (audit, comparison, analysis), the rep
 ### Background Running Indicator (v0.3.78)
 The "running" indicator is now **cleared before delivering** the final response. Previously, the indicator could linger for a moment after the response appeared, creating a visual glitch.
 
+## Remote split panes (v0.7.0)
+
+In the desktop app a split pane can hold a paired crab's conversation (#3402). The remote split tree is keyed by the crab and keeps its own layout file, so a remote pane survives a restart beside the local ones. `Split |` and `Split _` open a remote pane through the remote panel's own code, and the local pane walk lays out and resizes it like any other pane (#3407). Paired panes are picked up and dropped through the local grip and drop target (#3416). The remote conversation draws its host's topic strip (#3408) and queues its composer while the far side works (#3365).
+
 ## Limits
 
 There is no hard limit on pane count -- you can run as many as your terminal fits. Each pane is a full session with its own token tracking and working directory.
