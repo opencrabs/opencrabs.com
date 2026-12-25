@@ -132,6 +132,12 @@ Each plan task can now run in a **freshly spawned isolated worker session**: the
 
 Acceptance criteria are **checked against the plan's toolchain** (#1133): a Rust task must satisfy cargo-shaped criteria, a Flutter task flutter-shaped ones, and a task whose criteria cannot be verified is marked instead of waved through. Plans also **verify with the project's own toolchain** rather than always cargo, and locate the project from the folder the session is working in. Checklist plans no longer write a design scaffold `.md` (#1145).
 
+## Per-plan gate choice (v0.7.0)
+
+A plan now records its gate choice at init (#3550). `run_gates: false` waives the mechanical command gate for that plan alone: an empty command list is a waiver, completion says why it ran nothing, and the task still records an Uncertain belief instead of a Verified one. Receipt binding keeps running because it spawns no build. The global gate under `ralph_loop.toml` is unchanged; the waiver is per plan, never a silent global off.
+
+The approval card grows a scope row (#3542), so the plan you approve names what it touches before you approve it. In Slack the same plan renders as a Block Kit card with approval buttons; see [Slack plan cards](../channels/slack.md#plan-cards-v070).
+
 ## Importing Pre-Defined Plans (v0.3.35)
 
 Plans can be loaded from JSON files for repeatable workflows:
