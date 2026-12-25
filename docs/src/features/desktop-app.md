@@ -15,7 +15,7 @@ Starting a second daemon is refused outright, and the error names the PID holdin
 | Surface | What it is for |
 |---|---|
 | Conversation | The transcript, with a turn folding and unfolding per `ctrl+o`, attachments rendering in place and code blocks keeping their own scroll |
-| Rail | Sessions, pinned first, with a find field and a filter for automation sessions |
+| Rail | Collapsible crab cards over a Recents list (v0.7.0), sessions pinned first, with a find field and a filter for automation sessions |
 | Topics | A tab row per conversation, placed top, left, bottom or right |
 | Split panes | Two or more conversations side by side, each with its own composer and transcript |
 | Projects | Project and session cards, with batch assignment over a selection |
@@ -33,6 +33,12 @@ When a voice note reaches the agent, the answer comes back aloud, spoken, for th
 ## Remote crabs
 
 From v0.6.2 the desktop app pairs with a crab on another machine and holds both. One switch swaps between this machine's crab and the paired one, and the swap rereads every store, so the conversations, topics and projects you see are the remote crab's. An open remote conversation follows its turn live, and when the remote crab reaches a tool that needs approval, a card above the composer names the tool and answers it. Pairing and scopes live in [A2A](./a2a.md).
+
+From v0.7.0 the paired crab is a first-class citizen of the window. Its conversation opens in its own split pane beside your local one (#3402), the rail menu offers the same actions as a local crab's and runs them on the host (#3376), and the composer is the same composer: a slash typed to a remote crab runs on that crab, where its answer lives (#3365, #3366). Settings, projects, skills, usage and Mission Control read the crab on screen behind `a2a:manage` (#3394, #3399, #3400). The rail itself becomes collapsible crab cards over a Recents list, and the fold is saved in the layout (#3338).
+
+## Notifications that open their session (v0.7.0)
+
+A macOS notification banner names the session it came from, and a click opens that session in the window. A failed-turn banner carries the same link, so the notification is a door instead of a dead end (#3427).
 
 ## Custom providers in the models picker
 
