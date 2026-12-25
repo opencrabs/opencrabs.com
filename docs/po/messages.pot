@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: OpenCrabs\n"
-"POT-Creation-Date: 2026-12-06T23:43:03Z\n"
+"POT-Creation-Date: 2026-12-25T00:06:08Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -79,35 +79,35 @@ msgid "Overview"
 msgstr ""
 
 #: src/SUMMARY.md:23 src/getting-started/configuration.md:135
-#: src/getting-started/troubleshooting.md:197 src/channels/overview.md:41
+#: src/getting-started/troubleshooting.md:213 src/channels/overview.md:41
 #: src/channels/overview.md:117 src/channels/telegram.md:1
 #: src/features/self-healing.md:165
 msgid "Telegram"
 msgstr ""
 
 #: src/SUMMARY.md:24 src/getting-started/configuration.md:162
-#: src/getting-started/troubleshooting.md:271 src/channels/overview.md:42
+#: src/getting-started/troubleshooting.md:287 src/channels/overview.md:42
 #: src/channels/overview.md:119 src/channels/discord.md:1
 #: src/features/self-healing.md:166
 msgid "Discord"
 msgstr ""
 
 #: src/SUMMARY.md:25 src/getting-started/configuration.md:183
-#: src/getting-started/troubleshooting.md:280 src/channels/overview.md:44
+#: src/getting-started/troubleshooting.md:296 src/channels/overview.md:44
 #: src/channels/overview.md:120 src/channels/slack.md:1
 #: src/features/self-healing.md:167
 msgid "Slack"
 msgstr ""
 
 #: src/SUMMARY.md:26 src/getting-started/configuration.md:206
-#: src/getting-started/troubleshooting.md:227 src/channels/overview.md:43
+#: src/getting-started/troubleshooting.md:243 src/channels/overview.md:43
 #: src/channels/overview.md:118 src/channels/whatsapp.md:1
 #: src/features/self-healing.md:168
 msgid "WhatsApp"
 msgstr ""
 
 #: src/SUMMARY.md:27 src/getting-started/configuration.md:221
-#: src/getting-started/troubleshooting.md:290 src/channels/overview.md:45
+#: src/getting-started/troubleshooting.md:306 src/channels/overview.md:45
 #: src/channels/overview.md:121 src/channels/trello.md:1
 #: src/features/self-healing.md:169
 msgid "Trello"
@@ -163,7 +163,7 @@ msgstr ""
 msgid "Dynamic Tools"
 msgstr ""
 
-#: src/SUMMARY.md:44 src/introduction.md:239 src/brain/tools.md:103
+#: src/SUMMARY.md:44 src/introduction.md:251 src/brain/tools.md:103
 #: src/features/browser.md:1
 msgid "Browser Automation"
 msgstr ""
@@ -364,12 +364,12 @@ msgstr ""
 msgid "Development"
 msgstr ""
 
-#: src/SUMMARY.md:93 src/getting-started/troubleshooting.md:484
+#: src/SUMMARY.md:93 src/getting-started/troubleshooting.md:500
 #: src/development/building.md:1
 msgid "Building from Source"
 msgstr ""
 
-#: src/SUMMARY.md:94 src/introduction.md:276 src/features/mission-control.md:71
+#: src/SUMMARY.md:94 src/introduction.md:288 src/features/mission-control.md:71
 #: src/features/mission-control.md:107 src/development/architecture.md:1
 msgid "Architecture"
 msgstr ""
@@ -382,7 +382,7 @@ msgstr ""
 msgid "Contributing"
 msgstr ""
 
-#: src/SUMMARY.md:97 src/features/a2a.md:205 src/development/security.md:1
+#: src/SUMMARY.md:97 src/features/a2a.md:210 src/development/security.md:1
 msgid "Security"
 msgstr ""
 
@@ -400,7 +400,7 @@ msgstr ""
 
 #: src/introduction.md:5
 msgid ""
-"**14,441 tests** across providers, tools, channels, TUI, self-healing, and "
+"**15,527 tests** across providers, tools, channels, TUI, self-healing, and "
 "browser automation."
 msgstr ""
 
@@ -1261,12 +1261,107 @@ msgstr ""
 
 #: src/introduction.md:140
 msgid ""
+"**A paired crab is a first-class citizen of the desktop (v0.7.0)**: a remote "
+"conversation opens in its own split pane, the rail menu and composer act on "
+"the host exactly as they do locally, and settings, projects, skills, usage "
+"and Mission Control read the crab on screen behind `a2a:manage` (#3402, "
+"#3376, #3365, #3394, #3399, #3400)"
+msgstr ""
+
+#: src/introduction.md:141
+msgid ""
+"**The rail becomes collapsible crab cards over a Recents list (v0.7.0)**: "
+"each crab a collapsible session card, a nested row keeps its facts and sheds "
+"its bulk, five doors open over Recents, and the nav fold is saved in the "
+"layout (#3338)"
+msgstr ""
+
+#: src/introduction.md:142
+msgid ""
+"**Usage rebuilt around a bounded dashboard (v0.7.0)**: curated desktop data, "
+"period navigation pinned above the ledger, chart colors from the active "
+"accent, a day's tokens and calls on hover, a graduated token meter and a "
+"themed cache price breakdown panel (#3435, #3498, #3499, #3502)"
+msgstr ""
+
+#: src/introduction.md:143
+msgid ""
+"**The Seeker searches the live docs (v0.7.0)**: the live mdBook search index "
+"is fetched and cached in the background, parsed and queried with the same "
+"engine the site uses, and full-text hits with section-level deep links merge "
+"into the docs tier (#3471)"
+msgstr ""
+
+#: src/introduction.md:144
+msgid ""
+"**Office files and hybrid-vision PDFs open in the reader (v0.7.0)**: pptx "
+"reads back through the shared Office text cores, and PDF pages route by "
+"`mode` (`hybrid` by default, `vision` or `text`), a drawing page read "
+"through the vision model and the text layer validated before it stands in "
+"(#3487)"
+msgstr ""
+
+#: src/introduction.md:145
+msgid ""
+"**Firecrawl and SerpApi join web search (v0.7.0)**: two more engines in the "
+"fan-out, and `keenable_search` takes an optional objective (#3191, #3192, "
+"#3425)"
+msgstr ""
+
+#: src/introduction.md:146
+msgid ""
+"**Slack plan cards with approval buttons (v0.7.0)**: a Block Kit renderer, "
+"`/execute`, `/discard` and `/show-plan` wired, cards tracked and refreshed "
+"on plan events, and a per-session completion queue with an atomic "
+"resume-turn guard (#3459)"
+msgstr ""
+
+#: src/introduction.md:147
+msgid ""
+"**Co-work pairing narrows to chosen sessions (v0.7.0)**: `connect "
+"--sessions` mints a narrowed code behind an `a2a:cowork` scope with a "
+"host-side session gate, the mint picker picks what the other crab sees, and "
+"a session picker on TUI and desktop offers select-all and topic folding "
+"(#3447)"
+msgstr ""
+
+#: src/introduction.md:148
+msgid ""
+"**macOS notification banners open their session (v0.7.0)**: a failed-turn "
+"banner names its session and a click opens it, with `opencrabs://` URLs "
+"registered on the Application builder (#3427)"
+msgstr ""
+
+#: src/introduction.md:149
+msgid ""
+"**The plan records its gate choice at init (v0.7.0)**: an empty command list "
+"waives commands per plan while keeping the receipts and saying why it ran "
+"nothing, and the approval card grows a scope row (#3550, #3542)"
+msgstr ""
+
+#: src/introduction.md:150
+msgid ""
+"**Connect any crab from the settings table (v0.7.0)**: typed and masked "
+"rows, the home crab's own name persisted and painted, paired rows read-only "
+"on the wire, a local connect editor on TUI, and both crab menus deep-link "
+"the settings modal"
+msgstr ""
+
+#: src/introduction.md:151
+msgid ""
+"**Auto commands probe and detach (v0.7.0)**: the manager reads a process's "
+"parent and tests descent, runs a command under a probe and detaches past the "
+"window, and the vocabulary gate retires (#3360)"
+msgstr ""
+
+#: src/introduction.md:152
+msgid ""
 "**One switch between your crab and a paired one (v0.6.2)**: the desktop app "
 "pairs with a crab on another machine, a swap rereads every store, and an "
 "open remote conversation follows its turn live (#3245, #3250)"
 msgstr ""
 
-#: src/introduction.md:141
+#: src/introduction.md:153
 msgid ""
 "**Remote tool approval with replay (v0.6.2)**: a remote turn that needs a "
 "tool approval publishes `approval_requested` on the session's event stream, "
@@ -1274,48 +1369,48 @@ msgid ""
 "approval survives a restart (#3249, #3251)"
 msgstr ""
 
-#: src/introduction.md:142
+#: src/introduction.md:154
 msgid ""
 "**Session writes over A2A behind `a2a:manage` (v0.6.2)**: `connect --scopes "
 "read,send,manage` mints it, `session/create` through `session/topics-merge` "
 "land on the remote crab, and the default scopes stay `read,send` (#3248)"
 msgstr ""
 
-#: src/introduction.md:143
+#: src/introduction.md:155
 msgid ""
 "**Custom providers in the models picker (v0.6.2)**: a dialog adds any "
 "OpenAI-compatible endpoint beside the built-in providers, no hand-editing of "
 "`config.toml` (#3294)"
 msgstr ""
 
-#: src/introduction.md:144
+#: src/introduction.md:156
 msgid ""
 "**Composer footer chips (v0.6.2)**: `/models` and `/cd` open from the footer "
 "on both front ends, and a split pane's status row carries the same chips "
 "(#3276, #3277, #3290)"
 msgstr ""
 
-#: src/introduction.md:145
+#: src/introduction.md:157
 msgid ""
 "**Kokoro-82M in the voice wizard (v0.6.2)**: download and preview run on a "
 "worker lane, voices nest under their provider with scroll paging, and a "
 "saved engine reloads as kokoro (#3057, #3244, #3261)"
 msgstr ""
 
-#: src/introduction.md:146
+#: src/introduction.md:158
 msgid ""
 "**Mermaid diagrams render in documents (v0.6.2)**: a fenced mermaid block "
 "paints as a diagram in the desktop app instead of staying raw text (#3266)"
 msgstr ""
 
-#: src/introduction.md:147
+#: src/introduction.md:159
 msgid ""
 "**Native desktop fixes on Linux (v0.6.2)**: X11 sessions get server "
 "decorations back and a vertically maximized window stays maximized after a "
 "restart (#3295, #3296)"
 msgstr ""
 
-#: src/introduction.md:148
+#: src/introduction.md:160
 msgid ""
 "**The macOS bundle asks for the microphone (v0.6.2)**: the desktop bundle "
 "declares `NSMicrophoneUsageDescription`, so recording gets a permission "
@@ -1324,7 +1419,7 @@ msgid ""
 "the trail (#3297, #3298, #3299)"
 msgstr ""
 
-#: src/introduction.md:149
+#: src/introduction.md:161
 msgid ""
 "**Voice messages in the window (v0.6.1)**: record from the composer "
 "microphone, hear it back with a seekable waveform, read the folded "
@@ -1332,14 +1427,14 @@ msgid ""
 "(#3044, #3092, #3054, #3111, #3096)"
 msgstr ""
 
-#: src/introduction.md:150
+#: src/introduction.md:162
 msgid ""
 "**The Seeker is liquid glass and a calculator (v0.6.1)**: the recording orb "
 "is a procedural glass renderer animated by the voice wave, and a typed sum "
 "is evaluated with the answer printed above every row (#3044, #3050, #3066)"
 msgstr ""
 
-#: src/introduction.md:151
+#: src/introduction.md:163
 msgid ""
 "**The instance rail connects crabs to crabs (v0.6.1)**: pair one window to "
 "another from the rail's mark, hand a crab across, and read the remote "
@@ -1348,213 +1443,213 @@ msgid ""
 "(#2873, #2874, #2875)"
 msgstr ""
 
-#: src/introduction.md:152
+#: src/introduction.md:164
 msgid ""
 "**A hint row under the composer (v0.6.1)**: the card rides on the composer "
 "and names the task, the follow-up offer becomes a card the arrows can walk, "
 "and a dismissed hint stays hidden for seven days (#2279, #3102, #3101, #3120)"
 msgstr ""
 
-#: src/introduction.md:153
+#: src/introduction.md:165
 msgid ""
 "**Background tasks are visible and stoppable (v0.6.1)**: `/tasks` lists them "
 "with their output on both frontends, and the strip opens into a list, a "
 "detail view and a cancel (#2940)"
 msgstr ""
 
-#: src/introduction.md:154
+#: src/introduction.md:166
 msgid ""
 "**`cmd/ctrl+1..9` jumps to the nth topic (v0.6.1)**: topics win over "
 "sessions, digit 0 opens the tenth (#3166)"
 msgstr ""
 
-#: src/introduction.md:155
+#: src/introduction.md:167
 msgid ""
 "**The window hot-reloads config.toml (v0.6.1)**: one reload pass serves both "
 "front ends, no restart (#3040)"
 msgstr ""
 
-#: src/introduction.md:157
+#: src/introduction.md:169
 msgid ""
 "**doctor --fix repair mode (v0.3.83)**: stuck cron rows, stale markers and "
 "broken permissions are repaired on the spot instead of only reported"
 msgstr ""
 
-#: src/introduction.md:158
+#: src/introduction.md:170
 msgid ""
 "**Per-path write locks (v0.3.83)**: concurrent writes to the same file "
 "serialize; the last writer no longer silently wins"
 msgstr ""
 
-#: src/introduction.md:159
+#: src/introduction.md:171
 msgid ""
 "**Sub-agent worktree isolation (v0.3.83)**: each child agent gets its own "
 "worktree and branch, so a fan-out cannot clobber the shared tree"
 msgstr ""
 
-#: src/introduction.md:160
+#: src/introduction.md:172
 msgid ""
 "**Type-aware acceptance criteria (v0.3.83)**: plan criteria are enforced "
 "against the toolchain the project actually uses (#1133)"
 msgstr ""
 
-#: src/introduction.md:161
+#: src/introduction.md:173
 msgid ""
 "**Project-aware plan verification (v0.3.83)**: plans verify with the "
 "project's own commands, not always cargo, and find the project from the "
 "session's folder"
 msgstr ""
 
-#: src/introduction.md:162
+#: src/introduction.md:174
 msgid ""
 "**/stop cancels immediately (v0.3.83)**: interrupts during provider "
 "handshake and retry backoffs (#1148)"
 msgstr ""
 
-#: src/introduction.md:163
+#: src/introduction.md:175
 msgid ""
 "**A2A session resume (v0.3.83)**: sessions resume by context id, the gateway "
 "is profile-addressed (#1159, #1161)"
 msgstr ""
 
-#: src/introduction.md:164
+#: src/introduction.md:176
 msgid ""
 "**DeepSeek thinking knobs (v0.3.83)**: DeepSeek gets the thinking parameters "
 "it actually reads, plus tool-call-only turn handling"
 msgstr ""
 
-#: src/introduction.md:165
+#: src/introduction.md:177
 msgid ""
 "**session_id log correlation (v0.3.82)**: every turn opens a tracing span "
 "carrying its session id, and cron jobs and the RSI engine get their own, so "
 "one grep reconstructs a whole turn out of a shared daily log"
 msgstr ""
 
-#: src/introduction.md:166
+#: src/introduction.md:178
 msgid ""
 "**Logger reliability (v0.3.82)**: the logger stops dropping events and stops "
 "writing to the TUI's terminal; a stalled write can no longer silence every "
 "other thread's logging"
 msgstr ""
 
-#: src/introduction.md:167
+#: src/introduction.md:179
 msgid ""
 "**User-owned brain files protected (v0.3.82)**: SOUL.md, USER.md and "
 "MEMORY.md are never merged into from upstream, and directives route to "
 "AGENTS.md, which is always loaded"
 msgstr ""
 
-#: src/introduction.md:168
+#: src/introduction.md:180
 msgid ""
 "**Config section unification (v0.3.82)**: the legacy `[gateway]` spelling is "
 "migrated on disk to `[a2a]`, so one name survives a reload round trip"
 msgstr ""
 
-#: src/introduction.md:169
+#: src/introduction.md:181
 msgid ""
 "**Chunk-hash caching (v0.3.82)**: memory skips re-embedding chunks whose "
 "content has not changed"
 msgstr ""
 
-#: src/introduction.md:170
+#: src/introduction.md:182
 msgid ""
 "**Pre-release binaries (v0.3.82)**: five platform targets plus SHA256SUMS, "
 "published as a rolling pre-release so contributors can test unreleased code "
 "without waiting for a tag. Run on demand, not on every push"
 msgstr ""
 
-#: src/introduction.md:171
+#: src/introduction.md:183
 msgid ""
 "**Rate-limit bail (v0.3.82)**: a long Telegram rate-limit window returns "
 "immediately instead of parking the send inline"
 msgstr ""
 
-#: src/introduction.md:172
+#: src/introduction.md:184
 msgid ""
 "**In-tree memory store (v0.3.81)**: the qmd dependency is dropped; SQLite "
 "FTS5 + vector search owned in-tree"
 msgstr ""
 
-#: src/introduction.md:173
+#: src/introduction.md:185
 msgid ""
 "**External index paths (v0.3.81)**: memory search reads indexes outside the "
 "profile directory, default-deny in shared sessions"
 msgstr ""
 
-#: src/introduction.md:174
+#: src/introduction.md:186
 msgid ""
 "**Mermaid as images on Telegram (v0.3.81)**: diagrams render as images while "
 "tables stay native formatting"
 msgstr ""
 
-#: src/introduction.md:175
+#: src/introduction.md:187
 msgid ""
 "**Qwen reasoning across turns (v0.3.81)**: preserve_thinking, family-gated "
 "thinking knobs, recommended effort tier by default, hosted Qwen reachable "
 "everywhere"
 msgstr ""
 
-#: src/introduction.md:176
+#: src/introduction.md:188
 msgid ""
 "**keys.toml key-loss fix (v0.3.81)**, provider API keys no longer dropped at "
 "runtime; poisoned keys self-heal"
 msgstr ""
 
-#: src/introduction.md:177
+#: src/introduction.md:189
 msgid ""
 "**Early loop detection (v0.3.81)**: repeating tool rounds caught before the "
 "provider rejects the turn"
 msgstr ""
 
-#: src/introduction.md:178
+#: src/introduction.md:190
 msgid ""
 "**RSI engine gate (v0.3.81)**: autonomous RSI off by default for headless "
 "daemons, opt in with `rsi_enabled`"
 msgstr ""
 
-#: src/introduction.md:179
+#: src/introduction.md:191
 msgid ""
 "**memory_search scope (v0.3.80)**: search daily logs (`memory`), brain files "
 "(`brain`), or both (`all`); brain files are indexed on write"
 msgstr ""
 
-#: src/introduction.md:180
+#: src/introduction.md:192
 msgid ""
 "**Chunked memory retrieval (v0.3.80)**: documents chunked before embedding "
 "so later chunks are searchable; recall ranked with BM25"
 msgstr ""
 
-#: src/introduction.md:181
+#: src/introduction.md:193
 msgid ""
 "**Slack-native rendering (v0.3.80)**: tables and headings arrive in Slack's "
 "own shape instead of raw markdown"
 msgstr ""
 
-#: src/introduction.md:182
+#: src/introduction.md:194
 msgid ""
 "**Owner-gated channel commands (v0.3.80)**: custom commands and skills are "
 "owner-only on the channel catch-all arm in groups"
 msgstr ""
 
-#: src/introduction.md:183
+#: src/introduction.md:195
 msgid ""
 "**RSI convergence gates (v0.3.80)**: self-improvement pauses on convergence, "
 "backs off on zero-improvement streaks, hashes findings by stable identity"
 msgstr ""
 
-#: src/introduction.md:184
+#: src/introduction.md:196
 msgid ""
 "**Loop guards (v0.3.80)**: announcement and near-match repetition guards on "
 "all tools; loop-detector kills reach the fallback chain"
 msgstr ""
 
-#: src/introduction.md:185
+#: src/introduction.md:197
 msgid ""
 "**Browser inventory mode (v0.3.80)**: bare `browser_find` enumerates every "
 "clickable element on the page"
 msgstr ""
 
-#: src/introduction.md:186
+#: src/introduction.md:198
 msgid ""
 "**Brain-file template updates (v0.3.80)**: AGENTS.md, BOOT.md, and SOUL.md "
 "templates changed; seeding never overwrites existing files, so diff against "
@@ -1562,291 +1657,291 @@ msgid ""
 "defaults"
 msgstr ""
 
-#: src/introduction.md:187
+#: src/introduction.md:199
 msgid ""
 "**System brain rebuild**: brain files rebuilt from disk when changed, no "
 "restart needed"
 msgstr ""
 
-#: src/introduction.md:188
+#: src/introduction.md:200
 msgid ""
 "**Proactive tool discovery**: searches for available tools before claiming "
 "inability"
 msgstr ""
 
-#: src/introduction.md:189
+#: src/introduction.md:201
 msgid ""
 "**Multilanguage prompt analyzer (v0.3.67)**: shared PromptAnalyzer with "
 "soft-nudge on TUI and Telegram, 6 language packs (EN/ES/FR/ID/PT/RU)"
 msgstr ""
 
-#: src/introduction.md:190
+#: src/introduction.md:202
 msgid ""
 "**Plan mode (v0.3.67-v0.3.68)**: design/checklist tracks, persistent plan "
 "card, `/plan <query>` command, agent self-approval when user grants autonomy"
 msgstr ""
 
-#: src/introduction.md:191
+#: src/introduction.md:203
 msgid ""
 "**Click-to-expand (v0.3.69)**: left-click a tool-call or reasoning block to "
 "expand just that block, complementing Ctrl+O"
 msgstr ""
 
-#: src/introduction.md:192
+#: src/introduction.md:204
 msgid ""
 "**Skills review_gate (v0.3.70)**: frontmatter declaration for high-stakes "
 "skills that require user approval before side effects"
 msgstr ""
 
-#: src/introduction.md:193
+#: src/introduction.md:205
 msgid ""
 "**JIT tool activation**: extended tools activated on-demand, no "
 "pre-registration needed"
 msgstr ""
 
-#: src/introduction.md:194
+#: src/introduction.md:206
 msgid ""
 "**Config auto-repair**: auto-repair broken config.toml, never poison "
 "last-good config"
 msgstr ""
 
-#: src/introduction.md:195
+#: src/introduction.md:207
 msgid ""
 "**Context budget management**: 65% soft / 90% hard compaction thresholds "
 "with LLM fallback"
 msgstr ""
 
-#: src/introduction.md:196
+#: src/introduction.md:208
 msgid ""
 "**Stuck stream detection**: 2048-byte rolling window catches repeating "
 "patterns"
 msgstr ""
 
-#: src/introduction.md:197
+#: src/introduction.md:209
 msgid "**Gaslighting defense**: strips tool-refusal preambles mid-turn"
 msgstr ""
 
-#: src/introduction.md:198
+#: src/introduction.md:210
 msgid ""
 "**Deliver build outcomes (v0.3.61)**: rebuild/evolve results reach whoever "
 "asked, across channels and TUI"
 msgstr ""
 
-#: src/introduction.md:200
+#: src/introduction.md:212
 msgid "Terminal UI"
 msgstr ""
 
-#: src/introduction.md:201
+#: src/introduction.md:213
 msgid ""
 "**Native markdown rendering**: emphasis, lists, links, and task items render "
 "directly in the terminal"
 msgstr ""
 
-#: src/introduction.md:202
+#: src/introduction.md:214
 msgid ""
 "**Real-time tok/s throughput meter**: live tokens-per-second during streaming"
 msgstr ""
 
-#: src/introduction.md:203
+#: src/introduction.md:215
 msgid ""
 "**Version display (v0.3.73)**: show the running version on the TUI header "
 "and in channel /help + /usage"
 msgstr ""
 
-#: src/introduction.md:204
+#: src/introduction.md:216
 msgid ""
 "**3-state reasoning expand (v0.3.74)**: click or Ctrl+O cycles a reasoning "
 "block collapsed → capped → full, so it never floods the view"
 msgstr ""
 
-#: src/introduction.md:205
+#: src/introduction.md:217
 msgid ""
 "**Per-turn headers (v0.3.75)**: every turn gets a one-line summary header, "
 "its working-out folds into it, and turns fold by default so the view stays "
 "clean"
 msgstr ""
 
-#: src/introduction.md:206
+#: src/introduction.md:218
 msgid ""
 "**Group tool calls (v0.3.61)**: consecutive tool calls collapse into one "
 "expandable block, keeping the TUI clean during multi-step operations"
 msgstr ""
 
-#: src/introduction.md:207
+#: src/introduction.md:219
 msgid ""
 "**Fold intermediate text (v0.3.61)**: intermediate processing text folds "
 "into the same in-place log as tool calls, so only the final answer stays "
 "visible"
 msgstr ""
 
-#: src/introduction.md:208
+#: src/introduction.md:220
 msgid "**Session search**: search filter + viewport scroll across all sessions"
 msgstr ""
 
-#: src/introduction.md:209
+#: src/introduction.md:221
 msgid "**Split panes**: tmux-style parallel sessions with layout persistence"
 msgstr ""
 
-#: src/introduction.md:210
+#: src/introduction.md:222
 msgid ""
 "**Clipboard image paste**: paste images from browser or any app directly "
 "into TUI"
 msgstr ""
 
-#: src/introduction.md:211
+#: src/introduction.md:223
 msgid "**Plan pinning**: active plan pinned at end of prompt each turn"
 msgstr ""
 
-#: src/introduction.md:212
+#: src/introduction.md:224
 msgid ""
 "**Agent-driven onboarding**: personalized first-time setup with guided flow"
 msgstr ""
 
-#: src/introduction.md:213
+#: src/introduction.md:225
 msgid ""
 "**`/goal` autonomous loop**: set a goal and the agent loops until an LLM "
 "judge says it's done, with pause/resume/status controls"
 msgstr ""
 
-#: src/introduction.md:214
+#: src/introduction.md:226
 msgid ""
 "**Self-goaling (v0.3.61)**: agent can set and drive its own multi-turn goals "
 "via `goal_manage` tool without user invoking `/goal`"
 msgstr ""
 
-#: src/introduction.md:216
+#: src/introduction.md:228
 msgid "Developer Experience"
 msgstr ""
 
-#: src/introduction.md:217
+#: src/introduction.md:229
 msgid ""
 "**50+ built-in tools**: file ops, bash, web search, code execution, browser "
 "automation, image gen, voice, PDF rendering"
 msgstr ""
 
-#: src/introduction.md:218
+#: src/introduction.md:230
 msgid ""
 "**Unified parallel web search (v0.3.73)**: web_search, exa_search, and "
 "brave_search fan out in parallel under a single web_search tool"
 msgstr ""
 
-#: src/introduction.md:219
+#: src/introduction.md:231
 msgid ""
 "**web_scrape**: native URL-to-markdown scraping with SSRF protection, "
 "sitemap crawling, JS-shell detection, and profile-aware export"
 msgstr ""
 
-#: src/introduction.md:220
+#: src/introduction.md:232
 msgid ""
 "**DDG captcha detection (v0.3.73)**: detect DuckDuckGo captcha via HTTP 202 "
 "+ structural form check"
 msgstr ""
 
-#: src/introduction.md:221
+#: src/introduction.md:233
 msgid ""
 "**Built-in /github skill**: full gh CLI control for issues, PRs, code "
 "reviews, repo management"
 msgstr ""
 
-#: src/introduction.md:222
+#: src/introduction.md:234
 msgid "**Proactive tool discovery**: agent finds tools before saying \"I can't\""
 msgstr ""
 
-#: src/introduction.md:223
+#: src/introduction.md:235
 msgid ""
 "**Skills system**: workflow templates with fuzzy-finding, auto-registered as "
 "slash commands"
 msgstr ""
 
-#: src/introduction.md:224
+#: src/introduction.md:236
 msgid "**Dynamic tools**: runtime-defined via TOML (HTTP + shell executors)"
 msgstr ""
 
-#: src/introduction.md:225
+#: src/introduction.md:237
 msgid ""
 "**Projects system**: dedicated sessions with per-project brain overlays, "
 "file archiving, and color badges"
 msgstr ""
 
-#: src/introduction.md:226
+#: src/introduction.md:238
 msgid ""
 "**Hashline editing**: hash-anchored file editing with batch support and "
 "collision detection"
 msgstr ""
 
-#: src/introduction.md:227
+#: src/introduction.md:239
 msgid ""
 "**Mission Control**: full-screen dashboard with RSI inbox, activity log, and "
 "cron schedule"
 msgstr ""
 
-#: src/introduction.md:228
+#: src/introduction.md:240
 msgid ""
 "**RTK auto-download**: bundled 4MB proxy for 53.5% token savings on 100+ "
 "commands"
 msgstr ""
 
-#: src/introduction.md:229
+#: src/introduction.md:241
 msgid ""
 "**Confidential file protection**: SSH keys, .env, credentials protected by "
 "default"
 msgstr ""
 
-#: src/introduction.md:230
+#: src/introduction.md:242
 msgid "**AGENTS always-loaded**: hard rules and governance enforced every turn"
 msgstr ""
 
-#: src/introduction.md:231 src/introduction.md:234
+#: src/introduction.md:243 src/introduction.md:246
 msgid ""
 "**Config-driven debug_logs (v0.3.71)**: toggle debug logs with hot-reload, "
 "no restart needed"
 msgstr ""
 
-#: src/introduction.md:232 src/introduction.md:233
+#: src/introduction.md:244 src/introduction.md:245
 msgid ""
 "**Secret redaction scope (v0.3.71)**: scope redaction to global/group/DM "
 "with `/redact` command"
 msgstr ""
 
-#: src/introduction.md:235
+#: src/introduction.md:247
 msgid "**Tmux watchdog (v0.3.71)**: pane-only kill, 30s warning, auto-reattach"
 msgstr ""
 
-#: src/introduction.md:236
+#: src/introduction.md:248
 msgid ""
 "**Plan-gate three-state (v0.3.71)**: GateDecision with bash going to "
 "approval in post-init Editing"
 msgstr ""
 
-#: src/introduction.md:237
+#: src/introduction.md:249
 msgid ""
 "**MCP-style ToolHints (v0.3.71)**: risk model for tool classification, "
 "drives plan gate"
 msgstr ""
 
-#: src/introduction.md:240
+#: src/introduction.md:252
 msgid ""
 "**Full CDP support**: navigate, click, type, screenshot, JS eval, find "
 "elements"
 msgstr ""
 
-#: src/introduction.md:241
+#: src/introduction.md:253
 msgid "**Headless or headed** mode with element-specific screenshots"
 msgstr ""
 
-#: src/introduction.md:242
+#: src/introduction.md:254
 msgid "**Cookie/session persistence** across browser sessions"
 msgstr ""
 
-#: src/introduction.md:243
+#: src/introduction.md:255
 msgid "**Per-session tab isolation**: no cross-session DOM stomping"
 msgstr ""
 
-#: src/introduction.md:245
+#: src/introduction.md:257
 msgid "Project Directive Discovery (v0.3.59)"
 msgstr ""
 
-#: src/introduction.md:247
+#: src/introduction.md:259
 msgid ""
 "OpenCrabs auto-discovers rule files that other AI coding tools drop in a "
 "repo. Point the agent at any repository (via `/cd`, a channel workspace, or "
@@ -1855,99 +1950,99 @@ msgid ""
 "cross-tool `AGENTS.md` standard. No config, no import step."
 msgstr ""
 
-#: src/introduction.md:249 src/getting-started/onboarding.md:152
+#: src/introduction.md:261 src/getting-started/onboarding.md:152
 #: src/features/themes.md:87
 msgid "Source"
 msgstr ""
 
-#: src/introduction.md:249
+#: src/introduction.md:261
 msgid "Files"
 msgstr ""
 
-#: src/introduction.md:251
+#: src/introduction.md:263
 msgid "Cross-tool standard"
 msgstr ""
 
-#: src/introduction.md:251 src/features/self-improvement.md:93
+#: src/introduction.md:263 src/features/self-improvement.md:93
 msgid "`AGENTS.md`"
 msgstr ""
 
-#: src/introduction.md:252
+#: src/introduction.md:264
 msgid "Claude Code"
 msgstr ""
 
-#: src/introduction.md:252
+#: src/introduction.md:264
 msgid ""
 "`CLAUDE.md`, `CLAUDE.local.md`, `.claude/CLAUDE.md`, `.claude/rules/**/*.md`"
 msgstr ""
 
-#: src/introduction.md:253
+#: src/introduction.md:265
 msgid "Cursor"
 msgstr ""
 
-#: src/introduction.md:253
+#: src/introduction.md:265
 msgid "`.cursorrules`, `.cursor/rules/**/*.mdc`"
 msgstr ""
 
-#: src/introduction.md:254
+#: src/introduction.md:266
 msgid "Windsurf"
 msgstr ""
 
-#: src/introduction.md:254
+#: src/introduction.md:266
 msgid "`.windsurfrules`"
 msgstr ""
 
-#: src/introduction.md:255
+#: src/introduction.md:267
 msgid "Cline"
 msgstr ""
 
-#: src/introduction.md:255
+#: src/introduction.md:267
 msgid "`.clinerules` (file or `.clinerules/**/*.{md,txt}`)"
 msgstr ""
 
-#: src/introduction.md:256
+#: src/introduction.md:268
 msgid "Gemini CLI"
 msgstr ""
 
-#: src/introduction.md:256
+#: src/introduction.md:268
 msgid "`GEMINI.md`"
 msgstr ""
 
-#: src/introduction.md:257 src/brain/providers.md:215
+#: src/introduction.md:269 src/brain/providers.md:215
 msgid "GitHub Copilot"
 msgstr ""
 
-#: src/introduction.md:257
+#: src/introduction.md:269
 msgid "`.github/copilot-instructions.md`"
 msgstr ""
 
-#: src/introduction.md:258
+#: src/introduction.md:270
 msgid "OpenCode"
 msgstr ""
 
-#: src/introduction.md:258
+#: src/introduction.md:270
 msgid "`.opencode/AGENTS.md`"
 msgstr ""
 
-#: src/introduction.md:260
+#: src/introduction.md:272
 msgid ""
 "The index rebuilds when you `/cd` into a new directory, so directive files "
 "are always current."
 msgstr ""
 
-#: src/introduction.md:262
+#: src/introduction.md:274
 msgid "Quick Start"
 msgstr ""
 
-#: src/introduction.md:265
+#: src/introduction.md:277
 msgid "# Install (Linux and macOS)\n"
 msgstr ""
 
-#: src/introduction.md:267
+#: src/introduction.md:279
 msgid "# Or via Cargo (requires Rust 1.94+)\n"
 msgstr ""
 
-#: src/introduction.md:272
+#: src/introduction.md:284
 msgid ""
 "The installer resolves the latest release, checks the download against the "
 "published `SHA256SUMS`, and leaves a callable `opencrabs` command. On macOS "
@@ -1957,67 +2052,67 @@ msgid ""
 "[Installation](getting-started/installation.md)."
 msgstr ""
 
-#: src/introduction.md:274
+#: src/introduction.md:286
 msgid ""
 "Auto-update enabled by default. Disable with `[agent] auto_update = false` "
 "in `~/.opencrabs/config.toml`."
 msgstr ""
 
-#: src/introduction.md:321
+#: src/introduction.md:333
 msgid "Next Steps"
 msgstr ""
 
-#: src/introduction.md:323
+#: src/introduction.md:335
 msgid "[Installation](getting-started/installation.md): Install and configure"
 msgstr ""
 
-#: src/introduction.md:324
+#: src/introduction.md:336
 msgid "[Configuration](getting-started/configuration.md): All config options"
 msgstr ""
 
-#: src/introduction.md:325
+#: src/introduction.md:337
 msgid "[Providers](brain/providers-overview.md): Connect your LLM backends"
 msgstr ""
 
-#: src/introduction.md:326
+#: src/introduction.md:338
 msgid "[Channels](channels/overview.md): Connect Telegram, Discord, etc."
 msgstr ""
 
-#: src/introduction.md:327
+#: src/introduction.md:339
 msgid "[Tools](brain/tools.md): Explore 50+ built-in capabilities"
 msgstr ""
 
-#: src/introduction.md:328
+#: src/introduction.md:340
 msgid "[Self-Healing](features/self-healing.md): Resilience features"
 msgstr ""
 
-#: src/introduction.md:329
+#: src/introduction.md:341
 msgid "[Multi-Agent](features/multi-agent.md): Orchestrate sub-agents and teams"
 msgstr ""
 
-#: src/introduction.md:331
+#: src/introduction.md:343
 msgid "Community & Support"
 msgstr ""
 
-#: src/introduction.md:333
+#: src/introduction.md:345
 msgid ""
 "[Telegram community](https://t.me/opencrabs): join the OpenCrabs group for "
 "questions, tips, and release chatter"
 msgstr ""
 
-#: src/introduction.md:334
+#: src/introduction.md:346
 msgid ""
 "[Sponsor on GitHub](https://github.com/sponsors/adolfousier): back the "
 "project and keep the crabs fed"
 msgstr ""
 
-#: src/introduction.md:335
+#: src/introduction.md:347
 msgid ""
 "[Buy Me a Coffee](https://buymeacoffee.com/opencrabs): one-time support if "
 "OpenCrabs saved you an afternoon"
 msgstr ""
 
-#: src/introduction.md:337
+#: src/introduction.md:349
 msgid ""
 "Found a bug or want a feature? Open an issue on "
 "[GitHub](https://github.com/opencrabs/opencrabs/issues)."
@@ -2142,7 +2237,7 @@ msgstr ""
 #: src/getting-started/installation.md:48
 #: src/getting-started/installation.md:122
 #: src/getting-started/cli-commands.md:48
-#: src/getting-started/troubleshooting.md:502 src/features/cron-jobs.md:39
+#: src/getting-started/troubleshooting.md:518 src/features/cron-jobs.md:39
 msgid "Flag"
 msgstr ""
 
@@ -2893,7 +2988,7 @@ msgid "Capability"
 msgstr ""
 
 #: src/getting-started/onboarding.md:20
-#: src/getting-started/troubleshooting.md:366 src/brain/providers.md:119
+#: src/getting-started/troubleshooting.md:382 src/brain/providers.md:119
 #: src/features/seeker.md:16 src/features/voice.md:22
 #: src/features/usage-dashboard.md:41 src/features/usage-dashboard.md:54
 msgid "Model"
@@ -3001,8 +3096,8 @@ msgstr ""
 #: src/channels/trello.md:73 src/brain/commands.md:28
 #: src/features/sessions.md:121 src/features/seeker.md:14
 #: src/features/message-actions.md:7 src/features/split-panes.md:7
-#: src/features/a2a.md:58 src/features/mission-control.md:62
-#: src/features/usage-dashboard.md:105
+#: src/features/a2a.md:59 src/features/mission-control.md:62
+#: src/features/usage-dashboard.md:109
 msgid "Action"
 msgstr ""
 
@@ -3723,8 +3818,8 @@ msgstr ""
 #: src/getting-started/configuration.md:388
 #: src/getting-started/cli-commands.md:13
 #: src/getting-started/cli-commands.md:48
-#: src/getting-started/troubleshooting.md:406
-#: src/getting-started/troubleshooting.md:502 src/brain/providers.md:517
+#: src/getting-started/troubleshooting.md:422
+#: src/getting-started/troubleshooting.md:518 src/brain/providers.md:517
 #: src/brain/images.md:153 src/channels/telegram.md:137
 #: src/channels/telegram.md:222 src/channels/discord.md:63
 #: src/channels/slack.md:66 src/channels/whatsapp.md:46
@@ -3735,7 +3830,7 @@ msgstr ""
 #: src/brain/tools.md:125 src/brain/tools.md:131 src/brain/memory.md:82
 #: src/features/dynamic-tools.md:26 src/features/browser.md:14
 #: src/features/cron-jobs.md:39 src/features/multi-agent.md:30
-#: src/features/a2a.md:21 src/features/a2a.md:31 src/features/a2a.md:58
+#: src/features/a2a.md:21 src/features/a2a.md:31 src/features/a2a.md:59
 #: src/features/voice.md:65 src/features/usage-dashboard.md:9
 #: src/features/usage-dashboard.md:28 src/features/usage-dashboard.md:39
 #: src/features/usage-dashboard.md:52 src/development/building.md:42
@@ -4127,7 +4222,7 @@ msgstr ""
 #: src/channels/slack.md:66 src/channels/whatsapp.md:46
 #: src/channels/trello.md:59 src/brain/memory.md:82
 #: src/features/dynamic-tools.md:57 src/features/cron-jobs.md:109
-#: src/features/a2a.md:125
+#: src/features/a2a.md:130
 msgid "Field"
 msgstr ""
 
@@ -4146,7 +4241,7 @@ msgstr ""
 #: src/getting-started/configuration.md:367
 #: src/getting-started/configuration.md:388
 #: src/getting-started/cli-commands.md:48
-#: src/getting-started/troubleshooting.md:502 src/brain/providers.md:517
+#: src/getting-started/troubleshooting.md:518 src/brain/providers.md:517
 #: src/channels/telegram.md:137 src/channels/discord.md:63
 #: src/channels/slack.md:66 src/channels/whatsapp.md:46
 #: src/channels/trello.md:59 src/brain/memory.md:82 src/features/a2a.md:21
@@ -6198,12 +6293,12 @@ msgid "Troubleshooting: daemon stays down"
 msgstr ""
 
 #: src/getting-started/cli-commands.md:225
-#: src/getting-started/troubleshooting.md:350
+#: src/getting-started/troubleshooting.md:366
 msgid "If `opencrabs service status` says stopped:"
 msgstr ""
 
 #: src/getting-started/cli-commands.md:227
-#: src/getting-started/troubleshooting.md:352
+#: src/getting-started/troubleshooting.md:368
 msgid ""
 "**Did you open the TUI?** Opening `opencrabs` deliberately shuts the daemon "
 "down so the interactive session can own the channels. The daemon stays down "
@@ -6211,7 +6306,7 @@ msgid ""
 msgstr ""
 
 #: src/getting-started/cli-commands.md:228
-#: src/getting-started/troubleshooting.md:353
+#: src/getting-started/troubleshooting.md:369
 msgid ""
 "**Old builds** may still have `Restart=on-failure` instead of "
 "`Restart=always`. Re-generate the unit with `opencrabs service install` "
@@ -6219,7 +6314,7 @@ msgid ""
 msgstr ""
 
 #: src/getting-started/cli-commands.md:229
-#: src/getting-started/troubleshooting.md:354
+#: src/getting-started/troubleshooting.md:370
 msgid ""
 "**Config, keys, commands, and tools hot-reload at runtime.** Editing "
 "`config.toml` or `keys.toml` never needs a daemon restart. If a change isn't "
@@ -6246,12 +6341,12 @@ msgstr ""
 #: src/getting-started/cli-commands.md:258 src/brain/providers.md:11
 #: src/channels/overview.md:19 src/features/mission-control.md:62
 #: src/features/themes.md:135 src/features/usage-dashboard.md:78
-#: src/features/usage-dashboard.md:105
+#: src/features/usage-dashboard.md:109
 msgid "Key"
 msgstr ""
 
 #: src/getting-started/cli-commands.md:260 src/features/mission-control.md:66
-#: src/features/usage-dashboard.md:108
+#: src/features/usage-dashboard.md:112
 msgid "`Enter`"
 msgstr ""
 
@@ -6261,7 +6356,7 @@ msgstr ""
 
 #: src/getting-started/cli-commands.md:261 src/brain/providers.md:16
 #: src/channels/overview.md:26 src/features/mission-control.md:69
-#: src/features/usage-dashboard.md:84 src/features/usage-dashboard.md:109
+#: src/features/usage-dashboard.md:84 src/features/usage-dashboard.md:113
 msgid "`Esc`"
 msgstr ""
 
@@ -6273,7 +6368,7 @@ msgstr ""
 msgid "`Ctrl+N`"
 msgstr ""
 
-#: src/getting-started/cli-commands.md:262 src/features/desktop-app.md:67
+#: src/getting-started/cli-commands.md:262 src/features/desktop-app.md:73
 #: src/features/seeker.md:21
 msgid "New session"
 msgstr ""
@@ -6327,7 +6422,7 @@ msgid "Close focused pane"
 msgstr ""
 
 #: src/getting-started/cli-commands.md:269 src/channels/overview.md:25
-#: src/features/split-panes.md:11 src/features/usage-dashboard.md:107
+#: src/features/split-panes.md:11 src/features/usage-dashboard.md:111
 msgid "`Tab`"
 msgstr ""
 
@@ -6411,347 +6506,382 @@ msgid ""
 msgstr ""
 
 #: src/getting-started/troubleshooting.md:25
-msgid "Binary Won't Start or Crashes"
+msgid "macOS: Voice Recording Captures Silence in the Desktop App"
 msgstr ""
 
 #: src/getting-started/troubleshooting.md:27
-msgid "Startup Errors"
+msgid ""
+"**Symptom:** the waveform stays flat while you talk, then the composer gets "
+"a short hallucinated phrase like \"Thank you.\" The device opens fine and "
+"the take has the right length, so recording looks like it worked. Any "
+"microphone behaves the same, AirPods included."
 msgstr ""
 
 #: src/getting-started/troubleshooting.md:29
-msgid "Run with debug logging to see what's failing:"
+msgid ""
+"**Cause:** the `.app` bundle ships without `NSMicrophoneUsageDescription` in "
+"its Info.plist, so macOS refuses microphone access without ever showing a "
+"prompt and hands the app a silent audio stream (#3297)."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:35
-msgid "Logs are written to `~/.opencrabs/logs/`."
+#: src/getting-started/troubleshooting.md:31
+msgid "**Fix:** quit the app, then start the binary straight from a terminal:"
+msgstr ""
+
+#: src/getting-started/troubleshooting.md:34
+msgid "\"/Applications/OpenCrabs Desktop.app/Contents/MacOS/opencrabs-gui\""
 msgstr ""
 
 #: src/getting-started/troubleshooting.md:37
+msgid ""
+"macOS attributes the microphone request to your terminal app instead of the "
+"bundle. Allow the terminal under **System Settings → Privacy & Security → "
+"Microphone** if prompted, then record as usual. The bundle fix itself is "
+"tracked in #3297."
+msgstr ""
+
+#: src/getting-started/troubleshooting.md:41
+msgid "Binary Won't Start or Crashes"
+msgstr ""
+
+#: src/getting-started/troubleshooting.md:43
+msgid "Startup Errors"
+msgstr ""
+
+#: src/getting-started/troubleshooting.md:45
+msgid "Run with debug logging to see what's failing:"
+msgstr ""
+
+#: src/getting-started/troubleshooting.md:51
+msgid "Logs are written to `~/.opencrabs/logs/`."
+msgstr ""
+
+#: src/getting-started/troubleshooting.md:53
 msgid "Download a Previous Version"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:39
+#: src/getting-started/troubleshooting.md:55
 msgid ""
 "If the latest release crashes on your machine, download a previous working "
 "version from [GitHub "
 "Releases](https://github.com/opencrabs/opencrabs/releases):"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:42
+#: src/getting-started/troubleshooting.md:58
 msgid "# List all releases\n"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:44
+#: src/getting-started/troubleshooting.md:60
 msgid "# Download a specific version\n"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:46
+#: src/getting-started/troubleshooting.md:62
 msgid "\"opencrabs-*$(uname -m)*$(uname -s | tr A-Z a-z)*\""
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:51
+#: src/getting-started/troubleshooting.md:67
 msgid "/evolve: Update & Rollback"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:53
+#: src/getting-started/troubleshooting.md:69
 msgid ""
 "`/evolve` downloads the latest release from GitHub and hot-swaps the binary. "
 "It has built-in safety checks:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:55
+#: src/getting-started/troubleshooting.md:71
 msgid "**Download**: Fetches the platform-specific binary from GitHub Releases"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:56
+#: src/getting-started/troubleshooting.md:72
 msgid ""
 "**Pre-swap health check**: Runs `opencrabs health-check` on the new binary "
 "(10s timeout). If it fails, the new binary is deleted and your current "
 "version stays untouched."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:57
+#: src/getting-started/troubleshooting.md:73
 msgid "**Backup**: Creates a backup at `<binary-path>.evolve_backup`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:58
+#: src/getting-started/troubleshooting.md:74
 msgid "**Atomic swap**: Replaces the current binary"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:59
+#: src/getting-started/troubleshooting.md:75
 msgid ""
 "**Post-swap health check**: Verifies the swapped binary works. If it fails, "
 "**auto-rolls back** to the backup."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:60
+#: src/getting-started/troubleshooting.md:76
 msgid "**Restart**: exec()-restarts into the new version"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:61
+#: src/getting-started/troubleshooting.md:77
 msgid ""
 "**Brain update prompt**: After restart, your crab announces the new version, "
 "diffs brain templates against your local files, and offers to update them"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:63
+#: src/getting-started/troubleshooting.md:79
 msgid "If /evolve Fails"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:65
+#: src/getting-started/troubleshooting.md:81
 msgid ""
 "The most common reason is the health check caught an issue, your current "
 "version stays safe. If something went wrong after the swap:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:68
+#: src/getting-started/troubleshooting.md:84
 msgid "# Restore the backup manually\n"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:73
+#: src/getting-started/troubleshooting.md:89
 msgid "Cargo Install Fallback"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:75
+#: src/getting-started/troubleshooting.md:91
 msgid ""
 "When `/evolve` uses `cargo install` (building from source), it tries the "
 "**stable** toolchain first. If that fails, it automatically falls back to "
 "`cargo +nightly`. The progress message shows which toolchain succeeded."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:77
+#: src/getting-started/troubleshooting.md:93
 msgid "Check-Only Mode"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:79
+#: src/getting-started/troubleshooting.md:95
 msgid "The agent can check for updates without installing:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:87
+#: src/getting-started/troubleshooting.md:103
 msgid "Bash Tool Safety"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:89
+#: src/getting-started/troubleshooting.md:105
 msgid ""
 "The bash tool includes a **hard command blocklist** that prevents "
 "catastrophic commands even if accidentally approved:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:91
+#: src/getting-started/troubleshooting.md:107
 msgid "`rm -rf /`, `sudo rm -rf .`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:92
+#: src/getting-started/troubleshooting.md:108
 msgid "`mkfs`, `dd` to `/dev/`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:93
+#: src/getting-started/troubleshooting.md:109
 msgid "Fork bombs"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:94
+#: src/getting-started/troubleshooting.md:110
 msgid "`/etc` overwrites, `/proc` writes"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:95
+#: src/getting-started/troubleshooting.md:111
 msgid "Sensitive file exfiltration"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:96
+#: src/getting-started/troubleshooting.md:112
 msgid "Crypto mining commands"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:98
+#: src/getting-started/troubleshooting.md:114
 msgid "These are blocked at the tool level: no configuration needed."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:102
+#: src/getting-started/troubleshooting.md:118
 msgid "Older CPUs (Pre-2011 / No AVX)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:104
+#: src/getting-started/troubleshooting.md:120
 msgid ""
 "Some features require AVX/AVX2 instructions. Since v0.2.67, OpenCrabs "
 "**detects CPU capabilities at runtime** and automatically hides unavailable "
 "options in the onboarding wizard."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:106
+#: src/getting-started/troubleshooting.md:122
 msgid "What's Affected"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:108 src/features/voice.md:185
+#: src/getting-started/troubleshooting.md:124 src/features/voice.md:185
 #: src/features/goal.md:58 src/development/building.md:42
 #: src/development/testing.md:397
 msgid "Feature"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:108 src/features/voice.md:185
+#: src/getting-started/troubleshooting.md:124 src/features/voice.md:185
 msgid "CPU Requirement"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:108
-#: src/getting-started/troubleshooting.md:445
+#: src/getting-started/troubleshooting.md:124
+#: src/getting-started/troubleshooting.md:461
 msgid "Fallback"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:110
+#: src/getting-started/troubleshooting.md:126
 msgid "Local embeddings (memory search)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:110 src/features/voice.md:190
+#: src/getting-started/troubleshooting.md:126 src/features/voice.md:190
 msgid "AVX (Sandy Bridge 2011+)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:110
+#: src/getting-started/troubleshooting.md:126
 msgid "FTS-only keyword search (still works)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:111
+#: src/getting-started/troubleshooting.md:127
 msgid "Local STT (rwhisper/candle)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:111 src/features/voice.md:187
+#: src/getting-started/troubleshooting.md:127 src/features/voice.md:187
 msgid "AVX2 (Haswell 2013+)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:111
+#: src/getting-started/troubleshooting.md:127
 msgid "API mode (Groq Whisper) or disabled"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:112 src/features/voice.md:188
+#: src/getting-started/troubleshooting.md:128 src/features/voice.md:188
 msgid "Local TTS (Piper)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:112
+#: src/getting-started/troubleshooting.md:128
 msgid "None: tested on 2007 iMac"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:112
+#: src/getting-started/troubleshooting.md:128
 msgid "Works on any x86/ARM CPU"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:113
+#: src/getting-started/troubleshooting.md:129
 msgid "Local TTS (Kokoro)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:113 src/features/voice.md:189
+#: src/getting-started/troubleshooting.md:129 src/features/voice.md:189
 msgid "ONNX Runtime (CPU)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:113
+#: src/getting-started/troubleshooting.md:129
 msgid "Python 3.10 to 3.13 with `venv`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:115
+#: src/getting-started/troubleshooting.md:131
 msgid "Symptoms"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:117
+#: src/getting-started/troubleshooting.md:133
 msgid "Local STT option doesn't appear in `/onboard:voice`: your CPU lacks AVX2"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:118
+#: src/getting-started/troubleshooting.md:134
 msgid ""
 "Local TTS (Piper) should always be available: no CPU restrictions, works on "
 "machines as old as 2007"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:119
+#: src/getting-started/troubleshooting.md:135
 msgid "Memory search falls back to text-only FTS silently"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:120
+#: src/getting-started/troubleshooting.md:136
 msgid "Crash with \"illegal instruction\" on very old CPUs"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:122
+#: src/getting-started/troubleshooting.md:138
 msgid "Fix: Build from Source with CPU Targeting"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:125
+#: src/getting-started/troubleshooting.md:141
 msgid "# For your specific CPU (best performance)\n"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:126
+#: src/getting-started/troubleshooting.md:142
 msgid "\"-C target-cpu=native\""
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:127
+#: src/getting-started/troubleshooting.md:143
 msgid "# For Sandy Bridge (AVX but no AVX2)\n"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:129
+#: src/getting-started/troubleshooting.md:145
 msgid "\"-C target-cpu=sandybridge\""
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:132
+#: src/getting-started/troubleshooting.md:148
 msgid "macOS with Apple Silicon"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:134
+#: src/getting-started/troubleshooting.md:150
 msgid ""
 "Local STT uses **Metal GPU acceleration** on macOS, no CPU flags needed. "
 "Works out of the box on M1/M2/M3/M4."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:138
+#: src/getting-started/troubleshooting.md:154
 msgid "Config Issues"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:140
+#: src/getting-started/troubleshooting.md:156
 msgid "Config Won't Load"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:142
+#: src/getting-started/troubleshooting.md:158
 msgid ""
 "If `config.toml` has a syntax error, OpenCrabs will fail to start. Restore "
 "from backup:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:145
+#: src/getting-started/troubleshooting.md:161
 msgid "# Check if a backup exists\n"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:147
+#: src/getting-started/troubleshooting.md:163
 msgid "# Restore it\n"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:152
+#: src/getting-started/troubleshooting.md:168
 msgid "Or reinitialize with defaults:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:158
+#: src/getting-started/troubleshooting.md:174
 msgid ""
 "**Warning:** `--force` overwrites your config. Back up `keys.toml` first, it "
 "contains your API keys."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:160
+#: src/getting-started/troubleshooting.md:176
 msgid "Manual Backup"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:162
+#: src/getting-started/troubleshooting.md:178
 msgid "Always keep a backup of your critical files:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:170
+#: src/getting-started/troubleshooting.md:186
 msgid "RSI Has Never Run"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:172
+#: src/getting-started/troubleshooting.md:188
 msgid ""
 "Mission Control shows `⚠ RSI has never run: N tool event(s) recorded and "
 "unprocessed` even though `rsi_enabled = true` is set."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:174
+#: src/getting-started/troubleshooting.md:190
 msgid ""
 "Most common cause: `self_improvement_provider` is misspelled. Its value is "
 "the **bare provider section name**, no `custom:` prefix, no model appended:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:176
+#: src/getting-started/troubleshooting.md:192
 msgid ""
 "```toml\n"
 "[providers.custom.glm-53-max]              # the name is \"glm-53-max\"\n"
@@ -6763,32 +6893,32 @@ msgid ""
 "```"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:184
+#: src/getting-started/troubleshooting.md:200
 msgid "Checklist:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:186
+#: src/getting-started/troubleshooting.md:202
 msgid ""
 "The provider value matches the config section name exactly "
 "(`[providers.custom.moonshotai]` → `\"moonshotai\"`)."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:187
+#: src/getting-started/troubleshooting.md:203
 msgid ""
 "No `custom:` / `custom.` / `custom/` prefix anywhere in a provider reference."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:188
+#: src/getting-started/troubleshooting.md:204
 msgid ""
 "The model is in its own key (`self_improvement_model`), never appended to "
 "the provider."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:189
+#: src/getting-started/troubleshooting.md:205
 msgid "Restart after fixing: Mission Control confirms cycles on the next run."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:191
+#: src/getting-started/troubleshooting.md:207
 msgid ""
 "Fixed at source in "
 "[opencrabs#1314](https://github.com/opencrabs/opencrabs/issues/1314): "
@@ -6796,91 +6926,91 @@ msgid ""
 "fail silently, which is exactly why the spelling matters."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:195
+#: src/getting-started/troubleshooting.md:211
 msgid "Channel Issues"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:199
+#: src/getting-started/troubleshooting.md:215
 msgid "**Bot not responding:**"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:200
+#: src/getting-started/troubleshooting.md:216
 msgid "Verify token from @BotFather is in `keys.toml`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:201
+#: src/getting-started/troubleshooting.md:217
 msgid "Check your numeric user ID is in `allowed_users`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:202
+#: src/getting-started/troubleshooting.md:218
 msgid "If `respond_to = \"mention\"`, you must @mention the bot in groups"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:204
+#: src/getting-started/troubleshooting.md:220
 msgid "**Regenerate bot token:**"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:205
+#: src/getting-started/troubleshooting.md:221
 msgid "Open @BotFather on Telegram"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:206
+#: src/getting-started/troubleshooting.md:222
 msgid "`/mybots` → select bot → API Token → Revoke"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:207
+#: src/getting-started/troubleshooting.md:223
 msgid "Copy new token to `keys.toml` under `[channels.telegram]`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:208
+#: src/getting-started/troubleshooting.md:224
 msgid "Restart OpenCrabs"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:210
+#: src/getting-started/troubleshooting.md:226
 msgid "**Re-setup from scratch:** Run `/onboard:channels` in the TUI."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:212
+#: src/getting-started/troubleshooting.md:228
 msgid "Telegram Won't Connect / Reconnect"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:214
+#: src/getting-started/troubleshooting.md:230
 msgid ""
 "If the Telegram bot stops responding or you need to re-link it, re-run the "
 "channels setup and re-confirm the token + your numeric user ID."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:216
+#: src/getting-started/troubleshooting.md:232
 msgid "**Fix:**"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:218
+#: src/getting-started/troubleshooting.md:234
 msgid ""
 "Run `/onboard:channels` (TUI: opens the wizard; on a channel: the agent "
 "walks you through it)."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:219
+#: src/getting-started/troubleshooting.md:235
 msgid ""
 "Paste your **bot token** again if it's missing (get it from "
 "[@BotFather](https://t.me/BotFather))."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:220
+#: src/getting-started/troubleshooting.md:236
 msgid "Paste your **numeric user ID** and hit Enter to confirm."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:221
+#: src/getting-started/troubleshooting.md:237
 msgid "If the bot sends you a message on Telegram, it worked."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:223
+#: src/getting-started/troubleshooting.md:239
 msgid ""
 "On a channel you can do it in one line: `/onboard:channels telegram "
 "<BOT_TOKEN> <YOUR_NUMERIC_ID>`."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:225
+#: src/getting-started/troubleshooting.md:241
 msgid ""
 "**Why you have to provide your numeric ID:** Telegram's Bot API exposes only "
 "the bot's identity from a token (via `getMe`), it has no way to reveal who "
@@ -6893,66 +7023,66 @@ msgid ""
 "[@userinfobot](https://t.me/userinfobot))."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:229
+#: src/getting-started/troubleshooting.md:245
 msgid "**QR code / session expired:**"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:231
+#: src/getting-started/troubleshooting.md:247
 msgid ""
 "WhatsApp sessions are stored at `~/.opencrabs/whatsapp/session.db`. To "
 "reconnect:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:234
+#: src/getting-started/troubleshooting.md:250
 msgid "# Delete the session file\n"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:236
+#: src/getting-started/troubleshooting.md:252
 msgid "# Re-pair via onboarding\n"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:241
+#: src/getting-started/troubleshooting.md:257
 msgid ""
 "Or press `R` on the WhatsApp onboarding screen to reset and get a fresh QR "
 "code."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:243
+#: src/getting-started/troubleshooting.md:259
 msgid "**Messages not received:**"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:244
+#: src/getting-started/troubleshooting.md:260
 msgid ""
 "Verify phone number is in `allowed_phones` using E.164 format: "
 "`\"+15551234567\"`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:245
+#: src/getting-started/troubleshooting.md:261
 msgid "Empty `allowed_phones = []` means accept from everyone"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:247
+#: src/getting-started/troubleshooting.md:263
 msgid "WhatsApp Won't Connect / Wrong Number Replying"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:249 src/channels/whatsapp.md:134
+#: src/getting-started/troubleshooting.md:265 src/channels/whatsapp.md:134
 msgid ""
 "Each OpenCrabs instance supports one WhatsApp account (one companion "
 "device). If you connected multiple numbers or the wrong number is replying, "
 "you need a full reset. The bot always uses the last number you connected."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:251 src/channels/whatsapp.md:136
+#: src/getting-started/troubleshooting.md:267 src/channels/whatsapp.md:136
 msgid ""
 "**Critical:** Always reset the connection before connecting a new number. "
 "OpenCrabs only keeps the last paired number."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:253 src/channels/whatsapp.md:138
+#: src/getting-started/troubleshooting.md:269 src/channels/whatsapp.md:138
 msgid "**Full reset steps:**"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:255 src/channels/whatsapp.md:140
+#: src/getting-started/troubleshooting.md:271 src/channels/whatsapp.md:140
 msgid ""
 "**Remove ALL linked devices from WhatsApp.** Open WhatsApp on your phone, go "
 "to **Settings > Linked Devices**, and remove every device in the list. Don't "
@@ -6961,225 +7091,225 @@ msgid ""
 "reliable fix is to clear them all and start fresh."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:256 src/channels/whatsapp.md:141
+#: src/getting-started/troubleshooting.md:272 src/channels/whatsapp.md:141
 msgid ""
 "**Reset the connection in OpenCrabs**: in the TUI or from a channel, go to "
 "`/onboard:channels` and press **R** to reset the WhatsApp connection. Wait "
 "for confirmation that the reset is complete."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:257 src/channels/whatsapp.md:142
+#: src/getting-started/troubleshooting.md:273 src/channels/whatsapp.md:142
 msgid ""
 "**Re-pair from scratch**: after the reset is confirmed, go to WhatsApp > "
 "**Settings > Linked Devices** > **Link a Device** and scan the new QR code "
 "shown by OpenCrabs."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:259 src/channels/whatsapp.md:144
+#: src/getting-started/troubleshooting.md:275 src/channels/whatsapp.md:144
 msgid ""
 "If the bot still shows the old number after resetting, make sure you "
 "completed step 1 (removing the device from WhatsApp) before step 2."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:261
+#: src/getting-started/troubleshooting.md:277
 msgid "**Common issues:**"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:263 src/channels/whatsapp.md:148
+#: src/getting-started/troubleshooting.md:279 src/channels/whatsapp.md:148
 msgid "Symptom"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:263 src/channels/whatsapp.md:148
+#: src/getting-started/troubleshooting.md:279 src/channels/whatsapp.md:148
 msgid "Cause"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:263 src/channels/whatsapp.md:148
+#: src/getting-started/troubleshooting.md:279 src/channels/whatsapp.md:148
 msgid "Fix"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:265 src/channels/whatsapp.md:150
+#: src/getting-started/troubleshooting.md:281 src/channels/whatsapp.md:150
 msgid "Old number still replying"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:265 src/channels/whatsapp.md:150
+#: src/getting-started/troubleshooting.md:281 src/channels/whatsapp.md:150
 msgid "A stale linked device is still paired"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:265 src/channels/whatsapp.md:150
+#: src/getting-started/troubleshooting.md:281 src/channels/whatsapp.md:150
 msgid ""
 "Remove **ALL** linked devices from WhatsApp > Settings > Linked Devices, "
 "then press **R** in `/onboard:channels` and re-pair"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:266 src/channels/whatsapp.md:151
+#: src/getting-started/troubleshooting.md:282 src/channels/whatsapp.md:151
 msgid "QR code doesn't appear"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:266 src/channels/whatsapp.md:151
+#: src/getting-started/troubleshooting.md:282 src/channels/whatsapp.md:151
 msgid "Agent is still connected (no restart triggered)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:266 src/channels/whatsapp.md:151
+#: src/getting-started/troubleshooting.md:282 src/channels/whatsapp.md:151
 msgid ""
 "Press **R** in `/onboard:channels` to force a restart, then wait for the new "
 "QR"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:267 src/channels/whatsapp.md:152
+#: src/getting-started/troubleshooting.md:283 src/channels/whatsapp.md:152
 msgid "Bot doesn't reply to anyone"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:267 src/channels/whatsapp.md:152
+#: src/getting-started/troubleshooting.md:283 src/channels/whatsapp.md:152
 msgid "`response_policy` is too restrictive"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:267 src/channels/whatsapp.md:152
+#: src/getting-started/troubleshooting.md:283 src/channels/whatsapp.md:152
 msgid ""
 "Set `response_policy = \"allowlist\"` and add phone numbers to "
 "`allowed_phones` in `config.toml`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:268 src/channels/whatsapp.md:153
+#: src/getting-started/troubleshooting.md:284 src/channels/whatsapp.md:153
 msgid "Bot replies to everyone"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:268 src/channels/whatsapp.md:153
+#: src/getting-started/troubleshooting.md:284 src/channels/whatsapp.md:153
 msgid "`response_policy` is `open`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:268 src/channels/whatsapp.md:153
+#: src/getting-started/troubleshooting.md:284 src/channels/whatsapp.md:153
 msgid ""
 "Set `response_policy = \"allowlist\"` or `\"owner_only\"` in `config.toml`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:269 src/channels/whatsapp.md:154
+#: src/getting-started/troubleshooting.md:285 src/channels/whatsapp.md:154
 msgid "Bot doesn't reply to self-chat"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:269 src/channels/whatsapp.md:154
+#: src/getting-started/troubleshooting.md:285 src/channels/whatsapp.md:154
 msgid "`allowed_phones` doesn't include the paired number"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:269
+#: src/getting-started/troubleshooting.md:285
 msgid ""
 "The paired number's self-chat is always allowed, regardless of "
 "`allowed_phones`. Check that `response_policy` isn't too restrictive"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:273
+#: src/getting-started/troubleshooting.md:289
 msgid "**Bot not receiving messages:**"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:274
+#: src/getting-started/troubleshooting.md:290
 msgid ""
 "Ensure **Message Content Intent** is enabled in Discord Developer Portal → "
 "Bot settings"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:275
+#: src/getting-started/troubleshooting.md:291
 msgid ""
 "Required intents: `gateway`, `guild_messages`, `direct_messages`, "
 "`message_content`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:276
+#: src/getting-started/troubleshooting.md:292
 msgid "Use the **bot token** (starts with `MTk...`), not the application ID"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:278
+#: src/getting-started/troubleshooting.md:294
 msgid "**Regenerate token:** Discord Developer Portal → Bot → Regenerate Token"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:282
+#: src/getting-started/troubleshooting.md:298
 msgid "**Both tokens required:**"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:283
+#: src/getting-started/troubleshooting.md:299
 msgid "**Bot token** (`xoxb-...`): For sending messages"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:284
+#: src/getting-started/troubleshooting.md:300
 msgid "**App token** (`xapp-...`): For Socket Mode (receiving events)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:286
+#: src/getting-started/troubleshooting.md:302
 msgid "Without the app token, the bot can send but not receive messages."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:288
+#: src/getting-started/troubleshooting.md:304
 msgid ""
 "**Socket Mode:** Must be enabled in app settings → Features → Socket Mode → "
 "ON"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:292
+#: src/getting-started/troubleshooting.md:308
 msgid "**Setup:**"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:293
+#: src/getting-started/troubleshooting.md:309
 msgid "Get API key: [trello.com/app-key](https://trello.com/app-key)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:294
+#: src/getting-started/troubleshooting.md:310
 msgid "Generate token from the same page"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:295
+#: src/getting-started/troubleshooting.md:311
 msgid "Add `board_ids` to config: the bot only monitors listed boards"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:296
+#: src/getting-started/troubleshooting.md:312
 msgid "Set `poll_interval_secs > 0` to enable polling (default 0 = disabled)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:298
+#: src/getting-started/troubleshooting.md:314
 msgid "General: Re-run Channel Setup"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:300
+#: src/getting-started/troubleshooting.md:316
 msgid "For any channel issues, re-run the onboarding wizard:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:306
+#: src/getting-started/troubleshooting.md:322
 msgid "Or type `/onboard:channels` in the TUI."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:310
+#: src/getting-started/troubleshooting.md:326
 msgid "Agent Hallucinating Tool Calls"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:312
+#: src/getting-started/troubleshooting.md:328
 msgid ""
 "If the agent starts sending tool call approvals that don't render in the UI "
 "(meaning it believes it executed actions that never actually ran) the "
 "session context has become corrupted."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:314
+#: src/getting-started/troubleshooting.md:330
 msgid "**Fix:** Start a new session."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:316
+#: src/getting-started/troubleshooting.md:332
 msgid "Press `/` and type `sessions` (or navigate to the Sessions panel)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:317
+#: src/getting-started/troubleshooting.md:333
 msgid "Press **N** to create a new session"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:318
+#: src/getting-started/troubleshooting.md:334
 msgid "Continue your work in the fresh session"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:320
+#: src/getting-started/troubleshooting.md:336
 msgid "This reliably resolves the issue. A fix is coming in a future release."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:324
+#: src/getting-started/troubleshooting.md:340
 msgid "Claude Code CLI Refuses to Run as Root (VPS, Docker)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:326
+#: src/getting-started/troubleshooting.md:342
 msgid ""
 "**Symptom:** the `claude_cli` provider is enabled and `claude` is "
 "authenticated, but every request fails as soon as it spawns. In the log the "
@@ -7188,7 +7318,7 @@ msgid ""
 "nobody can answer."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:328
+#: src/getting-started/troubleshooting.md:344
 msgid ""
 "**Cause:** OpenCrabs runs the CLI headless with "
 "`--dangerously-skip-permissions` (it owns tool execution itself, so the CLI "
@@ -7198,42 +7328,42 @@ msgid ""
 "container where OpenCrabs runs as root hits both."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:330
+#: src/getting-started/troubleshooting.md:346
 msgid ""
 "**Fix:** put the acknowledgement and the sandbox marker in the CLI's own "
 "settings file, `~/.claude/settings.json` for the user OpenCrabs runs as "
 "(`/root/.claude/settings.json` on a root box):"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:334
+#: src/getting-started/troubleshooting.md:350
 msgid "\"permissions\""
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:334
+#: src/getting-started/troubleshooting.md:350
 msgid "\"defaultMode\""
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:334
+#: src/getting-started/troubleshooting.md:350
 msgid "\"bypassPermissions\""
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:335
+#: src/getting-started/troubleshooting.md:351
 msgid "\"skipDangerousModePermissionPrompt\""
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:336
+#: src/getting-started/troubleshooting.md:352
 msgid "\"env\""
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:336
+#: src/getting-started/troubleshooting.md:352
 msgid "\"IS_SANDBOX\""
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:336
+#: src/getting-started/troubleshooting.md:352
 msgid "\"1\""
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:340
+#: src/getting-started/troubleshooting.md:356
 msgid ""
 "Merge these keys into the file if it already exists (keep `model`, `theme`, "
 "and the rest). The CLI reads `settings.json` on every invocation, so no "
@@ -7241,11 +7371,11 @@ msgid ""
 "user:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:343
+#: src/getting-started/troubleshooting.md:359
 msgid "\"say OK\""
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:346
+#: src/getting-started/troubleshooting.md:362
 msgid ""
 "`IS_SANDBOX=1` only tells Claude Code that the root check may be skipped. It "
 "does not sandbox anything, so keep the box firewalled the way you would for "
@@ -7253,150 +7383,150 @@ msgid ""
 "this is required."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:348
+#: src/getting-started/troubleshooting.md:364
 msgid "Daemon Stays Down"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:356
+#: src/getting-started/troubleshooting.md:372
 msgid ""
 "For full daemon/service documentation, see [CLI Commands: Daemon Mode vs "
 "TUI](../getting-started/cli-commands#daemon-mode-vs-tui)."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:360
+#: src/getting-started/troubleshooting.md:376
 msgid "Local STT (Speech-to-Text)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:362
+#: src/getting-started/troubleshooting.md:378
 msgid ""
 "Since v0.2.67, local STT uses **rwhisper** (candle, pure Rust) instead of "
 "whisper-rs/ggml. On macOS, it uses **Metal GPU acceleration** automatically."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:364 src/brain/providers-overview.md:5
+#: src/getting-started/troubleshooting.md:380 src/brain/providers-overview.md:5
 msgid "Models"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:366
-#: src/getting-started/troubleshooting.md:406 src/features/voice.md:22
+#: src/getting-started/troubleshooting.md:382
+#: src/getting-started/troubleshooting.md:422 src/features/voice.md:22
 msgid "Size"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:366 src/features/voice.md:22
+#: src/getting-started/troubleshooting.md:382 src/features/voice.md:22
 msgid "Quality"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:368
+#: src/getting-started/troubleshooting.md:384
 msgid "`quantized-tiny`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:368
+#: src/getting-started/troubleshooting.md:384
 msgid "~42 MB"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:368 src/features/voice.md:24
+#: src/getting-started/troubleshooting.md:384 src/features/voice.md:24
 msgid "Good for short messages"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:369
+#: src/getting-started/troubleshooting.md:385
 msgid "`base-en`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:369 src/features/voice.md:25
+#: src/getting-started/troubleshooting.md:385 src/features/voice.md:25
 msgid "~142 MB"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:369
+#: src/getting-started/troubleshooting.md:385
 msgid "Better accuracy (English)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:370
+#: src/getting-started/troubleshooting.md:386
 msgid "`small-en`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:370 src/features/voice.md:26
+#: src/getting-started/troubleshooting.md:386 src/features/voice.md:26
 msgid "~466 MB"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:370 src/features/voice.md:26
+#: src/getting-started/troubleshooting.md:386 src/features/voice.md:26
 msgid "High accuracy"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:371
+#: src/getting-started/troubleshooting.md:387
 msgid "`medium-en`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:371 src/features/voice.md:27
+#: src/getting-started/troubleshooting.md:387 src/features/voice.md:27
 msgid "~1.5 GB"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:371 src/features/voice.md:27
+#: src/getting-started/troubleshooting.md:387 src/features/voice.md:27
 msgid "Best accuracy"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:373
+#: src/getting-started/troubleshooting.md:389
 msgid "Models download automatically from HuggingFace on first use."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:375
-#: src/getting-started/troubleshooting.md:415
+#: src/getting-started/troubleshooting.md:391
+#: src/getting-started/troubleshooting.md:431
 msgid "Common Issues"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:377
+#: src/getting-started/troubleshooting.md:393
 msgid ""
 "**Local STT option not showing in wizard:** Your CPU lacks AVX2. Use API "
 "mode (Groq Whisper) instead, or build from source with `RUSTFLAGS=\"-C "
 "target-cpu=native\"`."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:379
+#: src/getting-started/troubleshooting.md:395
 msgid ""
 "**\"No audio samples decoded\":** Audio file is corrupt or unsupported "
 "format. Supported: OGG/Opus, WAV."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:381
+#: src/getting-started/troubleshooting.md:397
 msgid ""
 "**Transcription hangs:** Times out after 300 seconds. Try a smaller model "
 "(`quantized-tiny`)."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:383
+#: src/getting-started/troubleshooting.md:399
 msgid ""
 "**Model download fails:** Check network connection. Models are fetched from "
 "HuggingFace."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:385
+#: src/getting-started/troubleshooting.md:401
 msgid ""
 "**Audio too short:** Messages under 1 second are automatically padded to "
 "prevent tensor errors."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:387
-#: src/getting-started/troubleshooting.md:432
+#: src/getting-started/troubleshooting.md:403
+#: src/getting-started/troubleshooting.md:448
 msgid "Disabling"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:396
+#: src/getting-started/troubleshooting.md:412
 msgid "Local TTS (Text-to-Speech)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:398 src/features/browser.md:5
+#: src/getting-started/troubleshooting.md:414 src/features/browser.md:5
 msgid "Requirements"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:400
+#: src/getting-started/troubleshooting.md:416
 msgid "**Python 3** must be installed and in PATH"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:401
+#: src/getting-started/troubleshooting.md:417
 msgid ""
 "Piper installs automatically in a venv at `~/.opencrabs/models/piper/venv/`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:402
+#: src/getting-started/troubleshooting.md:418
 msgid ""
 "Kokoro installs its own separate venv via `kokoro-onnx` + `soundfile` "
 "(Python 3.10 to 3.13). No system `espeak-ng` is needed: the "
@@ -7405,103 +7535,103 @@ msgid ""
 "to `~/.opencrabs/models/kokoro/`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:404 src/features/voice.md:52
+#: src/getting-started/troubleshooting.md:420 src/features/voice.md:52
 #: src/features/voice.md:78
 msgid "Voices"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:406 src/features/voice.md:65
+#: src/getting-started/troubleshooting.md:422 src/features/voice.md:65
 msgid "Voice"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:408 src/features/voice.md:67
+#: src/getting-started/troubleshooting.md:424 src/features/voice.md:67
 msgid "`ryan`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:408 src/features/voice.md:67
+#: src/getting-started/troubleshooting.md:424 src/features/voice.md:67
 msgid "US Male (default)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:408
-#: src/getting-started/troubleshooting.md:409
-#: src/getting-started/troubleshooting.md:410
-#: src/getting-started/troubleshooting.md:411
-#: src/getting-started/troubleshooting.md:412
-#: src/getting-started/troubleshooting.md:413
+#: src/getting-started/troubleshooting.md:424
+#: src/getting-started/troubleshooting.md:425
+#: src/getting-started/troubleshooting.md:426
+#: src/getting-started/troubleshooting.md:427
+#: src/getting-started/troubleshooting.md:428
+#: src/getting-started/troubleshooting.md:429
 msgid "~200-400 MB"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:409 src/features/voice.md:68
+#: src/getting-started/troubleshooting.md:425 src/features/voice.md:68
 msgid "`amy`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:409
-#: src/getting-started/troubleshooting.md:410
-#: src/getting-started/troubleshooting.md:411 src/features/voice.md:68
+#: src/getting-started/troubleshooting.md:425
+#: src/getting-started/troubleshooting.md:426
+#: src/getting-started/troubleshooting.md:427 src/features/voice.md:68
 #: src/features/voice.md:69 src/features/voice.md:70
 msgid "US Female"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:410 src/features/voice.md:69
+#: src/getting-started/troubleshooting.md:426 src/features/voice.md:69
 msgid "`lessac`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:411 src/features/voice.md:70
+#: src/getting-started/troubleshooting.md:427 src/features/voice.md:70
 msgid "`kristin`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:412 src/features/voice.md:71
+#: src/getting-started/troubleshooting.md:428 src/features/voice.md:71
 msgid "`joe`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:412 src/features/voice.md:71
+#: src/getting-started/troubleshooting.md:428 src/features/voice.md:71
 msgid "US Male"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:413 src/features/voice.md:72
+#: src/getting-started/troubleshooting.md:429 src/features/voice.md:72
 msgid "`cori`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:413 src/features/voice.md:72
+#: src/getting-started/troubleshooting.md:429 src/features/voice.md:72
 msgid "UK Female"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:417
+#: src/getting-started/troubleshooting.md:433
 msgid ""
 "**\"python3 -m venv failed\":** Install Python 3. On Ubuntu: `sudo apt "
 "install python3 python3-venv`. On macOS: `brew install python3`."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:419
+#: src/getting-started/troubleshooting.md:435
 msgid ""
 "**\"pip install piper-tts failed\":** Network issue or pip corrupted. Fix "
 "pip first:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:424
+#: src/getting-started/troubleshooting.md:440
 msgid ""
 "**Telegram voice messages show no waveform:** This was fixed in v0.2.64, "
 "audio is now properly encoded as OGG/Opus (RFC 7845). Update to latest "
 "version."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:426
+#: src/getting-started/troubleshooting.md:442
 msgid ""
 "**Voice preview not playing:** Preview uses `afplay` (macOS), `aplay` "
 "(Linux), or `powershell` (Windows). Ensure audio output is available."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:428
+#: src/getting-started/troubleshooting.md:444
 msgid "Re-setup"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:430
+#: src/getting-started/troubleshooting.md:446
 msgid ""
 "Run `/onboard:voice` in the TUI to reconfigure STT/TTS mode and re-download "
 "models."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:434
+#: src/getting-started/troubleshooting.md:450
 msgid ""
 "```toml\n"
 "[voice]\n"
@@ -7509,173 +7639,173 @@ msgid ""
 "```"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:441
+#: src/getting-started/troubleshooting.md:457
 msgid "Local Embeddings (Memory Search)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:443
+#: src/getting-started/troubleshooting.md:459
 msgid ""
 "The memory search engine uses a ~300 MB embedding model (llama.cpp) for "
 "semantic search. It requires **AVX** on x86 CPUs."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:447
+#: src/getting-started/troubleshooting.md:463
 msgid ""
 "If embeddings can't initialize (no AVX, download failed, disk full), memory "
 "search falls back to **FTS-only** (keyword matching). It still works, just "
 "less semantic."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:449
+#: src/getting-started/troubleshooting.md:465
 msgid "Fix for Older CPUs"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:451
+#: src/getting-started/troubleshooting.md:467
 msgid ""
 "Build from source with CPU targeting (see [Older "
 "CPUs](#older-cpus-pre-2011--no-avx) above)."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:453
+#: src/getting-started/troubleshooting.md:469
 msgid "Model Location"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:455
+#: src/getting-started/troubleshooting.md:471
 msgid ""
 "Models are stored in `~/.local/share/opencrabs/models/` (platform-specific "
 "data directory)."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:459
+#: src/getting-started/troubleshooting.md:475
 msgid "Database Issues"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:461 src/development/testing.md:11
+#: src/getting-started/troubleshooting.md:477 src/development/testing.md:11
 msgid "Location"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:463
+#: src/getting-started/troubleshooting.md:479
 msgid "**Main database:** `~/.opencrabs/opencrabs.db` (SQLite + WAL)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:464
+#: src/getting-started/troubleshooting.md:480
 msgid "**WhatsApp session:** `~/.opencrabs/whatsapp/session.db`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:466
+#: src/getting-started/troubleshooting.md:482
 msgid "Database Corruption"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:468
+#: src/getting-started/troubleshooting.md:484
 msgid "SQLite with WAL mode is very resilient, but if corruption occurs:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:471
+#: src/getting-started/troubleshooting.md:487
 msgid "# Back up the corrupted file first\n"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:473
+#: src/getting-started/troubleshooting.md:489
 msgid "# Reinitialize (WARNING: loses all history)\n"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:478
+#: src/getting-started/troubleshooting.md:494
 msgid "Migration Errors"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:480
+#: src/getting-started/troubleshooting.md:496
 msgid ""
 "The database automatically migrates on startup (11 migrations). If migrating "
 "from an older version with sqlx, the transition is handled automatically, no "
 "manual steps needed."
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:486 src/features/voice.md:5
+#: src/getting-started/troubleshooting.md:502 src/features/voice.md:5
 msgid "Quick Setup"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:494
+#: src/getting-started/troubleshooting.md:510
 msgid "Build Without Voice (Smaller Binary)"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:500 src/development/building.md:38
+#: src/getting-started/troubleshooting.md:516 src/development/building.md:38
 msgid "Feature Flags"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:504 src/development/testing.md:399
+#: src/getting-started/troubleshooting.md:520 src/development/testing.md:399
 msgid "`local-stt`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:504
-#: src/getting-started/troubleshooting.md:505
-#: src/getting-started/troubleshooting.md:506
-#: src/getting-started/troubleshooting.md:507
-#: src/getting-started/troubleshooting.md:508
-#: src/getting-started/troubleshooting.md:509
-#: src/getting-started/troubleshooting.md:510
+#: src/getting-started/troubleshooting.md:520
+#: src/getting-started/troubleshooting.md:521
+#: src/getting-started/troubleshooting.md:522
+#: src/getting-started/troubleshooting.md:523
+#: src/getting-started/troubleshooting.md:524
+#: src/getting-started/troubleshooting.md:525
+#: src/getting-started/troubleshooting.md:526
 msgid "On"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:504
+#: src/getting-started/troubleshooting.md:520
 msgid "whisper.cpp for local speech-to-text"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:505 src/development/testing.md:400
+#: src/getting-started/troubleshooting.md:521 src/development/testing.md:400
 msgid "`local-tts`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:505
+#: src/getting-started/troubleshooting.md:521
 msgid "Piper (default) and Kokoro-82M for local text-to-speech"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:506 src/development/building.md:44
+#: src/getting-started/troubleshooting.md:522 src/development/building.md:44
 msgid "`telegram`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:506
+#: src/getting-started/troubleshooting.md:522
 msgid "Telegram channel"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:507 src/development/building.md:47
+#: src/getting-started/troubleshooting.md:523 src/development/building.md:47
 msgid "`whatsapp`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:507
+#: src/getting-started/troubleshooting.md:523
 msgid "WhatsApp channel"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:508 src/development/building.md:45
+#: src/getting-started/troubleshooting.md:524 src/development/building.md:45
 msgid "`discord`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:508 src/features/cron-jobs.md:78
+#: src/getting-started/troubleshooting.md:524 src/features/cron-jobs.md:78
 msgid "Discord channel"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:509 src/development/building.md:46
+#: src/getting-started/troubleshooting.md:525 src/development/building.md:46
 msgid "`slack`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:509 src/features/cron-jobs.md:79
+#: src/getting-started/troubleshooting.md:525 src/features/cron-jobs.md:79
 msgid "Slack channel"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:510 src/development/building.md:48
+#: src/getting-started/troubleshooting.md:526 src/development/building.md:48
 msgid "`trello`"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:510
+#: src/getting-started/troubleshooting.md:526
 msgid "Trello channel"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:514
+#: src/getting-started/troubleshooting.md:530
 msgid "Debug Mode"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:516
+#: src/getting-started/troubleshooting.md:532
 msgid "Run with `-d` for verbose logging:"
 msgstr ""
 
-#: src/getting-started/troubleshooting.md:522
+#: src/getting-started/troubleshooting.md:538
 msgid "Logs go to `~/.opencrabs/logs/` with 7-day retention."
 msgstr ""
 
@@ -8483,7 +8613,7 @@ msgstr ""
 msgid "Re-running Provider Setup"
 msgstr ""
 
-#: src/brain/providers.md:97 src/features/desktop-app.md:61
+#: src/brain/providers.md:97 src/features/desktop-app.md:67
 #: src/features/message-actions.md:7 src/features/cron-jobs.md:109
 #: src/features/themes.md:9
 msgid "What it does"
@@ -10268,7 +10398,7 @@ msgid ""
 "chat when done"
 msgstr ""
 
-#: src/channels/overview.md:15 src/features/usage-dashboard.md:103
+#: src/channels/overview.md:15 src/features/usage-dashboard.md:107
 msgid "Navigation"
 msgstr ""
 
@@ -10482,7 +10612,7 @@ msgstr ""
 msgid "[Slack](./slack.md)"
 msgstr ""
 
-#: src/channels/overview.md:55 src/channels/slack.md:111
+#: src/channels/overview.md:55 src/channels/slack.md:115
 msgid "Socket Mode"
 msgstr ""
 
@@ -11555,7 +11685,7 @@ msgid ""
 "supergroups with topics enabled."
 msgstr ""
 
-#: src/channels/telegram.md:224 src/features/a2a.md:61
+#: src/channels/telegram.md:224 src/features/a2a.md:62
 msgid "`send`"
 msgstr ""
 
@@ -12365,7 +12495,23 @@ msgid ""
 "it already sent (#1010)."
 msgstr ""
 
+#: src/channels/slack.md:111
+msgid "Plan cards (v0.7.0)"
+msgstr ""
+
 #: src/channels/slack.md:113
+msgid ""
+"A plan renders as a Block Kit card with approval buttons (#3459). "
+"`/execute`, `/discard` and `/show-plan` work from the channel, the card is "
+"tracked and refreshed on plan events, and a per-session completion queue "
+"combines background completions into one guarded resume turn. Approve is "
+"offered only where it goes through: a finished turn's cancel token is reaped "
+"so the button is not stuck busy, and the checklist caps at 40 rows. A "
+"leading Slack mention is stripped before command detection, so `@bot "
+"/execute` still reads as a command."
+msgstr ""
+
+#: src/channels/slack.md:117
 msgid ""
 "Slack uses Socket Mode (WebSocket) instead of HTTP webhooks, no public URL "
 "or ngrok needed. The connection is outbound from your machine."
@@ -13016,7 +13162,7 @@ msgstr ""
 msgid "`ls`"
 msgstr ""
 
-#: src/brain/tools.md:9 src/brain/tools.md:40
+#: src/brain/tools.md:9
 msgid "`path`"
 msgstr ""
 
@@ -13143,7 +13289,10 @@ msgstr ""
 msgid ""
 "Search the web (multi-engine fan-out; results deduped by URL across engines, "
 "v0.5.4). Keenable joins as an optional engine from v0.6.2: enable "
-"`[providers.web_search.keenable]` in `config.toml`, key optional"
+"`[providers.web_search.keenable]` in `config.toml`, key optional. From "
+"v0.7.0 Firecrawl (`[providers.web_search.firecrawl]`) and SerpApi "
+"(`[providers.web_search.serpapi]`) join the fan-out, and `keenable_search` "
+"takes an optional `objective`"
 msgstr ""
 
 #: src/brain/tools.md:32
@@ -13191,11 +13340,17 @@ msgid "`parse_document`"
 msgstr ""
 
 #: src/brain/tools.md:40
+msgid "`path`, `mode`"
+msgstr ""
+
+#: src/brain/tools.md:40
 msgid ""
-"Extract text from PDF, DOCX, XLSX, XLS, XLSM, XLSB, ODS, DOC, CSV, HTML, "
-"TXT, MD, JSON, XML (v0.3.61 added spreadsheet support; v0.3.80 added "
+"Extract text from PDF, DOCX, XLSX, XLS, XLSM, XLSB, ODS, DOC, PPTX, CSV, "
+"HTML, TXT, MD, JSON, XML (v0.3.61 added spreadsheet support; v0.3.80 added "
 "xlsm/xlsb/ods via calamine, legacy .doc via rwml, and VBA macro source "
-"extraction from macro-enabled workbooks)"
+"extraction; v0.7.0 added pptx and PDF `mode` routing: `hybrid` (default), "
+"`vision` or `text`, a drawing page read through the vision model and the "
+"text layer validated before it stands in)"
 msgstr ""
 
 #: src/brain/tools.md:46
@@ -14758,8 +14913,8 @@ msgstr ""
 
 #: src/features/desktop-app.md:18
 msgid ""
-"Sessions, pinned first, with a find field and a filter for automation "
-"sessions"
+"Collapsible crab cards over a Recents list (v0.7.0), sessions pinned first, "
+"with a find field and a filter for automation sessions"
 msgstr ""
 
 #: src/features/desktop-app.md:19
@@ -14780,7 +14935,7 @@ msgid ""
 "transcript"
 msgstr ""
 
-#: src/features/desktop-app.md:21 src/features/desktop-app.md:94
+#: src/features/desktop-app.md:21 src/features/desktop-app.md:100
 #: src/features/themes.md:169
 msgid "Projects"
 msgstr ""
@@ -14856,21 +15011,45 @@ msgid ""
 msgstr ""
 
 #: src/features/desktop-app.md:37
-msgid "Custom providers in the models picker"
+msgid ""
+"From v0.7.0 the paired crab is a first-class citizen of the window. Its "
+"conversation opens in its own split pane beside your local one (#3402), the "
+"rail menu offers the same actions as a local crab's and runs them on the "
+"host (#3376), and the composer is the same composer: a slash typed to a "
+"remote crab runs on that crab, where its answer lives (#3365, #3366). "
+"Settings, projects, skills, usage and Mission Control read the crab on "
+"screen behind `a2a:manage` (#3394, #3399, #3400). The rail itself becomes "
+"collapsible crab cards over a Recents list, and the fold is saved in the "
+"layout (#3338)."
 msgstr ""
 
 #: src/features/desktop-app.md:39
+msgid "Notifications that open their session (v0.7.0)"
+msgstr ""
+
+#: src/features/desktop-app.md:41
+msgid ""
+"A macOS notification banner names the session it came from, and a click "
+"opens that session in the window. A failed-turn banner carries the same "
+"link, so the notification is a door instead of a dead end (#3427)."
+msgstr ""
+
+#: src/features/desktop-app.md:43
+msgid "Custom providers in the models picker"
+msgstr ""
+
+#: src/features/desktop-app.md:45
 msgid ""
 "From v0.6.2 the picker takes any OpenAI-compatible endpoint: a dialog asks "
 "for the base URL, the model and the key, and the entry lands beside the "
 "built-in providers. No hand-editing of `config.toml`."
 msgstr ""
 
-#: src/features/desktop-app.md:41
+#: src/features/desktop-app.md:47
 msgid "Footer chips"
 msgstr ""
 
-#: src/features/desktop-app.md:43
+#: src/features/desktop-app.md:49
 msgid ""
 "The composer footer carries clickable chips: `/models` opens the model "
 "picker, `/cd` opens the working-directory picker. A split pane's status row "
@@ -14878,205 +15057,205 @@ msgid ""
 "instead."
 msgstr ""
 
-#: src/features/desktop-app.md:45
+#: src/features/desktop-app.md:51
 msgid "Mermaid diagrams in documents"
 msgstr ""
 
-#: src/features/desktop-app.md:47
+#: src/features/desktop-app.md:53
 msgid ""
 "From v0.6.2 a fenced `mermaid` block in a document paints as a diagram "
 "instead of staying raw text."
 msgstr ""
 
-#: src/features/desktop-app.md:49
+#: src/features/desktop-app.md:55
 msgid "A first-run welcome turn"
 msgstr ""
 
-#: src/features/desktop-app.md:51
+#: src/features/desktop-app.md:57
 msgid ""
 "A fresh profile starts with a welcome turn from the agent instead of an "
 "empty transcript, so the first thing the desktop app shows is the crab "
 "speaking, not a blank pane."
 msgstr ""
 
-#: src/features/desktop-app.md:53
+#: src/features/desktop-app.md:59
 msgid "The bang operator"
 msgstr ""
 
-#: src/features/desktop-app.md:55
+#: src/features/desktop-app.md:61
 msgid ""
 "Typing `!` opens the editor dialog from the composer. It previews rich text "
 "and edits raw, with mouse and scroll, so a long draft can be shaped without "
 "fighting the single-line input."
 msgstr ""
 
-#: src/features/desktop-app.md:57
+#: src/features/desktop-app.md:63
 msgid "The chords"
 msgstr ""
 
-#: src/features/desktop-app.md:59
+#: src/features/desktop-app.md:65
 msgid ""
 "The window keeps the terminal's chords where they make sense and moves the "
 "rest onto the platform key. `ctrl+h` opens the help panel, which lists every "
 "chord the window answers, grouped the way the terminal groups them."
 msgstr ""
 
-#: src/features/desktop-app.md:61
+#: src/features/desktop-app.md:67
 msgid "Chord"
 msgstr ""
 
-#: src/features/desktop-app.md:63
+#: src/features/desktop-app.md:69
 msgid "`alt+space` (or `cmd+k`)"
 msgstr ""
 
-#: src/features/desktop-app.md:63
+#: src/features/desktop-app.md:69
 msgid "Open Seeker"
 msgstr ""
 
-#: src/features/desktop-app.md:64
+#: src/features/desktop-app.md:70
 msgid "`ctrl+,`"
 msgstr ""
 
-#: src/features/desktop-app.md:64
+#: src/features/desktop-app.md:70
 msgid "Open the settings card"
 msgstr ""
 
-#: src/features/desktop-app.md:65
+#: src/features/desktop-app.md:71
 msgid "`ctrl+shift+t`"
 msgstr ""
 
-#: src/features/desktop-app.md:65
+#: src/features/desktop-app.md:71
 msgid "Choose a theme"
 msgstr ""
 
-#: src/features/desktop-app.md:66
+#: src/features/desktop-app.md:72
 msgid "`alt+p`"
 msgstr ""
 
-#: src/features/desktop-app.md:66
+#: src/features/desktop-app.md:72
 msgid "Open projects"
 msgstr ""
 
-#: src/features/desktop-app.md:67
+#: src/features/desktop-app.md:73
 msgid "`ctrl+n`"
 msgstr ""
 
-#: src/features/desktop-app.md:68
+#: src/features/desktop-app.md:74
 msgid "`ctrl+s`"
 msgstr ""
 
-#: src/features/desktop-app.md:68
+#: src/features/desktop-app.md:74
 msgid "List sessions"
 msgstr ""
 
-#: src/features/desktop-app.md:69
+#: src/features/desktop-app.md:75
 msgid "`ctrl+f`"
 msgstr ""
 
-#: src/features/desktop-app.md:69
+#: src/features/desktop-app.md:75
 msgid "Find in the rail"
 msgstr ""
 
-#: src/features/desktop-app.md:70
+#: src/features/desktop-app.md:76
 msgid "`ctrl+g`"
 msgstr ""
 
-#: src/features/desktop-app.md:70
+#: src/features/desktop-app.md:76
 msgid "Files for the selected session"
 msgstr ""
 
-#: src/features/desktop-app.md:71
+#: src/features/desktop-app.md:77
 msgid "`ctrl+shift+p`"
 msgstr ""
 
-#: src/features/desktop-app.md:71
+#: src/features/desktop-app.md:77
 msgid "Pin the selected session"
 msgstr ""
 
-#: src/features/desktop-app.md:72
+#: src/features/desktop-app.md:78
 msgid "`ctrl+d`"
 msgstr ""
 
-#: src/features/desktop-app.md:72
+#: src/features/desktop-app.md:78
 msgid "Delete the selected session (asks first)"
 msgstr ""
 
-#: src/features/desktop-app.md:73
+#: src/features/desktop-app.md:79
 msgid "`ctrl+shift+\\|` / `ctrl+shift+_`"
 msgstr ""
 
-#: src/features/desktop-app.md:73
+#: src/features/desktop-app.md:79
 msgid "Split the window"
 msgstr ""
 
-#: src/features/desktop-app.md:74
+#: src/features/desktop-app.md:80
 msgid "`alt+tab` / `alt+shift+tab`"
 msgstr ""
 
-#: src/features/desktop-app.md:74
+#: src/features/desktop-app.md:80
 msgid "Rotate the caret between panes"
 msgstr ""
 
-#: src/features/desktop-app.md:75
+#: src/features/desktop-app.md:81
 msgid "`ctrl+o`"
 msgstr ""
 
-#: src/features/desktop-app.md:75
+#: src/features/desktop-app.md:81
 msgid "Fold or unfold the newest turn"
 msgstr ""
 
-#: src/features/desktop-app.md:76
+#: src/features/desktop-app.md:82
 msgid "`ctrl+k`"
 msgstr ""
 
-#: src/features/desktop-app.md:76
+#: src/features/desktop-app.md:82
 msgid "Clear the session"
 msgstr ""
 
-#: src/features/desktop-app.md:77
+#: src/features/desktop-app.md:83
 msgid "`ctrl+plus` / `ctrl+minus` / `ctrl+zero`"
 msgstr ""
 
-#: src/features/desktop-app.md:77
+#: src/features/desktop-app.md:83
 msgid "Zoom the window"
 msgstr ""
 
-#: src/features/desktop-app.md:78
+#: src/features/desktop-app.md:84
 msgid "`ctrl+h`"
 msgstr ""
 
-#: src/features/desktop-app.md:78 src/features/seeker.md:15
+#: src/features/desktop-app.md:84 src/features/seeker.md:15
 msgid "Help"
 msgstr ""
 
-#: src/features/desktop-app.md:79
+#: src/features/desktop-app.md:85
 msgid "`ctrl+shift+u`"
 msgstr ""
 
-#: src/features/desktop-app.md:79
+#: src/features/desktop-app.md:85
 msgid "Usage: tokens, cost and context"
 msgstr ""
 
-#: src/features/desktop-app.md:80
+#: src/features/desktop-app.md:86
 msgid "`cmd/ctrl+1..9`"
 msgstr ""
 
-#: src/features/desktop-app.md:80
+#: src/features/desktop-app.md:86
 msgid "Jump to the nth topic; topics win over sessions, digit 0 opens the tenth"
 msgstr ""
 
-#: src/features/desktop-app.md:82
+#: src/features/desktop-app.md:88
 msgid ""
 "Bare letters belong to the rail's find field once it is focused, which is "
 "why rename, topics and close-topic stay terminal-only: a typed name cannot "
 "double as a command. The row menu carries those actions in the window."
 msgstr ""
 
-#: src/features/desktop-app.md:84
+#: src/features/desktop-app.md:90
 msgid "The window follows config.toml live"
 msgstr ""
 
-#: src/features/desktop-app.md:86
+#: src/features/desktop-app.md:92
 msgid ""
 "From v0.6.1 the window hot-reloads `config.toml` instead of needing a "
 "restart. One reload pass serves both front ends, so a value saved in the "
@@ -15084,18 +15263,18 @@ msgid ""
 "hand is picked up by the window in place."
 msgstr ""
 
-#: src/features/desktop-app.md:88
+#: src/features/desktop-app.md:94
 msgid "Settings without a text editor"
 msgstr ""
 
-#: src/features/desktop-app.md:90
+#: src/features/desktop-app.md:96
 msgid ""
 "`ctrl+,` opens one card over the conversation, and every row writes through "
 "the same validated config path the terminal uses, so a value saved in the "
 "window is a value the terminal reads on its next boot."
 msgstr ""
 
-#: src/features/desktop-app.md:92
+#: src/features/desktop-app.md:98
 msgid ""
 "The card covers the agent's approval policy, completion and failure "
 "notifications, redaction for groups and direct messages, lazy tool loading, "
@@ -15104,7 +15283,7 @@ msgid ""
 "keeping it masked on screen."
 msgstr ""
 
-#: src/features/desktop-app.md:96
+#: src/features/desktop-app.md:102
 msgid ""
 "`alt+p` opens the projects screen. Projects and sessions are cards, and the "
 "selection is what an action applies to: assigning, moving or clearing runs "
@@ -15114,28 +15293,28 @@ msgid ""
 "`opencrabs -p` lists."
 msgstr ""
 
-#: src/features/desktop-app.md:98 src/features/seeker.md:41
+#: src/features/desktop-app.md:104 src/features/seeker.md:43
 #: src/features/message-actions.md:28 src/features/mission-control.md:116
 msgid "Related"
 msgstr ""
 
-#: src/features/desktop-app.md:100
+#: src/features/desktop-app.md:106
 msgid ""
 "[Themes](./themes.md) for the four window palettes, the font row and "
 "transparency"
 msgstr ""
 
-#: src/features/desktop-app.md:101
+#: src/features/desktop-app.md:107
 msgid "[Seeker](./seeker.md) for what the card searches"
 msgstr ""
 
-#: src/features/desktop-app.md:102
+#: src/features/desktop-app.md:108
 msgid ""
 "[Message actions](./message-actions.md) for editing, reacting, replying and "
 "forwarding a row"
 msgstr ""
 
-#: src/features/desktop-app.md:103
+#: src/features/desktop-app.md:109
 msgid "[Split Panes](./split-panes.md) for the pane layout both apps share"
 msgstr ""
 
@@ -15919,7 +16098,9 @@ msgid "Docs"
 msgstr ""
 
 #: src/features/seeker.md:20
-msgid "A page on docs.opencrabs.com, opened in your browser"
+msgid ""
+"A page on docs.opencrabs.com, opened in your browser. From v0.7.0 the live "
+"site search joins in, with section-level deep links"
 msgstr ""
 
 #: src/features/seeker.md:21
@@ -15989,15 +16170,25 @@ msgid ""
 "a search that lands you on an anecdote is worse than no result."
 msgstr ""
 
-#: src/features/seeker.md:43
-msgid "[Desktop app](./desktop-app.md) for the window's own chords"
-msgstr ""
-
-#: src/features/seeker.md:44
-msgid "[Sessions](./sessions.md) for the rail the conversation rows come from"
+#: src/features/seeker.md:41
+msgid ""
+"From v0.7.0 the docs tier also queries the live site's own mdBook search "
+"index (#3471). The index is fetched and cached in the background, parsed and "
+"queried with the same engine the site uses (`elasticlunr-rs` pinned for "
+"query parity), and full-text hits with section-level deep links merge under "
+"the instant offline catalogue. The sitemap catalogue stays the floor: the "
+"live index adds depth, it never replaces the rows that work offline."
 msgstr ""
 
 #: src/features/seeker.md:45
+msgid "[Desktop app](./desktop-app.md) for the window's own chords"
+msgstr ""
+
+#: src/features/seeker.md:46
+msgid "[Sessions](./sessions.md) for the rail the conversation rows come from"
+msgstr ""
+
+#: src/features/seeker.md:47
 msgid "[Skills System](./skills.md) for what the skill rows point at"
 msgstr ""
 
@@ -16476,10 +16667,26 @@ msgid ""
 msgstr ""
 
 #: src/features/split-panes.md:113
-msgid "Limits"
+msgid "Remote split panes (v0.7.0)"
 msgstr ""
 
 #: src/features/split-panes.md:115
+msgid ""
+"In the desktop app a split pane can hold a paired crab's conversation "
+"(#3402). The remote split tree is keyed by the crab and keeps its own layout "
+"file, so a remote pane survives a restart beside the local ones. `Split |` "
+"and `Split _` open a remote pane through the remote panel's own code, and "
+"the local pane walk lays out and resizes it like any other pane (#3407). "
+"Paired panes are picked up and dropped through the local grip and drop "
+"target (#3416). The remote conversation draws its host's topic strip (#3408) "
+"and queues its composer while the far side works (#3365)."
+msgstr ""
+
+#: src/features/split-panes.md:117
+msgid "Limits"
+msgstr ""
+
+#: src/features/split-panes.md:119
 msgid ""
 "There is no hard limit on pane count -- you can run as many as your terminal "
 "fits. Each pane is a full session with its own token tracking and working "
@@ -16959,7 +17166,7 @@ msgstr ""
 msgid "Form"
 msgstr ""
 
-#: src/features/cron-jobs.md:75 src/features/a2a.md:125
+#: src/features/cron-jobs.md:75 src/features/a2a.md:130
 msgid "Meaning"
 msgstr ""
 
@@ -17638,21 +17845,43 @@ msgid ""
 msgstr ""
 
 #: src/features/plans.md:135
-msgid "Importing Pre-Defined Plans (v0.3.35)"
+msgid "Per-plan gate choice (v0.7.0)"
 msgstr ""
 
 #: src/features/plans.md:137
-msgid "Plans can be loaded from JSON files for repeatable workflows:"
+msgid ""
+"A plan now records its gate choice at init (#3550). `run_gates: false` "
+"waives the mechanical command gate for that plan alone: an empty command "
+"list is a waiver, completion says why it ran nothing, and the task still "
+"records an Uncertain belief instead of a Verified one. Receipt binding keeps "
+"running because it spawns no build. The global gate under `ralph_loop.toml` "
+"is unchanged; the waiver is per plan, never a silent global off."
 msgstr ""
 
 #: src/features/plans.md:139
+msgid ""
+"The approval card grows a scope row (#3542), so the plan you approve names "
+"what it touches before you approve it. In Slack the same plan renders as a "
+"Block Kit card with approval buttons; see [Slack plan "
+"cards](../channels/slack.md#plan-cards-v070)."
+msgstr ""
+
+#: src/features/plans.md:141
+msgid "Importing Pre-Defined Plans (v0.3.35)"
+msgstr ""
+
+#: src/features/plans.md:143
+msgid "Plans can be loaded from JSON files for repeatable workflows:"
+msgstr ""
+
+#: src/features/plans.md:145
 msgid ""
 "```\n"
 "plan(operation: \"import\", file_path: \"~/plans/rust-refactor.json\")\n"
 "```"
 msgstr ""
 
-#: src/features/plans.md:143
+#: src/features/plans.md:149
 msgid ""
 "Bundled reference plans ship with OpenCrabs at "
 "`~/.opencrabs/profiles/<profile>/plans/` covering common patterns like "
@@ -17660,7 +17889,7 @@ msgid ""
 "`python-full`, and `sample-minimal-plan`."
 msgstr ""
 
-#: src/features/plans.md:145
+#: src/features/plans.md:151
 msgid ""
 "The JSON format requires a minimum of 6 fields: `title`, `description`, plus "
 "3 fields per task (`title`, `description`, `task_type`). Full schema "
@@ -17668,7 +17897,7 @@ msgid ""
 "technical stack."
 msgstr ""
 
-#: src/features/plans.md:147
+#: src/features/plans.md:153
 msgid ""
 "**Security:** Import validates symlinks against the target path only "
 "(rejecting ancestor false positives on macOS) and checks for orphan "
@@ -18362,7 +18591,7 @@ msgstr ""
 msgid "Endpoint"
 msgstr ""
 
-#: src/features/a2a.md:31 src/features/a2a.md:109 src/features/a2a.md:131
+#: src/features/a2a.md:31 src/features/a2a.md:114 src/features/a2a.md:136
 msgid "Method"
 msgstr ""
 
@@ -18445,79 +18674,86 @@ msgid ""
 "remote tool approval](#session-writes-and-remote-tool-approval-v062)."
 msgstr ""
 
-#: src/features/a2a.md:48
+#: src/features/a2a.md:47
+msgid ""
+"**Session-scoped co-work** (v0.7.0): `connect --sessions` narrows a pairing "
+"to chosen sessions behind `a2a:cowork`, enforced on the host; see "
+"[Session-scoped co-work](#session-scoped-co-work-v070)."
+msgstr ""
+
+#: src/features/a2a.md:49
 msgid "Active tasks are persisted to the database and restored on restart."
 msgstr ""
 
-#: src/features/a2a.md:50
+#: src/features/a2a.md:51
 msgid ""
 "A resend that carries the same `messageId` answers with the first task "
 "instead of minting a second one, so a retried delivery cannot double-run the "
 "work."
 msgstr ""
 
-#: src/features/a2a.md:52
+#: src/features/a2a.md:53
 msgid "The `a2a_send` Tool"
 msgstr ""
 
-#: src/features/a2a.md:54
+#: src/features/a2a.md:55
 msgid ""
 "The agent has a built-in `a2a_send` tool that lets it proactively "
 "communicate with remote A2A agents. This enables true bidirectional "
 "agent-to-agent communication."
 msgstr ""
 
-#: src/features/a2a.md:56
+#: src/features/a2a.md:57
 msgid "**Actions:**"
 msgstr ""
 
-#: src/features/a2a.md:60
+#: src/features/a2a.md:61
 msgid "`discover`"
 msgstr ""
 
-#: src/features/a2a.md:60
+#: src/features/a2a.md:61
 msgid "Fetch a remote agent's Agent Card to see its capabilities and skills"
 msgstr ""
 
-#: src/features/a2a.md:61
+#: src/features/a2a.md:62
 msgid "Send a task to a remote agent and wait for the result"
 msgstr ""
 
-#: src/features/a2a.md:62
+#: src/features/a2a.md:63
 msgid "`get`"
 msgstr ""
 
-#: src/features/a2a.md:62
+#: src/features/a2a.md:63
 msgid "Poll a task by ID on a remote agent"
 msgstr ""
 
-#: src/features/a2a.md:63
+#: src/features/a2a.md:64
 msgid "`cancel`"
 msgstr ""
 
-#: src/features/a2a.md:63
+#: src/features/a2a.md:64
 msgid "Cancel a running task on a remote agent"
 msgstr ""
 
-#: src/features/a2a.md:65
+#: src/features/a2a.md:66
 msgid ""
 "The agent can use this tool autonomously: for example, delegating subtasks "
 "to a specialized remote agent."
 msgstr ""
 
-#: src/features/a2a.md:67
+#: src/features/a2a.md:68
 msgid "Connecting Two Agents"
 msgstr ""
 
-#: src/features/a2a.md:69
+#: src/features/a2a.md:70
 msgid "Example: VPS + Local Machine"
 msgstr ""
 
-#: src/features/a2a.md:71
+#: src/features/a2a.md:72
 msgid "**On VPS** (`~/.opencrabs/config.toml`):"
 msgstr ""
 
-#: src/features/a2a.md:72
+#: src/features/a2a.md:73
 msgid ""
 "```toml\n"
 "[a2a]\n"
@@ -18528,11 +18764,11 @@ msgid ""
 "```"
 msgstr ""
 
-#: src/features/a2a.md:80
+#: src/features/a2a.md:81
 msgid "**On local machine** (`~/.opencrabs/config.toml`):"
 msgstr ""
 
-#: src/features/a2a.md:81
+#: src/features/a2a.md:82
 msgid ""
 "```toml\n"
 "[a2a]\n"
@@ -18542,38 +18778,38 @@ msgid ""
 "```"
 msgstr ""
 
-#: src/features/a2a.md:88
+#: src/features/a2a.md:89
 msgid "Connectivity Options"
 msgstr ""
 
-#: src/features/a2a.md:90
+#: src/features/a2a.md:91
 msgid "**SSH tunnel** (recommended): No ports to open, encrypted:"
 msgstr ""
 
-#: src/features/a2a.md:92
+#: src/features/a2a.md:93
 msgid "# From local machine, tunnel VPS A2A to localhost:18791\n"
 msgstr ""
 
-#: src/features/a2a.md:95
+#: src/features/a2a.md:96
 msgid "Local agent talks to `http://127.0.0.1:18791/a2a/v1`"
 msgstr ""
 
-#: src/features/a2a.md:97
+#: src/features/a2a.md:98
 msgid ""
 "**Direct**: Open port 18790 on VPS firewall. Simple but exposes the port. "
 "Always use `api_key` with this approach."
 msgstr ""
 
-#: src/features/a2a.md:99
+#: src/features/a2a.md:100
 msgid ""
 "**Reverse proxy**: Nginx/Caddy on VPS with TLS + Bearer auth via `api_key`."
 msgstr ""
 
-#: src/features/a2a.md:101
+#: src/features/a2a.md:102
 msgid "Pairing sessions"
 msgstr ""
 
-#: src/features/a2a.md:103
+#: src/features/a2a.md:104
 msgid ""
 "From v0.6.1 a peer can hand over a pairing code, and `opencrabs connect` "
 "turns it into a session that lives for a bounded time instead of forever. "
@@ -18582,116 +18818,132 @@ msgid ""
 "never leaves a permanent credential behind."
 msgstr ""
 
-#: src/features/a2a.md:105
+#: src/features/a2a.md:106
+msgid "Session-scoped co-work (v0.7.0)"
+msgstr ""
+
+#: src/features/a2a.md:108
+msgid ""
+"From v0.7.0 a pairing can be narrowed to chosen sessions (#3447). `opencrabs "
+"connect --sessions` mints a code that carries a session selection, and the "
+"`a2a:cowork` scope gates it on the host: the paired crab sees only the "
+"sessions the picker named, enforced where the sessions live, not where the "
+"code was typed. The mint picker picks what the other crab sees, and a "
+"session picker on TUI and desktop offers select-all and topic folding. A "
+"default `read,send` pairing still uploads an attachment (#3476), and a send "
+"binds an unbound context to the session it names (#3375)."
+msgstr ""
+
+#: src/features/a2a.md:110
 msgid "Session writes and remote tool approval (v0.6.2)"
 msgstr ""
 
-#: src/features/a2a.md:107
+#: src/features/a2a.md:112
 msgid ""
 "A credential minted with `opencrabs connect --scopes read,send,manage` may "
 "write sessions on the remote crab. The default stays `read,send`, and a "
 "keyless loopback gateway never grants `a2a:manage`."
 msgstr ""
 
-#: src/features/a2a.md:109 src/features/a2a.md:131
+#: src/features/a2a.md:114 src/features/a2a.md:136
 msgid "Params"
 msgstr ""
 
-#: src/features/a2a.md:109 src/features/a2a.md:131
+#: src/features/a2a.md:114 src/features/a2a.md:136
 msgid "Answer"
 msgstr ""
 
-#: src/features/a2a.md:111
+#: src/features/a2a.md:116
 msgid "`session/create`"
 msgstr ""
 
-#: src/features/a2a.md:111
+#: src/features/a2a.md:116
 msgid "optional `title`"
 msgstr ""
 
-#: src/features/a2a.md:111
+#: src/features/a2a.md:116
 msgid "`{ sessionId, title }`, on the crab's running provider and model"
 msgstr ""
 
-#: src/features/a2a.md:112
+#: src/features/a2a.md:117
 msgid "`session/rename`"
 msgstr ""
 
-#: src/features/a2a.md:112
+#: src/features/a2a.md:117
 msgid "`sessionId`, `title`"
 msgstr ""
 
-#: src/features/a2a.md:112
+#: src/features/a2a.md:117
 msgid "`{ sessionId, title }`"
 msgstr ""
 
-#: src/features/a2a.md:113
+#: src/features/a2a.md:118
 msgid "`session/delete`"
 msgstr ""
 
-#: src/features/a2a.md:113 src/features/a2a.md:117
+#: src/features/a2a.md:118 src/features/a2a.md:122
 msgid "`sessionId`"
 msgstr ""
 
-#: src/features/a2a.md:113
+#: src/features/a2a.md:118
 msgid "`{ sessionId, deleted }`; the row is archived, its messages go"
 msgstr ""
 
-#: src/features/a2a.md:114
+#: src/features/a2a.md:119
 msgid "`session/topic-create`"
 msgstr ""
 
-#: src/features/a2a.md:114
+#: src/features/a2a.md:119
 msgid "`parentId`, `title`"
 msgstr ""
 
-#: src/features/a2a.md:114
+#: src/features/a2a.md:119
 msgid "`{ sessionId, parentId, title }`"
 msgstr ""
 
-#: src/features/a2a.md:115
+#: src/features/a2a.md:120
 msgid "`session/topic-attach`"
 msgstr ""
 
-#: src/features/a2a.md:115
+#: src/features/a2a.md:120
 msgid "`sessionId`, `parentId`"
 msgstr ""
 
-#: src/features/a2a.md:115
+#: src/features/a2a.md:120
 msgid "`{ sessionId, parentId }`"
 msgstr ""
 
-#: src/features/a2a.md:116
+#: src/features/a2a.md:121
 msgid "`session/topics-set`"
 msgstr ""
 
-#: src/features/a2a.md:116
+#: src/features/a2a.md:121
 msgid "`sessionId`, `enabled`"
 msgstr ""
 
-#: src/features/a2a.md:116
+#: src/features/a2a.md:121
 msgid "`{ sessionId, enabled }`"
 msgstr ""
 
-#: src/features/a2a.md:117
+#: src/features/a2a.md:122
 msgid "`session/topics-merge`"
 msgstr ""
 
-#: src/features/a2a.md:117
+#: src/features/a2a.md:122
 msgid "`{ sessionId, merged }`"
 msgstr ""
 
-#: src/features/a2a.md:119
+#: src/features/a2a.md:124
 msgid ""
 "A missing session answers `-32001`, a blank title or a refused attach "
 "`-32602`, and a credential without `a2a:manage` `-32004`."
 msgstr ""
 
-#: src/features/a2a.md:121
+#: src/features/a2a.md:126
 msgid "Tool approval on a remote turn"
 msgstr ""
 
-#: src/features/a2a.md:123
+#: src/features/a2a.md:128
 msgid ""
 "A turn started by `message/send` that reaches a tool needing approval, under "
 "an `agent.approval_policy` that does not grant it, publishes "
@@ -18699,50 +18951,50 @@ msgid ""
 "SSE, or `/gui/events/ws` for WebSocket) and waits for an answer:"
 msgstr ""
 
-#: src/features/a2a.md:127
+#: src/features/a2a.md:132
 msgid "`session_id`, `request_id`"
 msgstr ""
 
-#: src/features/a2a.md:127
+#: src/features/a2a.md:132
 msgid "what the answer must name"
 msgstr ""
 
-#: src/features/a2a.md:128
+#: src/features/a2a.md:133
 msgid "`tool_name`, `tool_description`, `tool_input`, `capabilities`"
 msgstr ""
 
-#: src/features/a2a.md:128
+#: src/features/a2a.md:133
 msgid "what the card shows"
 msgstr ""
 
-#: src/features/a2a.md:129
+#: src/features/a2a.md:134
 msgid "`expires_in_ms`"
 msgstr ""
 
-#: src/features/a2a.md:129
+#: src/features/a2a.md:134
 msgid "how long the crab still waits, counted when the event left it"
 msgstr ""
 
-#: src/features/a2a.md:133
+#: src/features/a2a.md:138
 msgid "`session/approval-answer`"
 msgstr ""
 
-#: src/features/a2a.md:133
+#: src/features/a2a.md:138
 msgid "`sessionId`, `requestId`, `decision` (`approve`, `allow_turn`, `deny`)"
 msgstr ""
 
-#: src/features/a2a.md:133
+#: src/features/a2a.md:138
 msgid "`{ sessionId, requestId, decision }`"
 msgstr ""
 
-#: src/features/a2a.md:135
+#: src/features/a2a.md:140
 msgid ""
 "`allow_turn` runs this tool and every later tool of the same turn without "
 "asking again. The method is `a2a:manage`. A request that is unknown, already "
 "answered, expired or another session's answers `-32005` and changes nothing."
 msgstr ""
 
-#: src/features/a2a.md:137
+#: src/features/a2a.md:142
 msgid ""
 "The request is held for the whole wait: a surface that opens the session's "
 "stream while it waits receives it first, with the wait that is left, so its "
@@ -18751,7 +19003,7 @@ msgid ""
 "session."
 msgstr ""
 
-#: src/features/a2a.md:139
+#: src/features/a2a.md:144
 msgid ""
 "The tool is denied when nobody is watching the session as the request goes "
 "out (at once, the denial an A2A turn always got), when nobody answers within "
@@ -18760,29 +19012,29 @@ msgid ""
 "`message/stream` turns are not covered yet."
 msgstr ""
 
-#: src/features/a2a.md:141
+#: src/features/a2a.md:146
 msgid "A crab whose build predates these methods answers `-32601`."
 msgstr ""
 
-#: src/features/a2a.md:143 src/features/mission-control.md:91
+#: src/features/a2a.md:148 src/features/mission-control.md:91
 #: src/features/goal.md:24 src/features/document-generation.md:47
 #: src/development/testing.md:474
 msgid "Examples"
 msgstr ""
 
-#: src/features/a2a.md:146
+#: src/features/a2a.md:151
 msgid "# Discover the agent\n"
 msgstr ""
 
-#: src/features/a2a.md:148
+#: src/features/a2a.md:153
 msgid "# Send a message (with Bearer auth)\n"
 msgstr ""
 
-#: src/features/a2a.md:197
+#: src/features/a2a.md:202
 msgid "Session Resume and Profile Addressing (v0.3.83)"
 msgstr ""
 
-#: src/features/a2a.md:199
+#: src/features/a2a.md:204
 msgid ""
 "A2A sessions **resume by context id** (#1159): a reconnecting client "
 "restores the session bound to its context instead of starting cold. The "
@@ -18791,11 +19043,11 @@ msgid ""
 "remote peers (#1160, #1161)."
 msgstr ""
 
-#: src/features/a2a.md:201
+#: src/features/a2a.md:206
 msgid "Bee Colony Debate"
 msgstr ""
 
-#: src/features/a2a.md:203
+#: src/features/a2a.md:208
 msgid ""
 "Multi-agent structured debate via confidence-weighted voting (based on "
 "[ReConcile, ACL 2024](https://arxiv.org/abs/2309.13007)). Multiple \"bee\" "
@@ -18803,23 +19055,23 @@ msgid ""
 "then converge on a consensus answer."
 msgstr ""
 
-#: src/features/a2a.md:207
+#: src/features/a2a.md:212
 msgid "**Loopback only** by default: binds to `127.0.0.1`"
 msgstr ""
 
-#: src/features/a2a.md:208
+#: src/features/a2a.md:213
 msgid ""
 "**Bearer auth**: set `api_key` to require `Authorization: Bearer <key>` on "
 "all JSON-RPC requests"
 msgstr ""
 
-#: src/features/a2a.md:209
+#: src/features/a2a.md:214
 msgid ""
 "**CORS locked down**: no cross-origin requests unless `allowed_origins` is "
 "set"
 msgstr ""
 
-#: src/features/a2a.md:210
+#: src/features/a2a.md:215
 msgid ""
 "For public exposure, use a reverse proxy with TLS + the `api_key` Bearer auth"
 msgstr ""
@@ -25481,7 +25733,7 @@ msgstr ""
 msgid "All time"
 msgstr ""
 
-#: src/features/usage-dashboard.md:84 src/features/usage-dashboard.md:109
+#: src/features/usage-dashboard.md:84 src/features/usage-dashboard.md:113
 msgid "Close dashboard"
 msgstr ""
 
@@ -25542,11 +25794,29 @@ msgid ""
 "(#1707)"
 msgstr ""
 
-#: src/features/usage-dashboard.md:107
+#: src/features/usage-dashboard.md:103
+msgid "The desktop dashboard rebuild (v0.7.0)"
+msgstr ""
+
+#: src/features/usage-dashboard.md:105
+msgid ""
+"The desktop usage window is rebuilt around a bounded dashboard (#3435): "
+"curated desktop data, period navigation pinned above the ledger, and chart "
+"colors derived from the active accent instead of a fixed palette. The daily "
+"chart reads on hover, a day's tokens and calls appearing under the cursor "
+"(#3498). A graduated token meter shows where the context window stands "
+"(#3499), and a themed cache price breakdown panel spells out what cache "
+"reads and writes cost (#3502). Tables and charts are shrink-safe: footer "
+"hints stay contained, the daily chart fills and labels every day, and the "
+"summary cards drop their trend strips (#3446, #3448). On a paired crab the "
+"window reads the host's ledger behind `a2a:manage` (#3394, #3400)."
+msgstr ""
+
+#: src/features/usage-dashboard.md:111
 msgid "Cycle focus between panels"
 msgstr ""
 
-#: src/features/usage-dashboard.md:108
+#: src/features/usage-dashboard.md:112
 msgid "Open details for selected item"
 msgstr ""
 
