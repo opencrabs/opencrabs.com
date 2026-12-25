@@ -100,6 +100,10 @@ The `/usage` command on Telegram now shows a **per-model cache breakdown**: for 
 - **Cost attribution fix**: costs are now attributed to the provider that actually served the request, not the originally-requested provider (matters when fallback fires mid-turn)
 - **Provider-reported costs (v0.5.4)**: the ledger prefers the cost the provider actually reported in its usage payload over the calculator estimate (#1707)
 
+## The desktop dashboard rebuild (v0.7.0)
+
+The desktop usage window is rebuilt around a bounded dashboard (#3435): curated desktop data, period navigation pinned above the ledger, and chart colors derived from the active accent instead of a fixed palette. The daily chart reads on hover, a day's tokens and calls appearing under the cursor (#3498). A graduated token meter shows where the context window stands (#3499), and a themed cache price breakdown panel spells out what cache reads and writes cost (#3502). Tables and charts are shrink-safe: footer hints stay contained, the daily chart fills and labels every day, and the summary cards drop their trend strips (#3446, #3448). On a paired crab the window reads the host's ledger behind `a2a:manage` (#3394, #3400).
+
 ## Navigation
 
 | Key | Action |
