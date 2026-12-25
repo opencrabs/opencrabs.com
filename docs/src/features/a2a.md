@@ -44,6 +44,7 @@ port = 18790
 - **`session/list`**: List the agent's sessions (v0.6.1).
 - **`session/transcript`**: Read a session's transcript (v0.6.1).
 - **Session writes and `session/approval-answer`** (v0.6.2): create, rename, delete, and manage a session's topics on the remote crab, plus answering a remote tool approval. Gated behind `a2a:manage`; see [Session writes and remote tool approval](#session-writes-and-remote-tool-approval-v062).
+- **Session-scoped co-work** (v0.7.0): `connect --sessions` narrows a pairing to chosen sessions behind `a2a:cowork`, enforced on the host; see [Session-scoped co-work](#session-scoped-co-work-v070).
 
 Active tasks are persisted to the database and restored on restart.
 
@@ -101,6 +102,10 @@ port = 18790
 ### Pairing sessions
 
 From v0.6.1 a peer can hand over a pairing code, and `opencrabs connect` turns it into a session that lives for a bounded time instead of forever. The default is 30 days; `--ttl 1h` mints a guest-style session for an hour. The same flag exists so a demo, a hand-off or a shared debugging window never leaves a permanent credential behind.
+
+### Session-scoped co-work (v0.7.0)
+
+From v0.7.0 a pairing can be narrowed to chosen sessions (#3447). `opencrabs connect --sessions` mints a code that carries a session selection, and the `a2a:cowork` scope gates it on the host: the paired crab sees only the sessions the picker named, enforced where the sessions live, not where the code was typed. The mint picker picks what the other crab sees, and a session picker on TUI and desktop offers select-all and topic folding. A default `read,send` pairing still uploads an attachment (#3476), and a send binds an unbound context to the session it names (#3375).
 
 ## Session writes and remote tool approval (v0.6.2)
 
