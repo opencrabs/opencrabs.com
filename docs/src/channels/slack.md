@@ -108,6 +108,10 @@ Slack messages render in Slack's own shape instead of raw markdown (#1016):
 
 Step-group narration is folded on the character stream rather than on paragraphs, and the final message no longer repeats the step-group narration it already sent (#1010).
 
+## Plan cards (v0.7.0)
+
+A plan renders as a Block Kit card with approval buttons (#3459). `/execute`, `/discard` and `/show-plan` work from the channel, the card is tracked and refreshed on plan events, and a per-session completion queue combines background completions into one guarded resume turn. Approve is offered only where it goes through: a finished turn's cancel token is reaped so the button is not stuck busy, and the checklist caps at 40 rows. A leading Slack mention is stripped before command detection, so `@bot /execute` still reads as a command.
+
 ## Socket Mode
 
 Slack uses Socket Mode (WebSocket) instead of HTTP webhooks, no public URL or ngrok needed. The connection is outbound from your machine.
