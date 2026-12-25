@@ -7583,7 +7583,7 @@ msgstr ""
 
 #: src/getting-started/troubleshooting.md:34
 msgid "\"/Applications/OpenCrabs Desktop.app/Contents/MacOS/opencrabs-gui\""
-msgstr ""
+msgstr "\"/Applications/OpenCrabs Desktop.app/Contents/MacOS/opencrabs-gui\""
 
 #: src/getting-started/troubleshooting.md:37
 msgid ""
@@ -13675,7 +13675,7 @@ msgstr ""
 
 #: src/channels/slack.md:111
 msgid "Plan cards (v0.7.0)"
-msgstr ""
+msgstr "Plan cards (v0.7.0)"
 
 #: src/channels/slack.md:113
 msgid ""
@@ -13688,6 +13688,7 @@ msgid ""
 "leading Slack mention is stripped before command detection, so `@bot /"
 "execute` still reads as a command."
 msgstr ""
+"Plan dirender sebagai kartu Block Kit dengan tombol persetujuan (#3459). `/execute`, `/discard`, dan `/show-plan` berfungsi dari channel, kartu dilacak dan disegarkan pada event plan, dan antrean penyelesaian per session menggabungkan penyelesaian latar belakang menjadi satu giliran resume yang dijaga. Tombol Approve hanya ditawarkan di mana persetujuan lolos: cancel token giliran yang selesai dipanen agar tombol tidak macet sebagai sibuk, dan checklist dibatasi 40 baris. Mention Slack di awal dihapus sebelum deteksi perintah, jadi `@bot /execute` tetap terbaca sebagai perintah."
 
 #: src/channels/slack.md:117
 msgid ""
@@ -14472,6 +14473,7 @@ msgid ""
 "(`[providers.web_search.serpapi]`) join the fan-out, and `keenable_search` "
 "takes an optional `objective`"
 msgstr ""
+"Pencarian web (fan-out multi-mesin; hasil dideduplikasi menurut URL antar mesin, v0.5.4). Keenable bergabung sebagai mesin opsional mulai v0.6.2: aktifkan `[providers.web_search.keenable]` di `config.toml`, kunci opsional. Mulai v0.7.0 Firecrawl (`[providers.web_search.firecrawl]`) dan SerpApi (`[providers.web_search.serpapi]`) bergabung ke fan-out, dan `keenable_search` menerima `objective` opsional"
 
 #: src/brain/tools.md:32
 msgid "`serper_search`"
@@ -14519,7 +14521,7 @@ msgstr ""
 
 #: src/brain/tools.md:40
 msgid "`path`, `mode`"
-msgstr ""
+msgstr "`path`, `mode`"
 
 #: src/brain/tools.md:40
 msgid ""
@@ -14530,6 +14532,7 @@ msgid ""
 "`vision` or `text`, a drawing page read through the vision model and the "
 "text layer validated before it stands in)"
 msgstr ""
+"Ekstrak teks dari PDF, DOCX, XLSX, XLS, XLSM, XLSB, ODS, DOC, PPTX, CSV, HTML, TXT, MD, JSON, XML (v0.3.61 menambah dukungan spreadsheet; v0.3.80 menambah xlsm/xlsb/ods via calamine, .doc lama via rwml, dan ekstraksi kode sumber makro VBA; v0.7.0 menambah pptx dan perutean PDF menurut `mode`: `hybrid` (bawaan), `vision` atau `text`, halaman bergambar dibaca model vision dan lapisan teks divalidasi sebelum menggantikannya)"
 
 #: src/brain/tools.md:46
 msgid "`generate_document`"
@@ -16096,6 +16099,7 @@ msgid ""
 "Collapsible crab cards over a Recents list (v0.7.0), sessions pinned first, "
 "with a find field and a filter for automation sessions"
 msgstr ""
+"Kartu crab yang dapat dilipat di atas daftar Recents (v0.7.0), session disematkan lebih dulu, dengan kolom pencarian dan filter untuk session otomasi"
 
 #: src/features/desktop-app.md:19
 msgid "Topics"
@@ -16214,10 +16218,11 @@ msgid ""
 "collapsible crab cards over a Recents list, and the fold is saved in the "
 "layout (#3338)."
 msgstr ""
+"Mulai v0.7.0 crab yang dipasangkan adalah warga kelas satu jendela. Percakapannya terbuka di panel terbaginya sendiri di samping panel lokal Anda (#3402), menu rail menawarkan tindakan yang sama seperti crab lokal dan menjalankannya di host (#3376), dan composer tetap composer yang sama: slash yang diketik ke crab remote berjalan di crab itu, tempat jawabannya berada (#3365, #3366). Settings, projects, skills, usage, dan Mission Control membaca crab di layar di balik `a2a:manage` (#3394, #3399, #3400). Rail itu sendiri menjadi kartu crab yang dapat dilipat di atas daftar Recents, dan lipatan disimpan di layout (#3338)."
 
 #: src/features/desktop-app.md:39
 msgid "Notifications that open their session (v0.7.0)"
-msgstr ""
+msgstr "Notifikasi yang membuka session-nya (v0.7.0)"
 
 #: src/features/desktop-app.md:41
 msgid ""
@@ -16225,6 +16230,7 @@ msgid ""
 "opens that session in the window. A failed-turn banner carries the same "
 "link, so the notification is a door instead of a dead end (#3427)."
 msgstr ""
+"Banner notifikasi macOS menyebut session asalnya, dan klik membuka session itu di jendela. Banner giliran gagal membawa tautan yang sama, jadi notifikasi adalah pintu, bukan jalan buntu (#3427)."
 
 #: src/features/desktop-app.md:43
 msgid "Custom providers in the models picker"
@@ -17317,6 +17323,7 @@ msgid ""
 "A page on docs.opencrabs.com, opened in your browser. From v0.7.0 the live "
 "site search joins in, with section-level deep links"
 msgstr ""
+"Halaman di docs.opencrabs.com, terbuka di browser Anda. Mulai v0.7.0 pencarian situs langsung ikut bergabung, dengan deep link tingkat bagian"
 
 #: src/features/seeker.md:21
 msgid ""
@@ -17399,6 +17406,7 @@ msgid ""
 "the instant offline catalogue. The sitemap catalogue stays the floor: the "
 "live index adds depth, it never replaces the rows that work offline."
 msgstr ""
+"Mulai v0.7.0 tier docs juga mengkueri indeks pencarian mdBook situs langsung itu sendiri (#3471). Indeks diambil dan di-cache di latar belakang, diurai dan dikueri dengan mesin yang sama yang dipakai situs (`elasticlunr-rs` dipatok demi paritas kueri), dan hit teks penuh dengan deep link tingkat bagian menyatu di bawah katalog offline instan. Katalog sitemap tetap menjadi lantai: indeks langsung menambah kedalaman, tidak pernah menggantikan baris yang berfungsi offline."
 
 #: src/features/seeker.md:45
 msgid "[Desktop app](./desktop-app.md) for the window's own chords"
@@ -17891,7 +17899,7 @@ msgstr ""
 
 #: src/features/split-panes.md:113
 msgid "Remote split panes (v0.7.0)"
-msgstr ""
+msgstr "Panel terbagi remote (v0.7.0)"
 
 #: src/features/split-panes.md:115
 msgid ""
@@ -17904,6 +17912,7 @@ msgid ""
 "target (#3416). The remote conversation draws its host's topic strip (#3408) "
 "and queues its composer while the far side works (#3365)."
 msgstr ""
+"Di app desktop, panel terbagi dapat memuat percakapan crab yang dipasangkan (#3402). Pohon split remote memakai crab sebagai kunci dan menyimpan file layout-nya sendiri, jadi panel remote selamat dari restart di samping panel lokal. `Split |` dan `Split _` membuka panel remote melalui kode panel remote itu sendiri, dan penelusuran panel lokal menata dan mengubah ukurannya seperti panel lain (#3407). Panel pasangan diangkat dan dijatuhkan melalui grip lokal dan target drop (#3416). Percakapan remote menggambar strip topic host-nya (#3408) dan mengantrekan composer-nya selama sisi jauh bekerja (#3365)."
 
 #: src/features/split-panes.md:117
 msgid "Limits"
@@ -19070,7 +19079,7 @@ msgstr ""
 
 #: src/features/plans.md:135
 msgid "Per-plan gate choice (v0.7.0)"
-msgstr ""
+msgstr "Pilihan gate per plan (v0.7.0)"
 
 #: src/features/plans.md:137
 msgid ""
@@ -19081,6 +19090,7 @@ msgid ""
 "running because it spawns no build. The global gate under `ralph_loop.toml` "
 "is unchanged; the waiver is per plan, never a silent global off."
 msgstr ""
+"Plan sekarang mencatat pilihan gate-nya saat init (#3550). `run_gates: false` membebaskan gate perintah mekanis hanya untuk plan itu: daftar perintah kosong adalah pembebasan, penyelesaian mengatakan mengapa tidak menjalankan apa pun, dan task tetap mencatat keyakinan Uncertain alih-alih Verified. Receipt binding tetap berjalan karena tidak memicu build. Gate global di `ralph_loop.toml` tidak berubah; pembebasan berlaku per plan, tidak pernah menjadi off global diam-diam."
 
 #: src/features/plans.md:139
 msgid ""
@@ -19089,6 +19099,7 @@ msgid ""
 "Block Kit card with approval buttons; see [Slack plan cards](../channels/"
 "slack.md#plan-cards-v070)."
 msgstr ""
+"Kartu persetujuan mendapat baris scope (#3542), jadi plan yang Anda setujui menyebut apa yang disentuhnya sebelum Anda menyetujuinya. Di Slack, plan yang sama dirender sebagai kartu Block Kit dengan tombol persetujuan; lihat [Plan card Slack](../channels/slack.md#plan-cards-v070)."
 
 #: src/features/plans.md:141
 msgid "Importing Pre-Defined Plans (v0.3.35)"
@@ -19909,6 +19920,7 @@ msgid ""
 "to chosen sessions behind `a2a:cowork`, enforced on the host; see [Session-"
 "scoped co-work](#session-scoped-co-work-v070)."
 msgstr ""
+"**Session-scoped co-work** (v0.7.0): `connect --sessions` mempersempit pasangan ke session terpilih di balik scope `a2a:cowork`, ditegakkan di host; lihat [Session-scoped co-work](#session-scoped-co-work-v070)."
 
 #: src/features/a2a.md:49
 msgid "Active tasks are persisted to the database and restored on restart."
@@ -20058,7 +20070,7 @@ msgstr ""
 
 #: src/features/a2a.md:106
 msgid "Session-scoped co-work (v0.7.0)"
-msgstr ""
+msgstr "Session-scoped co-work (v0.7.0)"
 
 #: src/features/a2a.md:108
 msgid ""
@@ -20071,6 +20083,7 @@ msgid ""
 "default `read,send` pairing still uploads an attachment (#3476), and a send "
 "binds an unbound context to the session it names (#3375)."
 msgstr ""
+"Mulai v0.7.0 pasangan dapat dipersempit ke session terpilih (#3447). `opencrabs connect --sessions` mencetak kode yang membawa pilihan session, dan scope `a2a:cowork` menjaganya di host: crab yang dipasangkan hanya melihat session yang disebut pemilih, ditegakkan di tempat session berada, bukan di tempat kode diketik. Pemilih emisi memilih yang dilihat crab lain, dan pemilih session di TUI dan desktop menawarkan pilih-semua dan pelipatan topics. Pasangan bawaan `read,send` tetap mengunggah lampiran (#3476), dan send mengikat konteks yang belum terikat ke session yang disebutnya (#3375)."
 
 #: src/features/a2a.md:110
 msgid "Session writes and remote tool approval (v0.6.2)"
@@ -26899,7 +26912,7 @@ msgstr ""
 
 #: src/features/usage-dashboard.md:103
 msgid "The desktop dashboard rebuild (v0.7.0)"
-msgstr ""
+msgstr "Pembangunan ulang dashboard desktop (v0.7.0)"
 
 #: src/features/usage-dashboard.md:105
 msgid ""
@@ -26914,6 +26927,7 @@ msgid ""
 "summary cards drop their trend strips (#3446, #3448). On a paired crab the "
 "window reads the host's ledger behind `a2a:manage` (#3394, #3400)."
 msgstr ""
+"Jendela usage desktop dibangun ulang di sekitar dashboard terbatas (#3435): data desktop terkurasi, navigasi periode disematkan di atas ledger, dan warna grafik berasal dari accent aktif alih-alih palet tetap. Grafik harian terbaca saat hover, token dan panggilan sehari muncul di bawah kursor (#3498). Meter token bertingkat menunjukkan posisi jendela konteks (#3499), dan panel rincian harga cache bertema merinci biaya baca dan tulis cache (#3502). Tabel dan grafik aman saat menyusut: petunjuk footer tetap tertampung, grafik harian mengisi dan memberi label setiap hari, dan kartu ringkasan melepas strip trennya (#3446, #3448). Pada crab yang dipasangkan, jendela membaca ledger host di balik `a2a:manage` (#3394, #3400)."
 
 #: src/features/usage-dashboard.md:111
 msgid "Cycle focus between panels"

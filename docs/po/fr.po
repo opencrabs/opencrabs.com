@@ -7680,7 +7680,7 @@ msgstr ""
 
 #: src/getting-started/troubleshooting.md:34
 msgid "\"/Applications/OpenCrabs Desktop.app/Contents/MacOS/opencrabs-gui\""
-msgstr ""
+msgstr "\"/Applications/OpenCrabs Desktop.app/Contents/MacOS/opencrabs-gui\""
 
 #: src/getting-started/troubleshooting.md:37
 msgid ""
@@ -13780,7 +13780,7 @@ msgstr ""
 
 #: src/channels/slack.md:111
 msgid "Plan cards (v0.7.0)"
-msgstr ""
+msgstr "Plan cards (v0.7.0)"
 
 #: src/channels/slack.md:113
 msgid ""
@@ -13793,6 +13793,7 @@ msgid ""
 "leading Slack mention is stripped before command detection, so `@bot /"
 "execute` still reads as a command."
 msgstr ""
+"Un plan est rendu comme une carte Block Kit avec des boutons d’approbation (#3459). `/execute`, `/discard` et `/show-plan` fonctionnent depuis le channel, la carte est suivie et rafraîchie sur les événements de plan, et une file d’achèvement par session combine les achèvements en arrière-plan en un seul tour de reprise gardé. Le bouton Approve n’est proposé que là où l’approbation passe : le cancel token d’un tour terminé est récupéré pour que le bouton ne reste pas bloqué comme occupé, et la checklist est plafonnée à 40 lignes. Une mention Slack en tête est retirée avant la détection de commande, donc `@bot /execute` est toujours lu comme une commande."
 
 #: src/channels/slack.md:117
 msgid ""
@@ -14577,6 +14578,7 @@ msgid ""
 "(`[providers.web_search.serpapi]`) join the fan-out, and `keenable_search` "
 "takes an optional `objective`"
 msgstr ""
+"Recherche web (fan-out multi-moteur ; résultats dédupliqués par URL entre moteurs, v0.5.4). Keenable rejoint comme moteur optionnel à partir de v0.6.2 : activez `[providers.web_search.keenable]` dans `config.toml`, clé optionnelle. À partir de v0.7.0 Firecrawl (`[providers.web_search.firecrawl]`) et SerpApi (`[providers.web_search.serpapi]`) rejoignent le fan-out, et `keenable_search` accepte un `objective` optionnel"
 
 #: src/brain/tools.md:32
 msgid "`serper_search`"
@@ -14624,7 +14626,7 @@ msgstr ""
 
 #: src/brain/tools.md:40
 msgid "`path`, `mode`"
-msgstr ""
+msgstr "`path`, `mode`"
 
 #: src/brain/tools.md:40
 msgid ""
@@ -14635,6 +14637,7 @@ msgid ""
 "`vision` or `text`, a drawing page read through the vision model and the "
 "text layer validated before it stands in)"
 msgstr ""
+"Extrait le texte de PDF, DOCX, XLSX, XLS, XLSM, XLSB, ODS, DOC, PPTX, CSV, HTML, TXT, MD, JSON, XML (v0.3.61 a ajouté la prise en charge des tableurs ; v0.3.80 a ajouté xlsm/xlsb/ods via calamine, .doc hérité via rwml, et l’extraction du code source des macros VBA ; v0.7.0 a ajouté pptx et le routage PDF par `mode` : `hybrid` (par défaut), `vision` ou `text`, une page avec dessin lue par le modèle de vision et la couche de texte validée avant de la remplacer)"
 
 #: src/brain/tools.md:46
 msgid "`generate_document`"
@@ -16201,6 +16204,7 @@ msgid ""
 "Collapsible crab cards over a Recents list (v0.7.0), sessions pinned first, "
 "with a find field and a filter for automation sessions"
 msgstr ""
+"Cartes de crab repliables au-dessus d’une liste Recents (v0.7.0), sessions épinglées en premier, avec un champ de recherche et un filtre pour les sessions d’automatisation"
 
 #: src/features/desktop-app.md:19
 msgid "Topics"
@@ -16319,10 +16323,11 @@ msgid ""
 "collapsible crab cards over a Recents list, and the fold is saved in the "
 "layout (#3338)."
 msgstr ""
+"À partir de v0.7.0 le crab appairé est un citoyen de première classe de la fenêtre. Sa conversation s’ouvre dans son propre volet divisé à côté du vôtre local (#3402), le menu du rail offre les mêmes actions que celles d’un crab local et les exécute sur l’hôte (#3376), et le composer est le même composer : un slash tapé vers un crab distant s’exécute sur ce crab, où vit sa réponse (#3365, #3366). Settings, projects, skills, usage et Mission Control lisent le crab à l’écran derrière `a2a:manage` (#3394, #3399, #3400). Le rail lui-même devient des cartes de crab repliables au-dessus d’une liste Recents, et le repli est enregistré dans le layout (#3338)."
 
 #: src/features/desktop-app.md:39
 msgid "Notifications that open their session (v0.7.0)"
-msgstr ""
+msgstr "Notifications qui ouvrent leur session (v0.7.0)"
 
 #: src/features/desktop-app.md:41
 msgid ""
@@ -16330,6 +16335,7 @@ msgid ""
 "opens that session in the window. A failed-turn banner carries the same "
 "link, so the notification is a door instead of a dead end (#3427)."
 msgstr ""
+"Une bannière de notification macOS nomme la session dont elle vient, et un clic ouvre cette session dans la fenêtre. Une bannière de tour échoué porte le même lien, donc la notification est une porte au lieu d’une impasse (#3427)."
 
 #: src/features/desktop-app.md:43
 msgid "Custom providers in the models picker"
@@ -17424,6 +17430,7 @@ msgid ""
 "A page on docs.opencrabs.com, opened in your browser. From v0.7.0 the live "
 "site search joins in, with section-level deep links"
 msgstr ""
+"Une page sur docs.opencrabs.com, ouverte dans votre navigateur. À partir de v0.7.0 la recherche du site en direct s’ajoute, avec des deep links au niveau de la section"
 
 #: src/features/seeker.md:21
 msgid ""
@@ -17507,6 +17514,7 @@ msgid ""
 "the instant offline catalogue. The sitemap catalogue stays the floor: the "
 "live index adds depth, it never replaces the rows that work offline."
 msgstr ""
+"À partir de v0.7.0 le tier de docs interroge aussi l’index de recherche mdBook du site en direct lui-même (#3471). L’index est récupéré et mis en cache en arrière-plan, analysé et interrogé avec le même moteur que le site (`elasticlunr-rs` épinglé pour la parité de requête), et les hits plein texte avec deep links au niveau de la section fusionnent sous le catalogue offline instantané. Le catalogue du sitemap reste le plancher : l’index en direct ajoute de la profondeur, il ne remplace jamais les lignes qui fonctionnent offline."
 
 #: src/features/seeker.md:45
 msgid "[Desktop app](./desktop-app.md) for the window's own chords"
@@ -17999,7 +18007,7 @@ msgstr ""
 
 #: src/features/split-panes.md:113
 msgid "Remote split panes (v0.7.0)"
-msgstr ""
+msgstr "Volets divisés distants (v0.7.0)"
 
 #: src/features/split-panes.md:115
 msgid ""
@@ -18012,6 +18020,7 @@ msgid ""
 "target (#3416). The remote conversation draws its host's topic strip (#3408) "
 "and queues its composer while the far side works (#3365)."
 msgstr ""
+"Dans l’app de bureau, un volet divisé peut contenir la conversation d’un crab appairé (#3402). L’arbre de splits distant est indexé par le crab et garde son propre fichier de layout, donc un volet distant survit à un redémarrage à côté des locaux. `Split |` et `Split _` ouvrent un volet distant via le code du panneau distant lui-même, et le parcours local des volets le dispose et le redimensionne comme n’importe quel autre volet (#3407). Les volets appairés sont saisis et déposés via le grip local et la cible de drop (#3416). La conversation distante dessine le bandeau de topics de son hôte (#3408) et met son composer en file pendant que le côté distant travaille (#3365)."
 
 #: src/features/split-panes.md:117
 msgid "Limits"
@@ -19178,7 +19187,7 @@ msgstr ""
 
 #: src/features/plans.md:135
 msgid "Per-plan gate choice (v0.7.0)"
-msgstr ""
+msgstr "Choix de gate par plan (v0.7.0)"
 
 #: src/features/plans.md:137
 msgid ""
@@ -19189,6 +19198,7 @@ msgid ""
 "running because it spawns no build. The global gate under `ralph_loop.toml` "
 "is unchanged; the waiver is per plan, never a silent global off."
 msgstr ""
+"Un plan enregistre désormais son choix de gate à l’init (#3550). `run_gates: false` dispense la porte mécanique de commandes pour ce plan seul : une liste de commandes vide est une dispense, l’achèvement dit pourquoi rien n’a été exécuté, et la task enregistre toujours une croyance Uncertain au lieu d’une Verified. Le receipt binding continue de tourner car il ne lance aucun build. La porte globale sous `ralph_loop.toml` est inchangée ; la dispense est par plan, jamais un off global silencieux."
 
 #: src/features/plans.md:139
 msgid ""
@@ -19197,6 +19207,7 @@ msgid ""
 "Block Kit card with approval buttons; see [Slack plan cards](../channels/"
 "slack.md#plan-cards-v070)."
 msgstr ""
+"La carte d’approbation gagne une ligne de scope (#3542), donc le plan que vous approuvez nomme ce qu’il touche avant que vous l’approuviez. Dans Slack, le même plan est rendu comme une carte Block Kit avec des boutons d’approbation ; voir [Plan cards Slack](../channels/slack.md#plan-cards-v070)."
 
 #: src/features/plans.md:141
 msgid "Importing Pre-Defined Plans (v0.3.35)"
@@ -20018,6 +20029,7 @@ msgid ""
 "to chosen sessions behind `a2a:cowork`, enforced on the host; see [Session-"
 "scoped co-work](#session-scoped-co-work-v070)."
 msgstr ""
+"**Session-scoped co-work** (v0.7.0) : `connect --sessions` restreint un appairage aux sessions choisies derrière un scope `a2a:cowork`, appliqué côté hôte ; voir [Session-scoped co-work](#session-scoped-co-work-v070)."
 
 #: src/features/a2a.md:49
 msgid "Active tasks are persisted to the database and restored on restart."
@@ -20168,7 +20180,7 @@ msgstr ""
 
 #: src/features/a2a.md:106
 msgid "Session-scoped co-work (v0.7.0)"
-msgstr ""
+msgstr "Session-scoped co-work (v0.7.0)"
 
 #: src/features/a2a.md:108
 msgid ""
@@ -20181,6 +20193,7 @@ msgid ""
 "default `read,send` pairing still uploads an attachment (#3476), and a send "
 "binds an unbound context to the session it names (#3375)."
 msgstr ""
+"À partir de v0.7.0 un appairage peut être restreint aux sessions choisies (#3447). `opencrabs connect --sessions` frappe un code qui porte une sélection de sessions, et le scope `a2a:cowork` le garde côté hôte : le crab appairé ne voit que les sessions que le sélecteur a nommées, appliqué là où vivent les sessions, pas là où le code a été tapé. Le sélecteur de frappe choisit ce que voit l’autre crab, et un sélecteur de session sur TUI et bureau offre tout-sélectionner et le repli des topics. Un appairage par défaut `read,send` téléverse toujours une pièce jointe (#3476), et un send lie un contexte non lié à la session qu’il nomme (#3375)."
 
 #: src/features/a2a.md:110
 msgid "Session writes and remote tool approval (v0.6.2)"
@@ -27009,7 +27022,7 @@ msgstr ""
 
 #: src/features/usage-dashboard.md:103
 msgid "The desktop dashboard rebuild (v0.7.0)"
-msgstr ""
+msgstr "La reconstruction du dashboard de bureau (v0.7.0)"
 
 #: src/features/usage-dashboard.md:105
 msgid ""
@@ -27024,6 +27037,7 @@ msgid ""
 "summary cards drop their trend strips (#3446, #3448). On a paired crab the "
 "window reads the host's ledger behind `a2a:manage` (#3394, #3400)."
 msgstr ""
+"La fenêtre d’usage du bureau est reconstruite autour d’un dashboard borné (#3435) : données de bureau curées, navigation par période épinglée au-dessus du ledger, et couleurs des graphiques dérivées de l’accent actif au lieu d’une palette fixe. Le graphique quotidien se lit au survol, les tokens et appels d’un jour apparaissant sous le curseur (#3498). Un compteur de tokens gradué montre où en est la fenêtre de contexte (#3499), et un panneau de détail des prix de cache thématisé détaille ce que coûtent les lectures et écritures de cache (#3502). Tables et graphiques sont sûrs au rétrécissement : les indices de pied de page restent contenus, le graphique quotidien remplit et étiquette chaque jour, et les cartes de résumé abandonnent leurs bandes de tendance (#3446, #3448). Sur un crab appairé, la fenêtre lit le ledger de l’hôte derrière `a2a:manage` (#3394, #3400)."
 
 #: src/features/usage-dashboard.md:111
 msgid "Cycle focus between panels"
