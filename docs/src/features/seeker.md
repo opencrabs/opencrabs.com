@@ -17,7 +17,7 @@ It replaced the old command palette, and the difference is the point. A palette 
 | Skill | A skill from `skills/`, described in its own words |
 | User command | A command from your own `commands.toml` |
 | Channel | A messaging channel the agent can be reached on. Picking the row starts its setup |
-| Docs | A page on docs.opencrabs.com, opened in your browser |
+| Docs | A page on docs.opencrabs.com, opened in your browser. From v0.7.0 the live site search joins in, with section-level deep links |
 | New session | The row you get when nothing matched: it starts a fresh session with your typed text as the request |
 
 ## How matching works
@@ -37,6 +37,8 @@ From v0.6.1, when Seeker carries a voice recording, its orb is rendered by a pro
 The documentation rows are not a hand-picked sample. The index is the site's own table of contents, generated from the published sitemap by `scripts/gen-docs-index.py`, and a test pins the coverage: a page that ships without a row fails the suite instead of quietly missing from the card.
 
 The case studies are deliberately left out. With them indexed, the word `telegram` armed a story above the setup page that answers the question, and a search that lands you on an anecdote is worse than no result.
+
+From v0.7.0 the docs tier also queries the live site's own mdBook search index (#3471). The index is fetched and cached in the background, parsed and queried with the same engine the site uses (`elasticlunr-rs` pinned for query parity), and full-text hits with section-level deep links merge under the instant offline catalogue. The sitemap catalogue stays the floor: the live index adds depth, it never replaces the rows that work offline.
 
 ## Related
 
