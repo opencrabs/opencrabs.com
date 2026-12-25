@@ -2,7 +2,7 @@
 
 **OpenCrabs** is a self-hosted, provider-agnostic AI orchestration agent that runs as a single Rust binary. It automates your terminal, browser, channels (Telegram/Discord/Slack/WhatsApp/Trello), and codebase, all while respecting your privacy and keeping you in control.
 
-**14,441 tests** across providers, tools, channels, TUI, self-healing, and browser automation.
+**15,527 tests** across providers, tools, channels, TUI, self-healing, and browser automation.
 
 ## What Makes OpenCrabs Different
 
@@ -137,6 +137,18 @@
 - **A Windows exe that starts on a clean install (v0.6.0)**: the zip carries the four MSVC runtime DLLs beside both exes, so the archive starts with no Visual Studio and no vc_redist, and CI reads the PE import table so a regression cannot ship (#2257)
 - **An idle split window stops burning frames (v0.6.0)**: the rail's animation probe now resolves on the repaint cadence and its answer is reused in between, and the status row is resolved once per frame for every leaf instead of twice each (#2909)
 - **Your session titles stay the ones you gave them (v0.6.0)**: drift retitling applies to channel sessions only, because a short hand-picked title is nearly always word-disjoint from the last few turns and applying drift there renamed local sessions against the owner's will (#2882)
+- **A paired crab is a first-class citizen of the desktop (v0.7.0)**: a remote conversation opens in its own split pane, the rail menu and composer act on the host exactly as they do locally, and settings, projects, skills, usage and Mission Control read the crab on screen behind `a2a:manage` (#3402, #3376, #3365, #3394, #3399, #3400)
+- **The rail becomes collapsible crab cards over a Recents list (v0.7.0)**: each crab a collapsible session card, a nested row keeps its facts and sheds its bulk, five doors open over Recents, and the nav fold is saved in the layout (#3338)
+- **Usage rebuilt around a bounded dashboard (v0.7.0)**: curated desktop data, period navigation pinned above the ledger, chart colors from the active accent, a day's tokens and calls on hover, a graduated token meter and a themed cache price breakdown panel (#3435, #3498, #3499, #3502)
+- **The Seeker searches the live docs (v0.7.0)**: the live mdBook search index is fetched and cached in the background, parsed and queried with the same engine the site uses, and full-text hits with section-level deep links merge into the docs tier (#3471)
+- **Office files and hybrid-vision PDFs open in the reader (v0.7.0)**: pptx reads back through the shared Office text cores, and PDF pages route by `mode` (`hybrid` by default, `vision` or `text`), a drawing page read through the vision model and the text layer validated before it stands in (#3487)
+- **Firecrawl and SerpApi join web search (v0.7.0)**: two more engines in the fan-out, and `keenable_search` takes an optional objective (#3191, #3192, #3425)
+- **Slack plan cards with approval buttons (v0.7.0)**: a Block Kit renderer, `/execute`, `/discard` and `/show-plan` wired, cards tracked and refreshed on plan events, and a per-session completion queue with an atomic resume-turn guard (#3459)
+- **Co-work pairing narrows to chosen sessions (v0.7.0)**: `connect --sessions` mints a narrowed code behind an `a2a:cowork` scope with a host-side session gate, the mint picker picks what the other crab sees, and a session picker on TUI and desktop offers select-all and topic folding (#3447)
+- **macOS notification banners open their session (v0.7.0)**: a failed-turn banner names its session and a click opens it, with `opencrabs://` URLs registered on the Application builder (#3427)
+- **The plan records its gate choice at init (v0.7.0)**: an empty command list waives commands per plan while keeping the receipts and saying why it ran nothing, and the approval card grows a scope row (#3550, #3542)
+- **Connect any crab from the settings table (v0.7.0)**: typed and masked rows, the home crab's own name persisted and painted, paired rows read-only on the wire, a local connect editor on TUI, and both crab menus deep-link the settings modal
+- **Auto commands probe and detach (v0.7.0)**: the manager reads a process's parent and tests descent, runs a command under a probe and detaches past the window, and the vocabulary gate retires (#3360)
 - **One switch between your crab and a paired one (v0.6.2)**: the desktop app pairs with a crab on another machine, a swap rereads every store, and an open remote conversation follows its turn live (#3245, #3250)
 - **Remote tool approval with replay (v0.6.2)**: a remote turn that needs a tool approval publishes `approval_requested` on the session's event stream, the paired desktop app answers from a card above the composer, and a waiting approval survives a restart (#3249, #3251)
 - **Session writes over A2A behind `a2a:manage` (v0.6.2)**: `connect --scopes read,send,manage` mints it, `session/create` through `session/topics-merge` land on the remote crab, and the default scopes stay `read,send` (#3248)
