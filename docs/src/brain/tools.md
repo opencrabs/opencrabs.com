@@ -28,7 +28,7 @@ The line operations in `edit_file` (`replace_lines`, `insert_line`, `delete_line
 
 | Tool | Parameters | Description |
 |------|-----------|-------------|
-| `web_search` | `query` | Search the web (multi-engine fan-out; results deduped by URL across engines, v0.5.4). Keenable joins as an optional engine from v0.6.2: enable `[providers.web_search.keenable]` in `config.toml`, key optional |
+| `web_search` | `query` | Search the web (multi-engine fan-out; results deduped by URL across engines, v0.5.4). Keenable joins as an optional engine from v0.6.2: enable `[providers.web_search.keenable]` in `config.toml`, key optional. From v0.7.0 Firecrawl (`[providers.web_search.firecrawl]`) and SerpApi (`[providers.web_search.serpapi]`) join the fan-out, and `keenable_search` takes an optional `objective` |
 | `serper_search` | `query` | Google SERP results via Serper; set the key in `keys.toml` (serper.dev) (v0.5.4) |
 | `web_scrape` | `url` | Native URL-to-markdown scraping with SSRF protection, sitemap crawling, JS-shell detection (v0.3.60) |
 | `http_request` | `method`, `url`, `headers`, `body` | Make HTTP requests |
@@ -37,7 +37,7 @@ The line operations in `edit_file` (`replace_lines`, `insert_line`, `delete_line
 
 | Tool | Parameters | Description |
 |------|-----------|-------------|
-| `parse_document` | `path` | Extract text from PDF, DOCX, XLSX, XLS, XLSM, XLSB, ODS, DOC, CSV, HTML, TXT, MD, JSON, XML (v0.3.61 added spreadsheet support; v0.3.80 added xlsm/xlsb/ods via calamine, legacy .doc via rwml, and VBA macro source extraction from macro-enabled workbooks) |
+| `parse_document` | `path`, `mode` | Extract text from PDF, DOCX, XLSX, XLS, XLSM, XLSB, ODS, DOC, PPTX, CSV, HTML, TXT, MD, JSON, XML (v0.3.61 added spreadsheet support; v0.3.80 added xlsm/xlsb/ods via calamine, legacy .doc via rwml, and VBA macro source extraction; v0.7.0 added pptx and PDF `mode` routing: `hybrid` (default), `vision` or `text`, a drawing page read through the vision model and the text layer validated before it stands in) |
 
 ## Document Generation
 
