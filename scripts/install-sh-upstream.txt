@@ -1,8 +1,8 @@
 src/root-files/install.sh is a vendored copy of
 opencrabs/opencrabs:src/scripts/install.sh
 
-upstream commit: c854090f55e39909f167b01ba86b0ec89fc87e82
-copied:          2026-11-14
+upstream commit: ffe29b2f4a71f2b623f90b585d83306bc46c445c
+copied:          2026-12-30
 local divergence: none
 
 This copy is byte identical to that upstream commit. The launch hand-off and
@@ -17,7 +17,10 @@ shipping OpenCrabs.app and this copy kept demanding a loose `opencrabs` file, so
 every macOS install failed at the layout check (#62). It drifted again in the
 other direction afterwards: the site copy knew `--no-launch` and nothing about
 `--client`, so the download page asked which client the reader wanted and then
-handed the flag to a script that rejected it (#2931).
+handed the flag to a script that rejected it (#2931). It drifted a third time:
+the Linux runtime libraries fix landed upstream on Dec 19 (#3421) and sat there
+for 11 days while this copy stayed on the November script, so a fresh VPS hit
+exit 127 from the one-liner.
 
 To re-vendor after changing the upstream installer:
 

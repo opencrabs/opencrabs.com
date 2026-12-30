@@ -236,11 +236,17 @@ if [ "$DRY_RUN" -eq 1 ]; then
     info "Dry run: would land OpenCrabs Desktop.app in ${APP_DIR}"
   [ "$OS" = "linux" ] && [ "$CLIENT" != "terminal" ] &&
     info "Dry run: would install opencrabs-gui and its launcher entry"
+  [ "$WITH_DEPS" -eq 1 ] && [ "$OS" = "linux" ] &&
+    info "Dry run: would also install the Linux runtime libraries (libgomp, libstdc++, OpenSSL 3, ALSA)"
   [ "$WITH_DEPS" -eq 1 ] && info "Dry run: would also make sure poppler (pdftoppm) is present"
   [ "$WITH_PATH_ENTRY" -eq 1 ] &&
     info "Dry run: would add ${INSTALL_DIR} to your shell startup file if it is not already on PATH"
   [ "$WITH_LAUN" -eq 1 ] &&
     info "Dry run: would start OpenCrabs when the install finishes"
+  if [ "$OS" = "macos" ]; then
+    info "macOS: remove quarantine from the installed app with: xattr -dr com.apple.quarantine \"${APP_DIR}/OpenCrabs Desktop.app\""
+    info "macOS: enable System Settings > Privacy & Security > Full Disk Access for the app or terminal you use."
+  fi
   exit 0
 fi
 
@@ -279,6 +285,23 @@ fi
 info "Extracting..."
 tar xzf "${TMPDIR}/${FILENAME}" -C "$TMPDIR"
 
+[ -f "${TMPDIR}/README.txt" ] ||
+  error "${FILENAME} has no README.txt with its install and permission steps.
+   Refusing a partial archive. For the first desktop release, pass --version v0.6.0."
+if [ "$CLIENT" != "desktop" ] && [ ! -d "${TMPDIR}/OpenCrabs.app" ] && [ ! -f "${TMPDIR}/opencrabs" ]; then
+  error "${FILENAME} has no terminal client.
+   Nothing was installed. Choose an archive with opencrabs or OpenCrabs.app."
+fi
+if [ "$CLIENT" != "terminal" ]; then
+  if [ "$OS" = "macos" ] && [ ! -d "${TMPDIR}/OpenCrabs Desktop.app" ]; then
+    error "${FILENAME} has no OpenCrabs Desktop.app.
+   Nothing was installed. The first desktop release is v0.6.0; pass --version v0.6.0."
+  elif [ "$OS" = "linux" ] && [ ! -f "${TMPDIR}/opencrabs-gui" ]; then
+    error "${FILENAME} has no opencrabs-gui desktop client.
+   Nothing was installed. The first desktop release is v0.6.0; pass --version v0.6.0."
+  fi
+fi
+
 as_root mkdir -p "$INSTALL_DIR"
 
 if [ -d "${TMPDIR}/OpenCrabs.app" ]; then
@@ -294,20 +317,14 @@ if [ -d "${TMPDIR}/OpenCrabs.app" ]; then
     info "Installed OpenCrabs.app in ${APP_DIR}, CLI linked into ${INSTALL_DIR}"
   fi
 
-  # The window's own bundle, when the archive carries one. OpenCrabs.app has to
-  # keep the CLI's executable name for /evolve, so double-clicking it opens the
-  # terminal client; this is the entry that opens the window. cp -R follows the
-  # archive's hard link and writes a real file, so the installed copy does not
-  # depend on the other bundle staying put.
+  # The preflight proves this bundle exists before any binary is installed.
+  # cp -R follows the archive's hard link and writes a real file, so the
+  # installed copy does not depend on the other bundle staying put.
   if [ "$CLIENT" != "terminal" ]; then
-    if [ -d "${TMPDIR}/OpenCrabs Desktop.app" ]; then
-      as_root mkdir -p "$APP_DIR"
-      as_root rm -rf "${APP_DIR}/OpenCrabs Desktop.app"
-      as_root cp -R "${TMPDIR}/OpenCrabs Desktop.app" "${APP_DIR}/OpenCrabs Desktop.app"
-      info "Installed OpenCrabs Desktop.app in ${APP_DIR}"
-    else
-      warn "This release ships no OpenCrabs Desktop.app, so only the terminal client is available."
-    fi
+    as_root mkdir -p "$APP_DIR"
+    as_root rm -rf "${APP_DIR}/OpenCrabs Desktop.app"
+    as_root cp -R "${TMPDIR}/OpenCrabs Desktop.app" "${APP_DIR}/OpenCrabs Desktop.app"
+    info "Installed OpenCrabs Desktop.app in ${APP_DIR}"
   fi
 else
   # Loose-binary layout, which is Linux and macOS before v0.5.12. Both clients
@@ -319,12 +336,8 @@ else
     info "OpenCrabs ${TAG} installed to ${INSTALL_DIR}/opencrabs"
   fi
   if [ "$CLIENT" != "terminal" ]; then
-    if [ -f "${TMPDIR}/opencrabs-gui" ]; then
-      as_root install -m 755 "${TMPDIR}/opencrabs-gui" "${INSTALL_DIR}/opencrabs-gui"
-      info "OpenCrabs Desktop ${TAG} installed to ${INSTALL_DIR}/opencrabs-gui"
-    else
-      warn "This release ships no opencrabs-gui, so only the terminal client is available."
-    fi
+    as_root install -m 755 "${TMPDIR}/opencrabs-gui" "${INSTALL_DIR}/opencrabs-gui"
+    info "OpenCrabs Desktop ${TAG} installed to ${INSTALL_DIR}/opencrabs-gui"
   fi
 fi
 
@@ -354,6 +367,15 @@ if [ "$OS" = "linux" ]; then
   if [ -f "${TMPDIR}/opencrabs.png" ]; then
     mkdir -p "$ICONS_DIR"
     install -m 644 "${TMPDIR}/opencrabs.png" "${ICONS_DIR}/opencrabs.png"
+  fi
+
+  if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+    gtk-update-icon-cache -f -t "$HOME/.local/share/icons/hicolor" >/dev/null 2>&1 ||
+      warn "Could not refresh the hicolor icon cache; the desktop environment may update it later"
+  fi
+  if command -v update-desktop-database >/dev/null 2>&1; then
+    update-desktop-database "$APPS_DIR" >/dev/null 2>&1 ||
+      warn "Could not refresh the desktop database; the desktop environment may update it later"
   fi
 fi
 
@@ -387,10 +409,43 @@ install_poppler() {
   fi
 }
 
+# The shipped Linux binary links these at load time (objdump -p NEEDED on the
+# release asset): libgomp.so.1, libstdc++.so.6, libssl.so.3/libcrypto.so.3 and
+# libasound.so.2. A minimal/VPS image has none of them, so the loader refuses to
+# start the binary and every command exits 127. Install the same set CI checks
+# with (scripts/check-linux-asset-starts.sh). Best effort and opt-out like
+# poppler: on failure print the exact command instead of leaving the user with a
+# binary that will not run. macOS and Windows need nothing here.
+install_runtime_libs() {
+  [ "$OS" = "linux" ] || return 0
+  info "Installing Linux runtime libraries the binary links at load time..."
+  if command -v apt-get >/dev/null 2>&1; then
+    if ! {
+      as_root env DEBIAN_FRONTEND=noninteractive apt-get update -qq &&
+        as_root env DEBIAN_FRONTEND=noninteractive apt-get install -y libgomp1 libstdc++6 libssl3t64 libasound2t64
+    }; then
+      warn "Could not install the runtime libraries. Run this yourself, then start opencrabs:"
+      warn "  sudo apt-get install libgomp1 libstdc++6 libssl3t64 libasound2t64"
+    fi
+  elif command -v dnf >/dev/null 2>&1; then
+    as_root dnf install -y libgomp openssl-libs alsa-lib libstdc++ ||
+      warn "Could not install the runtime libraries. Run: sudo dnf install libgomp openssl-libs alsa-lib libstdc++"
+  elif command -v pacman >/dev/null 2>&1; then
+    as_root pacman -S --noconfirm --needed gcc-libs openssl alsa-lib ||
+      warn "Could not install the runtime libraries. Run: sudo pacman -S gcc-libs openssl alsa-lib"
+  else
+    warn "No supported package manager detected (apt/dnf/pacman). The binary needs libgomp, libstdc++, OpenSSL 3 and ALSA (libasound.so.2):"
+    warn "  Debian/Ubuntu: sudo apt-get install libgomp1 libstdc++6 libssl3t64 libasound2t64"
+    warn "  Fedora/RHEL:   sudo dnf install libgomp openssl-libs alsa-lib libstdc++"
+    warn "  Arch:          sudo pacman -S gcc-libs openssl alsa-lib"
+  fi
+}
+
 if [ "$WITH_DEPS" -eq 1 ]; then
+  install_runtime_libs
   install_poppler
 else
-  info "Skipped poppler (--no-deps), so PDF page rendering needs it installed by hand"
+  info "Skipped runtime libraries and poppler (--no-deps). On Linux the binary needs libgomp, libstdc++, OpenSSL 3 and ALSA installed by hand, and PDF rendering needs poppler"
 fi
 
 case ":${PATH}:" in
@@ -425,14 +480,27 @@ case ":${PATH}:" in
     ;;
 esac
 
-# Report success only when the command a user will type actually resolves.
-# A caller that asked for --no-path manages PATH itself, so a missing entry
-# there is the requested outcome, not a failure.
-if [ "$WITH_PATH_ENTRY" -eq 1 ]; then
+# Report success only when a terminal client was installed and its command
+# resolves. A desktop-only install deliberately has no CLI. A caller that
+# asked for --no-path manages PATH itself, so a missing entry is not a failure.
+if [ "$CLIENT" != "desktop" ] && [ "$WITH_PATH_ENTRY" -eq 1 ]; then
   command -v opencrabs >/dev/null 2>&1 ||
     error "opencrabs was installed but is not callable.
    Add this line to your shell startup file and open a new terminal:
      export PATH=\"${INSTALL_DIR}:\$PATH\""
+fi
+
+# The apps are unsigned, so a browser-downloaded copy needs its quarantine
+# removed after it is installed. Explain the permission before handing over.
+# Only a real terminal may open System Settings; unattended runs stay quiet.
+if [ "$OS" = "macos" ]; then
+  info "macOS: remove quarantine from each app you installed, for example:"
+  info "  xattr -dr com.apple.quarantine \"${APP_DIR}/OpenCrabs Desktop.app\""
+  info "Then enable System Settings > Privacy & Security > Full Disk Access for the app, or for the terminal that runs opencrabs."
+  if [ "$INTERACTIVE" -eq 1 ] && [ "$WITH_LAUN" -eq 1 ] && command -v open >/dev/null 2>&1; then
+    open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles" ||
+      warn "Could not open Full Disk Access settings. Open them from System Settings manually."
+  fi
 fi
 
 # Hand the terminal to the crab. A one-liner that installs and then asks for a
@@ -455,6 +523,36 @@ else
   # and gives the user their prompt back when they quit.
   launch_status=0
   "${INSTALL_DIR}/opencrabs" </dev/tty || launch_status=$?
-  [ "$launch_status" -eq 0 ] ||
-    warn "OpenCrabs exited with status ${launch_status}. Run 'opencrabs' to try again."
+  if [ "$launch_status" -ne 0 ]; then
+    if [ "$launch_status" -eq 127 ] && [ "$OS" = "linux" ]; then
+      # 127 here is the loader refusing a missing NEEDED library, not a crash.
+      # Probe with --version (no TUI, fails fast) to capture the loader message
+      # and name the package, instead of the useless "run it again". The probe
+      # itself exits 127, so guard it: set -e would otherwise kill the script.
+      loader_err="$("${INSTALL_DIR}/opencrabs" --version 2>&1 >/dev/null || true)"
+      missing_so="$(printf '%s\n' "$loader_err" | sed -n 's/.*error while loading shared libraries: \([^:]*\):.*/\1/p' | head -n1 || true)"
+      if [ -n "$missing_so" ]; then
+        warn "OpenCrabs cannot start: the loader is missing ${missing_so}."
+        case "$missing_so" in
+          libasound.so.*) pkg_apt="libasound2t64"; pkg_dnf="alsa-lib"; pkg_pacman="alsa-lib" ;;
+          libgomp.so.*) pkg_apt="libgomp1"; pkg_dnf="libgomp"; pkg_pacman="gcc-libs" ;;
+          libstdc++.so.*) pkg_apt="libstdc++6"; pkg_dnf="libstdc++"; pkg_pacman="gcc-libs" ;;
+          libssl.so.* | libcrypto.so.*) pkg_apt="libssl3t64"; pkg_dnf="openssl-libs"; pkg_pacman="openssl" ;;
+          *) pkg_apt=""; pkg_dnf=""; pkg_pacman="" ;;
+        esac
+        if [ -n "$pkg_apt" ]; then
+          warn "Install it, then run 'opencrabs':"
+          command -v apt-get >/dev/null 2>&1 && warn "  sudo apt-get install ${pkg_apt}"
+          command -v dnf >/dev/null 2>&1 && warn "  sudo dnf install ${pkg_dnf}"
+          command -v pacman >/dev/null 2>&1 && warn "  sudo pacman -S ${pkg_pacman}"
+        else
+          warn "Install the package that provides ${missing_so}, then run 'opencrabs'."
+        fi
+      else
+        warn "OpenCrabs exited with status ${launch_status}. Run 'opencrabs' to try again."
+      fi
+    else
+      warn "OpenCrabs exited with status ${launch_status}. Run 'opencrabs' to try again."
+    fi
+  fi
 fi
