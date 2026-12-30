@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-f874eefc.js";
+            window.path_to_searchindex_js = "../searchindex-45c272e4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-62414bb6.js"></script>
@@ -243,7 +243,7 @@
 <tr><td>Skill</td><td>A skill from <code>skills/</code>, described in its own words</td></tr>
 <tr><td>User command</td><td>A command from your own <code>commands.toml</code></td></tr>
 <tr><td>Channel</td><td>A messaging channel the agent can be reached on. Picking the row starts its setup</td></tr>
-<tr><td>Docs</td><td>A page on docs.opencrabs.com, opened in your browser</td></tr>
+<tr><td>Docs</td><td>A page on docs.opencrabs.com, opened in your browser. From v0.7.0 the live site search joins in, with section-level deep links</td></tr>
 <tr><td>New session</td><td>The row you get when nothing matched: it starts a fresh session with your typed text as the request</td></tr>
 </tbody>
 </table>
@@ -257,6 +257,7 @@
 <h2 id="the-docs-index"><a class="header" href="#the-docs-index">The docs index</a></h2>
 <p>The documentation rows are not a hand-picked sample. The index is the site’s own table of contents, generated from the published sitemap by <code>scripts/gen-docs-index.py</code>, and a test pins the coverage: a page that ships without a row fails the suite instead of quietly missing from the card.</p>
 <p>The case studies are deliberately left out. With them indexed, the word <code>telegram</code> armed a story above the setup page that answers the question, and a search that lands you on an anecdote is worse than no result.</p>
+<p>From v0.7.0 the docs tier also queries the live site’s own mdBook search index (#3471). The index is fetched and cached in the background, parsed and queried with the same engine the site uses (<code>elasticlunr-rs</code> pinned for query parity), and full-text hits with section-level deep links merge under the instant offline catalogue. The sitemap catalogue stays the floor: the live index adds depth, it never replaces the rows that work offline.</p>
 <h2 id="related"><a class="header" href="#related">Related</a></h2>
 <ul>
 <li><a href="./desktop-app.html">Desktop app</a> for the window’s own chords</li>

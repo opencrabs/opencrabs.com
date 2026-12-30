@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-90100fcc.js";
+            window.path_to_searchindex_js = "../searchindex-c0f7c3a3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-7023440b.js"></script>
@@ -328,6 +328,8 @@ session_idle_hours = 24.0               # idle timeout for non-owner sessions
 <li><strong>Headings</strong> are rendered as Slack formatting rather than <code>#</code> hashes</li>
 </ul>
 <p>Step-group narration is folded on the character stream rather than on paragraphs, and the final message no longer repeats the step-group narration it already sent (#1010).</p>
+<h2 id="plan-cards-v070"><a class="header" href="#plan-cards-v070">Plan cards (v0.7.0)</a></h2>
+<p>Un plan est rendu comme une carte Block Kit avec des boutons d’approbation (#3459). <code>/execute</code>, <code>/discard</code> et <code>/show-plan</code> fonctionnent depuis le channel, la carte est suivie et rafraîchie sur les événements de plan, et une file d’achèvement par session combine les achèvements en arrière-plan en un seul tour de reprise gardé. Le bouton Approve n’est proposé que là où l’approbation passe : le cancel token d’un tour terminé est récupéré pour que le bouton ne reste pas bloqué comme occupé, et la checklist est plafonnée à 40 lignes. Une mention Slack en tête est retirée avant la détection de commande, donc <code>@bot /execute</code> est toujours lu comme une commande.</p>
 <h2 id="socket-mode"><a class="header" href="#socket-mode">Socket Mode</a></h2>
 <p>Slack uses Socket Mode (WebSocket) instead of HTTP webhooks, no public URL or ngrok needed. The connection is outbound from your machine.</p>
 

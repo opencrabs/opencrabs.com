@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-4541355d.js";
+            window.path_to_searchindex_js = "../searchindex-76809f39.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-19af8cf7.js"></script>
@@ -238,7 +238,7 @@
 </thead>
 <tbody>
 <tr><td>Conversation</td><td>The transcript, with a turn folding and unfolding per <code>ctrl+o</code>, attachments rendering in place and code blocks keeping their own scroll</td></tr>
-<tr><td>Rail</td><td>Sessions, pinned first, with a find field and a filter for automation sessions</td></tr>
+<tr><td>Rail</td><td>Tarjetas de crab plegables sobre una lista Recents (v0.7.0), sessions fijadas primero, con un campo de búsqueda y un filtro para sessions de automatización</td></tr>
 <tr><td>Topics</td><td>A tab row per conversation, placed top, left, bottom or right</td></tr>
 <tr><td>Split panes</td><td>Two or more conversations side by side, each with its own composer and transcript</td></tr>
 <tr><td>Projects</td><td>Project and session cards, with batch assignment over a selection</td></tr>
@@ -254,6 +254,9 @@
 <p>Cuando una nota de voz llega al agente, la respuesta vuelve en voz alta, hablada, para ese turno. Un mensaje escrito en la misma conversación sigue recibiendo respuesta escrita: el audio responde solo al turno que habló.</p>
 <h2 id="remote-crabs"><a class="header" href="#remote-crabs">Remote crabs</a></h2>
 <p>From v0.6.2 the desktop app pairs with a crab on another machine and holds both. One switch swaps between this machine’s crab and the paired one, and the swap rereads every store, so the conversations, topics and projects you see are the remote crab’s. An open remote conversation follows its turn live, and when the remote crab reaches a tool that needs approval, a card above the composer names the tool and answers it. Pairing and scopes live in <a href="./a2a.html">A2A</a>.</p>
+<p>Desde v0.7.0 el crab emparejado es un ciudadano de primera clase de la ventana. Su conversación se abre en su propio panel dividido junto al suyo local (#3402), el menú del rail ofrece las mismas acciones que las de un crab local y las ejecuta en el host (#3376), y el composer es el mismo composer: un slash escrito a un crab remoto se ejecuta en ese crab, donde vive su respuesta (#3365, #3366). Settings, projects, skills, usage y Mission Control leen el crab en pantalla detrás de <code>a2a:manage</code> (#3394, #3399, #3400). El propio rail pasa a tarjetas de crab plegables sobre una lista Recents, y el plegado se guarda en el layout (#3338).</p>
+<h2 id="notificaciones-que-abren-su-session-v070"><a class="header" href="#notificaciones-que-abren-su-session-v070">Notificaciones que abren su session (v0.7.0)</a></h2>
+<p>Un banner de notificación de macOS nombra la session de la que viene, y un clic abre esa session en la ventana. Un banner de turno fallido lleva el mismo enlace, así que la notificación es una puerta en lugar de un callejón sin salida (#3427).</p>
 <h2 id="custom-providers-in-the-models-picker"><a class="header" href="#custom-providers-in-the-models-picker">Custom providers in the models picker</a></h2>
 <p>From v0.6.2 the picker takes any OpenAI-compatible endpoint: a dialog asks for the base URL, the model and the key, and the entry lands beside the built-in providers. No hand-editing of <code>config.toml</code>.</p>
 <h2 id="footer-chips"><a class="header" href="#footer-chips">Footer chips</a></h2>

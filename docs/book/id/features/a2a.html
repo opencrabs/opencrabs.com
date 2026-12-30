@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-48d852db.js";
+            window.path_to_searchindex_js = "../searchindex-0c93e345.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3ccb2590.js"></script>
@@ -276,6 +276,7 @@ port = 18790
 <li><strong><code>session/list</code></strong>: mencantumkan sesi milik agen (v0.6.1).</li>
 <li><strong><code>session/transcript</code></strong>: membaca transkrip sebuah sesi (v0.6.1).</li>
 <li><strong>Session writes and <code>session/approval-answer</code></strong> (v0.6.2): create, rename, delete, and manage a session’s topics on the remote crab, plus answering a remote tool approval. Gated behind <code>a2a:manage</code>; see <a href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval</a>.</li>
+<li><strong>Session-scoped co-work</strong> (v0.7.0): <code>connect --sessions</code> mempersempit pasangan ke session terpilih di balik scope <code>a2a:cowork</code>, ditegakkan di host; lihat <a href="#session-scoped-co-work-v070">Session-scoped co-work</a>.</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
 <p>Kirim ulang yang membawa <code>messageId</code> sama menjawab dengan tugas pertama alih-alih mencetak yang kedua, sehingga pengiriman yang dicoba ulang tidak bisa menjalankan pekerjaan dua kali.</p>
@@ -329,6 +330,8 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 </ol>
 <h3 id="sesi-pemasangan"><a class="header" href="#sesi-pemasangan">Sesi pemasangan</a></h3>
 <p>Sejak v0.6.1 peer dapat menyerahkan kode pemasangan, dan <code>opencrabs connect</code> mengubahnya menjadi sesi yang hidup dalam waktu terbatas alih-alih selamanya. Bawaannya 30 hari; <code>--ttl 1h</code> mencetak sesi bergaya tamu selama satu jam. Flag ada agar demo, serah terima, atau jendela debugging bersama tidak pernah meninggalkan credential permanen.</p>
+<h3 id="session-scoped-co-work-v070"><a class="header" href="#session-scoped-co-work-v070">Session-scoped co-work (v0.7.0)</a></h3>
+<p>Mulai v0.7.0 pasangan dapat dipersempit ke session terpilih (#3447). <code>opencrabs connect --sessions</code> mencetak kode yang membawa pilihan session, dan scope <code>a2a:cowork</code> menjaganya di host: crab yang dipasangkan hanya melihat session yang disebut pemilih, ditegakkan di tempat session berada, bukan di tempat kode diketik. Pemilih emisi memilih yang dilihat crab lain, dan pemilih session di TUI dan desktop menawarkan pilih-semua dan pelipatan topics. Pasangan bawaan <code>read,send</code> tetap mengunggah lampiran (#3476), dan send mengikat konteks yang belum terikat ke session yang disebutnya (#3375).</p>
 <h2 id="session-writes-and-remote-tool-approval-v062"><a class="header" href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval (v0.6.2)</a></h2>
 <p>A credential minted with <code>opencrabs connect --scopes read,send,manage</code> may write sessions on the remote crab. The default stays <code>read,send</code>, and a keyless loopback gateway never grants <code>a2a:manage</code>.</p>
 <div class="table-wrapper">

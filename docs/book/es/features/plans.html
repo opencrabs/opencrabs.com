@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-4541355d.js";
+            window.path_to_searchindex_js = "../searchindex-76809f39.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-19af8cf7.js"></script>
@@ -323,6 +323,9 @@
 </ul>
 <h2 id="type-aware-verification-v0383"><a class="header" href="#type-aware-verification-v0383">Type-Aware Verification (v0.3.83)</a></h2>
 <p>Acceptance criteria are <strong>checked against the plan’s toolchain</strong> (#1133): a Rust task must satisfy cargo-shaped criteria, a Flutter task flutter-shaped ones, and a task whose criteria cannot be verified is marked instead of waved through. Plans also <strong>verify with the project’s own toolchain</strong> rather than always cargo, and locate the project from the folder the session is working in. Checklist plans no longer write a design scaffold <code>.md</code> (#1145).</p>
+<h2 id="elección-de-gate-por-plan-v070"><a class="header" href="#elección-de-gate-por-plan-v070">Elección de gate por plan (v0.7.0)</a></h2>
+<p>Un plan ahora registra su elección de gate en el init (#3550). <code>run_gates: false</code> dispensa el gate mecánico de comandos solo para ese plan: una lista de comandos vacía es una dispensa, la finalización dice por qué no ejecutó nada, y la task sigue registrando una creencia Uncertain en lugar de una Verified. El receipt binding sigue corriendo porque no genera ningún build. El gate global bajo <code>ralph_loop.toml</code> queda sin cambios; la dispensa es por plan, nunca un off global silencioso.</p>
+<p>La tarjeta de aprobación gana una fila de scope (#3542), así que el plan que aprueba nombra lo que toca antes de aprobarlo. En Slack el mismo plan se renderiza como una tarjeta Block Kit con botones de aprobación; consulta <a href="../channels/slack.html#plan-cards-v070">Plan cards en Slack</a>.</p>
 <h2 id="importing-pre-defined-plans-v0335"><a class="header" href="#importing-pre-defined-plans-v0335">Importing Pre-Defined Plans (v0.3.35)</a></h2>
 <p>Plans can be loaded from JSON files for repeatable workflows:</p>
 <pre><code>plan(operation: "import", file_path: "~/plans/rust-refactor.json")

@@ -70,7 +70,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-90100fcc.js";
+            window.path_to_searchindex_js = "searchindex-c0f7c3a3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7023440b.js"></script>
@@ -215,7 +215,7 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>OpenCrabs</strong> est un agent d’orchestration IA auto-hébergé et agnostique du provider qui s’exécute comme un unique binaire Rust. Il automatise votre terminal, votre navigateur, vos channels (Telegram/Discord/Slack/WhatsApp/Trello) et votre codebase, tout en respectant votre vie privée et en vous gardant aux commandes.</p>
-<p><strong>14,441 tests</strong> sur les providers, les outils, les canaux, la TUI, l’autoréparation et l’automatisation du navigateur.</p>
+<p><strong>15,527 tests</strong> sur les providers, les outils, les canaux, la TUI, l’autoréparation et l’automatisation du navigateur.</p>
 <h2 id="ce-qui-distingue-opencrabs"><a class="header" href="#ce-qui-distingue-opencrabs">Ce qui distingue OpenCrabs</a></h2>
 <h3 id="zéro-télémétrie-même-pas-en-opt-in"><a class="header" href="#zéro-télémétrie-même-pas-en-opt-in">Zéro télémétrie, même pas en opt-in</a></h3>
 <ul>
@@ -528,6 +528,42 @@
 </li>
 <li>
 <p><strong>Les titres de vos sessions restent ceux que vous leur avez donnés (v0.6.0)</strong>: le retitling par drift ne s’applique qu’aux sessions de channel, parce qu’un titre court choisi à la main partage rarement des mots avec les derniers tours, et y appliquer le drift renommait des sessions locales contre la volonté de l’owner (#2882)</p>
+</li>
+<li>
+<p><strong>Un crab appairé est un citoyen de première classe du bureau (v0.7.0)</strong> : une conversation distante s’ouvre dans son propre volet divisé, le menu du rail et le composer agissent sur l’hôte exactement comme en local, et settings, projects, skills, usage et Mission Control lisent le crab à l’écran derrière <code>a2a:manage</code> (#3402, #3376, #3365, #3394, #3399, #3400)</p>
+</li>
+<li>
+<p><strong>Le rail devient des cartes de crab repliables au-dessus d’une liste Recents (v0.7.0)</strong> : chaque crab une carte de session repliable, une ligne imbriquée garde ses faits et perd son volume, cinq portes s’ouvrent au-dessus de Recents, et le repli de navigation est enregistré dans le layout (#3338)</p>
+</li>
+<li>
+<p><strong>Usage reconstruit autour d’un dashboard borné (v0.7.0)</strong> : données de bureau curées, navigation par période épinglée au-dessus du ledger, couleurs des graphiques dérivées de l’accent actif, tokens et appels d’un jour au survol, un compteur de tokens gradué et un panneau de détail des prix de cache thématisé (#3435, #3498, #3499, #3502)</p>
+</li>
+<li>
+<p><strong>Le Seeker recherche les docs en direct (v0.7.0)</strong> : l’index de recherche mdBook du site en direct est récupéré et mis en cache en arrière-plan, analysé et interrogé avec le même moteur que le site, et les hits plein texte avec deep links au niveau de la section fusionnent dans le tier de docs (#3471)</p>
+</li>
+<li>
+<p><strong>Les fichiers Office et les PDF à vision hybride s’ouvrent dans le lecteur (v0.7.0)</strong> : pptx se lit via les cœurs de texte Office partagés, et les pages PDF sont routées par <code>mode</code> (<code>hybrid</code> par défaut, <code>vision</code> ou <code>text</code>), une page avec dessin lue par le modèle de vision et la couche de texte validée avant de la remplacer (#3487)</p>
+</li>
+<li>
+<p><strong>Firecrawl et SerpApi rejoignent la recherche web (v0.7.0)</strong> : deux moteurs de plus dans le fan-out, et <code>keenable_search</code> accepte un objective optionnel (#3191, #3192, #3425)</p>
+</li>
+<li>
+<p><strong>Plan cards Slack avec boutons d’approbation (v0.7.0)</strong> : un renderer Block Kit, <code>/execute</code>, <code>/discard</code> et <code>/show-plan</code> câblés, cartes suivies et rafraîchies sur les événements de plan, et une file d’achèvement par session avec une garde atomique de reprise de tour (#3459)</p>
+</li>
+<li>
+<p><strong>L’appairage co-work se restreint aux sessions choisies (v0.7.0)</strong> : <code>connect --sessions</code> frappe un code restreint derrière un scope <code>a2a:cowork</code> avec une porte de session côté hôte, le sélecteur de frappe choisit ce que voit l’autre crab, et un sélecteur de session sur TUI et bureau offre tout-sélectionner et le repli des topics (#3447)</p>
+</li>
+<li>
+<p><strong>Les bannières de notification macOS ouvrent leur session (v0.7.0)</strong> : une bannière de tour échoué nomme sa session et un clic l’ouvre, avec les URLs <code>opencrabs://</code> enregistrées sur l’Application builder (#3427)</p>
+</li>
+<li>
+<p><strong>Le plan enregistre son choix de gate à l’init (v0.7.0)</strong> : une liste de commandes vide dispense les commandes par plan tout en gardant les receipts et en disant pourquoi rien n’a été exécuté, et la carte d’approbation gagne une ligne de scope (#3550, #3542)</p>
+</li>
+<li>
+<p><strong>Connectez n’importe quel crab depuis la table des settings (v0.7.0)</strong> : lignes typées et masquées, le nom du crab local lui-même persisté et peint, lignes appairées en lecture seule sur le wire, un éditeur de connect local sur TUI, et les deux menus de crab font un deep-link vers le modal des settings</p>
+</li>
+<li>
+<p><strong>Les commandes auto font probe et detach (v0.7.0)</strong> : le manager lit le parent d’un processus et teste la descendance, exécute une commande sous un probe et fait detach passée la fenêtre, et la porte de vocabulaire se retire (#3360)</p>
 </li>
 <li>
 <p><strong>Un seul interrupteur entre votre crab et un crab appairé (v0.6.2)</strong> : l’application de bureau s’appaire avec un crab sur une autre machine, la bascule relit tous les stores, et une conversation distante ouverte suit son tour en direct (#3245, #3250)</p>
@@ -3772,6 +3808,8 @@ session_idle_hours = 24.0               # idle timeout for non-owner sessions
 <li><strong>Headings</strong> are rendered as Slack formatting rather than <code>#</code> hashes</li>
 </ul>
 <p>Step-group narration is folded on the character stream rather than on paragraphs, and the final message no longer repeats the step-group narration it already sent (#1010).</p>
+<h2 id="plan-cards-v070"><a class="header" href="#plan-cards-v070">Plan cards (v0.7.0)</a></h2>
+<p>Un plan est rendu comme une carte Block Kit avec des boutons d’approbation (#3459). <code>/execute</code>, <code>/discard</code> et <code>/show-plan</code> fonctionnent depuis le channel, la carte est suivie et rafraîchie sur les événements de plan, et une file d’achèvement par session combine les achèvements en arrière-plan en un seul tour de reprise gardé. Le bouton Approve n’est proposé que là où l’approbation passe : le cancel token d’un tour terminé est récupéré pour que le bouton ne reste pas bloqué comme occupé, et la checklist est plafonnée à 40 lignes. Une mention Slack en tête est retirée avant la détection de commande, donc <code>@bot /execute</code> est toujours lu comme une commande.</p>
 <h2 id="socket-mode"><a class="header" href="#socket-mode">Socket Mode</a></h2>
 <p>Slack uses Socket Mode (WebSocket) instead of HTTP webhooks, no public URL or ngrok needed. The connection is outbound from your machine.</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -4064,7 +4102,7 @@ session_idle_hours = 24.0               # idle timeout for non-owner sessions
 <tr><th>Tool</th><th>Parameters</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code>web_search</code></td><td><code>query</code></td><td>Search the web (multi-engine fan-out; results deduped by URL across engines, v0.5.4). Keenable joins as an optional engine from v0.6.2: enable <code>[providers.web_search.keenable]</code> in <code>config.toml</code>, key optional</td></tr>
+<tr><td><code>web_search</code></td><td><code>query</code></td><td>Recherche web (fan-out multi-moteur ; résultats dédupliqués par URL entre moteurs, v0.5.4). Keenable rejoint comme moteur optionnel à partir de v0.6.2 : activez <code>[providers.web_search.keenable]</code> dans <code>config.toml</code>, clé optionnelle. À partir de v0.7.0 Firecrawl (<code>[providers.web_search.firecrawl]</code>) et SerpApi (<code>[providers.web_search.serpapi]</code>) rejoignent le fan-out, et <code>keenable_search</code> accepte un <code>objective</code> optionnel</td></tr>
 <tr><td><code>serper_search</code></td><td><code>query</code></td><td>Google SERP results via Serper; set the key in <code>keys.toml</code> (serper.dev) (v0.5.4)</td></tr>
 <tr><td><code>web_scrape</code></td><td><code>url</code></td><td>Native URL-to-markdown scraping with SSRF protection, sitemap crawling, JS-shell detection (v0.3.60)</td></tr>
 <tr><td><code>http_request</code></td><td><code>method</code>, <code>url</code>, <code>headers</code>, <code>body</code></td><td>Make HTTP requests</td></tr>
@@ -4078,7 +4116,7 @@ session_idle_hours = 24.0               # idle timeout for non-owner sessions
 <tr><th>Tool</th><th>Parameters</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code>parse_document</code></td><td><code>path</code></td><td>Extract text from PDF, DOCX, XLSX, XLS, XLSM, XLSB, ODS, DOC, CSV, HTML, TXT, MD, JSON, XML (v0.3.61 added spreadsheet support; v0.3.80 added xlsm/xlsb/ods via calamine, legacy .doc via rwml, and VBA macro source extraction from macro-enabled workbooks)</td></tr>
+<tr><td><code>parse_document</code></td><td><code>path</code>, <code>mode</code></td><td>Extrait le texte de PDF, DOCX, XLSX, XLS, XLSM, XLSB, ODS, DOC, PPTX, CSV, HTML, TXT, MD, JSON, XML (v0.3.61 a ajouté la prise en charge des tableurs ; v0.3.80 a ajouté xlsm/xlsb/ods via calamine, .doc hérité via rwml, et l’extraction du code source des macros VBA ; v0.7.0 a ajouté pptx et le routage PDF par <code>mode</code> : <code>hybrid</code> (par défaut), <code>vision</code> ou <code>text</code>, une page avec dessin lue par le modèle de vision et la couche de texte validée avant de la remplacer)</td></tr>
 </tbody>
 </table>
 </div>
@@ -4513,7 +4551,7 @@ extra_paths = ["scrapes/docs.example.com"]
 </thead>
 <tbody>
 <tr><td>Conversation</td><td>The transcript, with a turn folding and unfolding per <code>ctrl+o</code>, attachments rendering in place and code blocks keeping their own scroll</td></tr>
-<tr><td>Rail</td><td>Sessions, pinned first, with a find field and a filter for automation sessions</td></tr>
+<tr><td>Rail</td><td>Cartes de crab repliables au-dessus d’une liste Recents (v0.7.0), sessions épinglées en premier, avec un champ de recherche et un filtre pour les sessions d’automatisation</td></tr>
 <tr><td>Topics</td><td>A tab row per conversation, placed top, left, bottom or right</td></tr>
 <tr><td>Split panes</td><td>Two or more conversations side by side, each with its own composer and transcript</td></tr>
 <tr><td>Projects</td><td>Project and session cards, with batch assignment over a selection</td></tr>
@@ -4529,6 +4567,9 @@ extra_paths = ["scrapes/docs.example.com"]
 <p>Quand une note vocale atteint l’agent, la réponse revient à voix haute, parlée, pour ce tour. Un message tapé dans la même conversation reçoit toujours une réponse écrite : l’audio ne répond qu’au tour qui a parlé.</p>
 <h2 id="remote-crabs"><a class="header" href="#remote-crabs">Remote crabs</a></h2>
 <p>From v0.6.2 the desktop app pairs with a crab on another machine and holds both. One switch swaps between this machine’s crab and the paired one, and the swap rereads every store, so the conversations, topics and projects you see are the remote crab’s. An open remote conversation follows its turn live, and when the remote crab reaches a tool that needs approval, a card above the composer names the tool and answers it. Pairing and scopes live in <a href="#agent-to-agent-a2a-protocol">A2A</a>.</p>
+<p>À partir de v0.7.0 le crab appairé est un citoyen de première classe de la fenêtre. Sa conversation s’ouvre dans son propre volet divisé à côté du vôtre local (#3402), le menu du rail offre les mêmes actions que celles d’un crab local et les exécute sur l’hôte (#3376), et le composer est le même composer : un slash tapé vers un crab distant s’exécute sur ce crab, où vit sa réponse (#3365, #3366). Settings, projects, skills, usage et Mission Control lisent le crab à l’écran derrière <code>a2a:manage</code> (#3394, #3399, #3400). Le rail lui-même devient des cartes de crab repliables au-dessus d’une liste Recents, et le repli est enregistré dans le layout (#3338).</p>
+<h2 id="notifications-qui-ouvrent-leur-session-v070"><a class="header" href="#notifications-qui-ouvrent-leur-session-v070">Notifications qui ouvrent leur session (v0.7.0)</a></h2>
+<p>Une bannière de notification macOS nomme la session dont elle vient, et un clic ouvre cette session dans la fenêtre. Une bannière de tour échoué porte le même lien, donc la notification est une porte au lieu d’une impasse (#3427).</p>
 <h2 id="custom-providers-in-the-models-picker"><a class="header" href="#custom-providers-in-the-models-picker">Custom providers in the models picker</a></h2>
 <p>From v0.6.2 the picker takes any OpenAI-compatible endpoint: a dialog asks for the base URL, the model and the key, and the entry lands beside the built-in providers. No hand-editing of <code>config.toml</code>.</p>
 <h2 id="footer-chips"><a class="header" href="#footer-chips">Footer chips</a></h2>
@@ -4769,7 +4810,7 @@ extra_paths = ["scrapes/docs.example.com"]
 <tr><td>Skill</td><td>A skill from <code>skills/</code>, described in its own words</td></tr>
 <tr><td>User command</td><td>A command from your own <code>commands.toml</code></td></tr>
 <tr><td>Channel</td><td>A messaging channel the agent can be reached on. Picking the row starts its setup</td></tr>
-<tr><td>Docs</td><td>A page on docs.opencrabs.com, opened in your browser</td></tr>
+<tr><td>Docs</td><td>Une page sur docs.opencrabs.com, ouverte dans votre navigateur. À partir de v0.7.0 la recherche du site en direct s’ajoute, avec des deep links au niveau de la section</td></tr>
 <tr><td>Nouvelle session</td><td>The row you get when nothing matched: it starts a fresh session with your typed text as the request</td></tr>
 </tbody>
 </table>
@@ -4783,6 +4824,7 @@ extra_paths = ["scrapes/docs.example.com"]
 <h2 id="the-docs-index"><a class="header" href="#the-docs-index">The docs index</a></h2>
 <p>The documentation rows are not a hand-picked sample. The index is the site’s own table of contents, generated from the published sitemap by <code>scripts/gen-docs-index.py</code>, and a test pins the coverage: a page that ships without a row fails the suite instead of quietly missing from the card.</p>
 <p>The case studies are deliberately left out. With them indexed, the word <code>telegram</code> armed a story above the setup page that answers the question, and a search that lands you on an anecdote is worse than no result.</p>
+<p>À partir de v0.7.0 le tier de docs interroge aussi l’index de recherche mdBook du site en direct lui-même (#3471). L’index est récupéré et mis en cache en arrière-plan, analysé et interrogé avec le même moteur que le site (<code>elasticlunr-rs</code> épinglé pour la parité de requête), et les hits plein texte avec deep links au niveau de la section fusionnent sous le catalogue offline instantané. Le catalogue du sitemap reste le plancher : l’index en direct ajoute de la profondeur, il ne remplace jamais les lignes qui fonctionnent offline.</p>
 <h2 id="related-1"><a class="header" href="#related-1">Related</a></h2>
 <ul>
 <li><a href="#the-desktop-app">Desktop app</a> for the window’s own chords</li>
@@ -4906,6 +4948,8 @@ extra_paths = ["scrapes/docs.example.com"]
 <p>When a turn produces a deliverable report (audit, comparison, analysis), the report <strong>stays visible</strong> even when the turn folds. Previously, folding a turn would hide the report along with the working-out.</p>
 <h3 id="background-running-indicator-v0378"><a class="header" href="#background-running-indicator-v0378">Background Running Indicator (v0.3.78)</a></h3>
 <p>The “running” indicator is now <strong>cleared before delivering</strong> the final response. Previously, the indicator could linger for a moment after the response appeared, creating a visual glitch.</p>
+<h2 id="volets-divisés-distants-v070"><a class="header" href="#volets-divisés-distants-v070">Volets divisés distants (v0.7.0)</a></h2>
+<p>Dans l’app de bureau, un volet divisé peut contenir la conversation d’un crab appairé (#3402). L’arbre de splits distant est indexé par le crab et garde son propre fichier de layout, donc un volet distant survit à un redémarrage à côté des locaux. <code>Split |</code> et <code>Split _</code> ouvrent un volet distant via le code du panneau distant lui-même, et le parcours local des volets le dispose et le redimensionne comme n’importe quel autre volet (#3407). Les volets appairés sont saisis et déposés via le grip local et la cible de drop (#3416). La conversation distante dessine le bandeau de topics de son hôte (#3408) et met son composer en file pendant que le côté distant travaille (#3365).</p>
 <h2 id="limits"><a class="header" href="#limits">Limits</a></h2>
 <p>There is no hard limit on pane count – you can run as many as your terminal fits. Each pane is a full session with its own token tracking and working directory.</p>
 <div style="break-before: page; page-break-before: always;"></div>
@@ -5269,6 +5313,9 @@ opencrabs cron remove "Morning Report"
 </ul>
 <h2 id="type-aware-verification-v0383"><a class="header" href="#type-aware-verification-v0383">Type-Aware Verification (v0.3.83)</a></h2>
 <p>Acceptance criteria are <strong>checked against the plan’s toolchain</strong> (#1133): a Rust task must satisfy cargo-shaped criteria, a Flutter task flutter-shaped ones, and a task whose criteria cannot be verified is marked instead of waved through. Plans also <strong>verify with the project’s own toolchain</strong> rather than always cargo, and locate the project from the folder the session is working in. Checklist plans no longer write a design scaffold <code>.md</code> (#1145).</p>
+<h2 id="choix-de-gate-par-plan-v070"><a class="header" href="#choix-de-gate-par-plan-v070">Choix de gate par plan (v0.7.0)</a></h2>
+<p>Un plan enregistre désormais son choix de gate à l’init (#3550). <code>run_gates: false</code> dispense la porte mécanique de commandes pour ce plan seul : une liste de commandes vide est une dispense, l’achèvement dit pourquoi rien n’a été exécuté, et la task enregistre toujours une croyance Uncertain au lieu d’une Verified. Le receipt binding continue de tourner car il ne lance aucun build. La porte globale sous <code>ralph_loop.toml</code> est inchangée ; la dispense est par plan, jamais un off global silencieux.</p>
+<p>La carte d’approbation gagne une ligne de scope (#3542), donc le plan que vous approuvez nomme ce qu’il touche avant que vous l’approuviez. Dans Slack, le même plan est rendu comme une carte Block Kit avec des boutons d’approbation ; voir <a href="#plan-cards-v070">Plan cards Slack</a>.</p>
 <h2 id="importing-pre-defined-plans-v0335"><a class="header" href="#importing-pre-defined-plans-v0335">Importing Pre-Defined Plans (v0.3.35)</a></h2>
 <p>Plans can be loaded from JSON files for repeatable workflows:</p>
 <pre><code>plan(operation: "import", file_path: "~/plans/rust-refactor.json")
@@ -5543,6 +5590,7 @@ port = 18790
 <li><strong><code>session/list</code></strong> : liste les sessions de l’agent (v0.6.1).</li>
 <li><strong><code>session/transcript</code></strong> : lit la transcription d’une session (v0.6.1).</li>
 <li><strong>Session writes and <code>session/approval-answer</code></strong> (v0.6.2): create, rename, delete, and manage a session’s topics on the remote crab, plus answering a remote tool approval. Gated behind <code>a2a:manage</code>; see <a href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval</a>.</li>
+<li><strong>Session-scoped co-work</strong> (v0.7.0) : <code>connect --sessions</code> restreint un appairage aux sessions choisies derrière un scope <code>a2a:cowork</code>, appliqué côté hôte ; voir <a href="#session-scoped-co-work-v070">Session-scoped co-work</a>.</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
 <p>Un renvoi qui porte le même <code>messageId</code> répond avec la première tâche au lieu d’en créer une seconde, pour qu’une livraison réessayée ne puisse pas exécuter le travail deux fois.</p>
@@ -5596,6 +5644,8 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 </ol>
 <h3 id="sessions-dappairage"><a class="header" href="#sessions-dappairage">Sessions d’appairage</a></h3>
 <p>Depuis la v0.6.1, un pair peut remettre un code d’appairage, et <code>opencrabs connect</code> le transforme en session qui vit un temps borné au lieu de pour toujours. Par défaut, 30 jours ; <code>--ttl 1h</code> crée une session de style invité pour une heure. La flag existe pour qu’une démo, une passation ou une fenêtre de débogage partagée ne laisse jamais derrière elle une credential permanente.</p>
+<h3 id="session-scoped-co-work-v070"><a class="header" href="#session-scoped-co-work-v070">Session-scoped co-work (v0.7.0)</a></h3>
+<p>À partir de v0.7.0 un appairage peut être restreint aux sessions choisies (#3447). <code>opencrabs connect --sessions</code> frappe un code qui porte une sélection de sessions, et le scope <code>a2a:cowork</code> le garde côté hôte : le crab appairé ne voit que les sessions que le sélecteur a nommées, appliqué là où vivent les sessions, pas là où le code a été tapé. Le sélecteur de frappe choisit ce que voit l’autre crab, et un sélecteur de session sur TUI et bureau offre tout-sélectionner et le repli des topics. Un appairage par défaut <code>read,send</code> téléverse toujours une pièce jointe (#3476), et un send lie un contexte non lié à la session qu’il nomme (#3375).</p>
 <h2 id="session-writes-and-remote-tool-approval-v062"><a class="header" href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval (v0.6.2)</a></h2>
 <p>A credential minted with <code>opencrabs connect --scopes read,send,manage</code> may write sessions on the remote crab. The default stays <code>read,send</code>, and a keyless loopback gateway never grants <code>a2a:manage</code>.</p>
 <div class="table-wrapper">
@@ -7341,6 +7391,8 @@ purple_soft = "#81a1c1"
 <li><strong>Cost attribution fix</strong>: costs are now attributed to the provider that actually served the request, not the originally-requested provider (matters when fallback fires mid-turn)</li>
 <li><strong>Provider-reported costs (v0.5.4)</strong>: the ledger prefers the cost the provider actually reported in its usage payload over the calculator estimate (#1707)</li>
 </ul>
+<h2 id="la-reconstruction-du-dashboard-de-bureau-v070"><a class="header" href="#la-reconstruction-du-dashboard-de-bureau-v070">La reconstruction du dashboard de bureau (v0.7.0)</a></h2>
+<p>La fenêtre d’usage du bureau est reconstruite autour d’un dashboard borné (#3435) : données de bureau curées, navigation par période épinglée au-dessus du ledger, et couleurs des graphiques dérivées de l’accent actif au lieu d’une palette fixe. Le graphique quotidien se lit au survol, les tokens et appels d’un jour apparaissant sous le curseur (#3498). Un compteur de tokens gradué montre où en est la fenêtre de contexte (#3499), et un panneau de détail des prix de cache thématisé détaille ce que coûtent les lectures et écritures de cache (#3502). Tables et graphiques sont sûrs au rétrécissement : les indices de pied de page restent contenus, le graphique quotidien remplit et étiquette chaque jour, et les cartes de résumé abandonnent leurs bandes de tendance (#3446, #3448). Sur un crab appairé, la fenêtre lit le ledger de l’hôte derrière <code>a2a:manage</code> (#3394, #3400).</p>
 <h2 id="navigation-1"><a class="header" href="#navigation-1">Navigation</a></h2>
 <div class="table-wrapper">
 <table>

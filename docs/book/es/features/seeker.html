@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-4541355d.js";
+            window.path_to_searchindex_js = "../searchindex-76809f39.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-19af8cf7.js"></script>
@@ -243,7 +243,7 @@
 <tr><td>Skill</td><td>A skill from <code>skills/</code>, described in its own words</td></tr>
 <tr><td>User command</td><td>A command from your own <code>commands.toml</code></td></tr>
 <tr><td>Channel</td><td>A messaging channel the agent can be reached on. Picking the row starts its setup</td></tr>
-<tr><td>Docs</td><td>A page on docs.opencrabs.com, opened in your browser</td></tr>
+<tr><td>Docs</td><td>Una página en docs.opencrabs.com, abierta en su navegador. Desde v0.7.0 se suma la búsqueda del sitio en vivo, con deep links a nivel de sección</td></tr>
 <tr><td>Nueva sesión</td><td>The row you get when nothing matched: it starts a fresh session with your typed text as the request</td></tr>
 </tbody>
 </table>
@@ -257,6 +257,7 @@
 <h2 id="the-docs-index"><a class="header" href="#the-docs-index">The docs index</a></h2>
 <p>The documentation rows are not a hand-picked sample. The index is the site’s own table of contents, generated from the published sitemap by <code>scripts/gen-docs-index.py</code>, and a test pins the coverage: a page that ships without a row fails the suite instead of quietly missing from the card.</p>
 <p>The case studies are deliberately left out. With them indexed, the word <code>telegram</code> armed a story above the setup page that answers the question, and a search that lands you on an anecdote is worse than no result.</p>
+<p>Desde v0.7.0 el tier de docs también consulta el índice de búsqueda mdBook del propio sitio en vivo (#3471). El índice se obtiene y cachea en segundo plano, se analiza y consulta con el mismo motor que usa el sitio (<code>elasticlunr-rs</code> fijado para paridad de consulta), y los hits de texto completo con deep links a nivel de sección se fusionan bajo el catálogo offline instantáneo. El catálogo del sitemap sigue siendo el suelo: el índice en vivo añade profundidad, nunca sustituye las filas que funcionan offline.</p>
 <h2 id="related"><a class="header" href="#related">Related</a></h2>
 <ul>
 <li><a href="./desktop-app.html">Desktop app</a> for the window’s own chords</li>

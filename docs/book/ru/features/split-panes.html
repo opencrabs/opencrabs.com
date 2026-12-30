@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-64714ffd.js";
+            window.path_to_searchindex_js = "../searchindex-c9b4fd2b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-770b0c21.js"></script>
@@ -309,6 +309,8 @@
 <p>When a turn produces a deliverable report (audit, comparison, analysis), the report <strong>stays visible</strong> even when the turn folds. Previously, folding a turn would hide the report along with the working-out.</p>
 <h3 id="background-running-indicator-v0378"><a class="header" href="#background-running-indicator-v0378">Background Running Indicator (v0.3.78)</a></h3>
 <p>The “running” indicator is now <strong>cleared before delivering</strong> the final response. Previously, the indicator could linger for a moment after the response appeared, creating a visual glitch.</p>
+<h2 id="удалённые-разделённые-панели-v070"><a class="header" href="#удалённые-разделённые-панели-v070">Удалённые разделённые панели (v0.7.0)</a></h2>
+<p>В десктопном приложении разделённая панель может содержать разговор сопряжённого crab (#3402). Дерево splits удалённой стороны привязано к crab и хранит собственный файл layout, поэтому удалённая панель переживает перезапуск рядом с локальными. <code>Split |</code> и <code>Split _</code> открывают удалённую панель через код самой удалённой панели, а локальный обход панелей размещает и изменяет её размер, как любую другую панель (#3407). Сопряжённые панели берутся и отпускаются через локальный grip и цель drop (#3416). Удалённый разговор рисует полосу topics своего хоста (#3408) и ставит свой composer в очередь, пока удалённая сторона работает (#3365).</p>
 <h2 id="limits"><a class="header" href="#limits">Limits</a></h2>
 <p>There is no hard limit on pane count – you can run as many as your terminal fits. Each pane is a full session with its own token tracking and working directory.</p>
 

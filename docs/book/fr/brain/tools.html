@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-90100fcc.js";
+            window.path_to_searchindex_js = "../searchindex-c0f7c3a3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-7023440b.js"></script>
@@ -263,7 +263,7 @@
 <tr><th>Tool</th><th>Parameters</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code>web_search</code></td><td><code>query</code></td><td>Search the web (multi-engine fan-out; results deduped by URL across engines, v0.5.4). Keenable joins as an optional engine from v0.6.2: enable <code>[providers.web_search.keenable]</code> in <code>config.toml</code>, key optional</td></tr>
+<tr><td><code>web_search</code></td><td><code>query</code></td><td>Recherche web (fan-out multi-moteur ; résultats dédupliqués par URL entre moteurs, v0.5.4). Keenable rejoint comme moteur optionnel à partir de v0.6.2 : activez <code>[providers.web_search.keenable]</code> dans <code>config.toml</code>, clé optionnelle. À partir de v0.7.0 Firecrawl (<code>[providers.web_search.firecrawl]</code>) et SerpApi (<code>[providers.web_search.serpapi]</code>) rejoignent le fan-out, et <code>keenable_search</code> accepte un <code>objective</code> optionnel</td></tr>
 <tr><td><code>serper_search</code></td><td><code>query</code></td><td>Google SERP results via Serper; set the key in <code>keys.toml</code> (serper.dev) (v0.5.4)</td></tr>
 <tr><td><code>web_scrape</code></td><td><code>url</code></td><td>Native URL-to-markdown scraping with SSRF protection, sitemap crawling, JS-shell detection (v0.3.60)</td></tr>
 <tr><td><code>http_request</code></td><td><code>method</code>, <code>url</code>, <code>headers</code>, <code>body</code></td><td>Make HTTP requests</td></tr>
@@ -277,7 +277,7 @@
 <tr><th>Tool</th><th>Parameters</th><th>Description</th></tr>
 </thead>
 <tbody>
-<tr><td><code>parse_document</code></td><td><code>path</code></td><td>Extract text from PDF, DOCX, XLSX, XLS, XLSM, XLSB, ODS, DOC, CSV, HTML, TXT, MD, JSON, XML (v0.3.61 added spreadsheet support; v0.3.80 added xlsm/xlsb/ods via calamine, legacy .doc via rwml, and VBA macro source extraction from macro-enabled workbooks)</td></tr>
+<tr><td><code>parse_document</code></td><td><code>path</code>, <code>mode</code></td><td>Extrait le texte de PDF, DOCX, XLSX, XLS, XLSM, XLSB, ODS, DOC, PPTX, CSV, HTML, TXT, MD, JSON, XML (v0.3.61 a ajouté la prise en charge des tableurs ; v0.3.80 a ajouté xlsm/xlsb/ods via calamine, .doc hérité via rwml, et l’extraction du code source des macros VBA ; v0.7.0 a ajouté pptx et le routage PDF par <code>mode</code> : <code>hybrid</code> (par défaut), <code>vision</code> ou <code>text</code>, une page avec dessin lue par le modèle de vision et la couche de texte validée avant de la remplacer)</td></tr>
 </tbody>
 </table>
 </div>

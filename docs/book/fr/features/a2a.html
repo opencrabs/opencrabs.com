@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-90100fcc.js";
+            window.path_to_searchindex_js = "../searchindex-c0f7c3a3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-7023440b.js"></script>
@@ -276,6 +276,7 @@ port = 18790
 <li><strong><code>session/list</code></strong> : liste les sessions de l’agent (v0.6.1).</li>
 <li><strong><code>session/transcript</code></strong> : lit la transcription d’une session (v0.6.1).</li>
 <li><strong>Session writes and <code>session/approval-answer</code></strong> (v0.6.2): create, rename, delete, and manage a session’s topics on the remote crab, plus answering a remote tool approval. Gated behind <code>a2a:manage</code>; see <a href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval</a>.</li>
+<li><strong>Session-scoped co-work</strong> (v0.7.0) : <code>connect --sessions</code> restreint un appairage aux sessions choisies derrière un scope <code>a2a:cowork</code>, appliqué côté hôte ; voir <a href="#session-scoped-co-work-v070">Session-scoped co-work</a>.</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
 <p>Un renvoi qui porte le même <code>messageId</code> répond avec la première tâche au lieu d’en créer une seconde, pour qu’une livraison réessayée ne puisse pas exécuter le travail deux fois.</p>
@@ -329,6 +330,8 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 </ol>
 <h3 id="sessions-dappairage"><a class="header" href="#sessions-dappairage">Sessions d’appairage</a></h3>
 <p>Depuis la v0.6.1, un pair peut remettre un code d’appairage, et <code>opencrabs connect</code> le transforme en session qui vit un temps borné au lieu de pour toujours. Par défaut, 30 jours ; <code>--ttl 1h</code> crée une session de style invité pour une heure. La flag existe pour qu’une démo, une passation ou une fenêtre de débogage partagée ne laisse jamais derrière elle une credential permanente.</p>
+<h3 id="session-scoped-co-work-v070"><a class="header" href="#session-scoped-co-work-v070">Session-scoped co-work (v0.7.0)</a></h3>
+<p>À partir de v0.7.0 un appairage peut être restreint aux sessions choisies (#3447). <code>opencrabs connect --sessions</code> frappe un code qui porte une sélection de sessions, et le scope <code>a2a:cowork</code> le garde côté hôte : le crab appairé ne voit que les sessions que le sélecteur a nommées, appliqué là où vivent les sessions, pas là où le code a été tapé. Le sélecteur de frappe choisit ce que voit l’autre crab, et un sélecteur de session sur TUI et bureau offre tout-sélectionner et le repli des topics. Un appairage par défaut <code>read,send</code> téléverse toujours une pièce jointe (#3476), et un send lie un contexte non lié à la session qu’il nomme (#3375).</p>
 <h2 id="session-writes-and-remote-tool-approval-v062"><a class="header" href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval (v0.6.2)</a></h2>
 <p>A credential minted with <code>opencrabs connect --scopes read,send,manage</code> may write sessions on the remote crab. The default stays <code>read,send</code>, and a keyless loopback gateway never grants <code>a2a:manage</code>.</p>
 <div class="table-wrapper">

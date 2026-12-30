@@ -71,7 +71,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-90100fcc.js";
+            window.path_to_searchindex_js = "searchindex-c0f7c3a3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-7023440b.js"></script>
@@ -226,7 +226,7 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>OpenCrabs</strong> est un agent d’orchestration IA auto-hébergé et agnostique du provider qui s’exécute comme un unique binaire Rust. Il automatise votre terminal, votre navigateur, vos channels (Telegram/Discord/Slack/WhatsApp/Trello) et votre codebase, tout en respectant votre vie privée et en vous gardant aux commandes.</p>
-<p><strong>14,441 tests</strong> sur les providers, les outils, les canaux, la TUI, l’autoréparation et l’automatisation du navigateur.</p>
+<p><strong>15,527 tests</strong> sur les providers, les outils, les canaux, la TUI, l’autoréparation et l’automatisation du navigateur.</p>
 <h2 id="ce-qui-distingue-opencrabs"><a class="header" href="#ce-qui-distingue-opencrabs">Ce qui distingue OpenCrabs</a></h2>
 <h3 id="zéro-télémétrie-même-pas-en-opt-in"><a class="header" href="#zéro-télémétrie-même-pas-en-opt-in">Zéro télémétrie, même pas en opt-in</a></h3>
 <ul>
@@ -539,6 +539,42 @@
 </li>
 <li>
 <p><strong>Les titres de vos sessions restent ceux que vous leur avez donnés (v0.6.0)</strong>: le retitling par drift ne s’applique qu’aux sessions de channel, parce qu’un titre court choisi à la main partage rarement des mots avec les derniers tours, et y appliquer le drift renommait des sessions locales contre la volonté de l’owner (#2882)</p>
+</li>
+<li>
+<p><strong>Un crab appairé est un citoyen de première classe du bureau (v0.7.0)</strong> : une conversation distante s’ouvre dans son propre volet divisé, le menu du rail et le composer agissent sur l’hôte exactement comme en local, et settings, projects, skills, usage et Mission Control lisent le crab à l’écran derrière <code>a2a:manage</code> (#3402, #3376, #3365, #3394, #3399, #3400)</p>
+</li>
+<li>
+<p><strong>Le rail devient des cartes de crab repliables au-dessus d’une liste Recents (v0.7.0)</strong> : chaque crab une carte de session repliable, une ligne imbriquée garde ses faits et perd son volume, cinq portes s’ouvrent au-dessus de Recents, et le repli de navigation est enregistré dans le layout (#3338)</p>
+</li>
+<li>
+<p><strong>Usage reconstruit autour d’un dashboard borné (v0.7.0)</strong> : données de bureau curées, navigation par période épinglée au-dessus du ledger, couleurs des graphiques dérivées de l’accent actif, tokens et appels d’un jour au survol, un compteur de tokens gradué et un panneau de détail des prix de cache thématisé (#3435, #3498, #3499, #3502)</p>
+</li>
+<li>
+<p><strong>Le Seeker recherche les docs en direct (v0.7.0)</strong> : l’index de recherche mdBook du site en direct est récupéré et mis en cache en arrière-plan, analysé et interrogé avec le même moteur que le site, et les hits plein texte avec deep links au niveau de la section fusionnent dans le tier de docs (#3471)</p>
+</li>
+<li>
+<p><strong>Les fichiers Office et les PDF à vision hybride s’ouvrent dans le lecteur (v0.7.0)</strong> : pptx se lit via les cœurs de texte Office partagés, et les pages PDF sont routées par <code>mode</code> (<code>hybrid</code> par défaut, <code>vision</code> ou <code>text</code>), une page avec dessin lue par le modèle de vision et la couche de texte validée avant de la remplacer (#3487)</p>
+</li>
+<li>
+<p><strong>Firecrawl et SerpApi rejoignent la recherche web (v0.7.0)</strong> : deux moteurs de plus dans le fan-out, et <code>keenable_search</code> accepte un objective optionnel (#3191, #3192, #3425)</p>
+</li>
+<li>
+<p><strong>Plan cards Slack avec boutons d’approbation (v0.7.0)</strong> : un renderer Block Kit, <code>/execute</code>, <code>/discard</code> et <code>/show-plan</code> câblés, cartes suivies et rafraîchies sur les événements de plan, et une file d’achèvement par session avec une garde atomique de reprise de tour (#3459)</p>
+</li>
+<li>
+<p><strong>L’appairage co-work se restreint aux sessions choisies (v0.7.0)</strong> : <code>connect --sessions</code> frappe un code restreint derrière un scope <code>a2a:cowork</code> avec une porte de session côté hôte, le sélecteur de frappe choisit ce que voit l’autre crab, et un sélecteur de session sur TUI et bureau offre tout-sélectionner et le repli des topics (#3447)</p>
+</li>
+<li>
+<p><strong>Les bannières de notification macOS ouvrent leur session (v0.7.0)</strong> : une bannière de tour échoué nomme sa session et un clic l’ouvre, avec les URLs <code>opencrabs://</code> enregistrées sur l’Application builder (#3427)</p>
+</li>
+<li>
+<p><strong>Le plan enregistre son choix de gate à l’init (v0.7.0)</strong> : une liste de commandes vide dispense les commandes par plan tout en gardant les receipts et en disant pourquoi rien n’a été exécuté, et la carte d’approbation gagne une ligne de scope (#3550, #3542)</p>
+</li>
+<li>
+<p><strong>Connectez n’importe quel crab depuis la table des settings (v0.7.0)</strong> : lignes typées et masquées, le nom du crab local lui-même persisté et peint, lignes appairées en lecture seule sur le wire, un éditeur de connect local sur TUI, et les deux menus de crab font un deep-link vers le modal des settings</p>
+</li>
+<li>
+<p><strong>Les commandes auto font probe et detach (v0.7.0)</strong> : le manager lit le parent d’un processus et teste la descendance, exécute une commande sous un probe et fait detach passée la fenêtre, et la porte de vocabulaire se retire (#3360)</p>
 </li>
 <li>
 <p><strong>Un seul interrupteur entre votre crab et un crab appairé (v0.6.2)</strong> : l’application de bureau s’appaire avec un crab sur une autre machine, la bascule relit tous les stores, et une conversation distante ouverte suit son tour en direct (#3245, #3250)</p>

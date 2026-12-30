@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-4541355d.js";
+            window.path_to_searchindex_js = "../searchindex-76809f39.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-19af8cf7.js"></script>
@@ -325,6 +325,8 @@
 <li><strong>Cost attribution fix</strong>: costs are now attributed to the provider that actually served the request, not the originally-requested provider (matters when fallback fires mid-turn)</li>
 <li><strong>Provider-reported costs (v0.5.4)</strong>: the ledger prefers the cost the provider actually reported in its usage payload over the calculator estimate (#1707)</li>
 </ul>
+<h2 id="la-reconstrucción-del-dashboard-de-escritorio-v070"><a class="header" href="#la-reconstrucción-del-dashboard-de-escritorio-v070">La reconstrucción del dashboard de escritorio (v0.7.0)</a></h2>
+<p>La ventana de usage del escritorio se reconstruye en torno a un dashboard acotado (#3435): datos de escritorio curados, navegación por periodo fijada sobre el ledger, y colores de gráficos derivados del accent activo en lugar de una paleta fija. El gráfico diario se lee al pasar el cursor, con los tokens y llamadas de un día apareciendo bajo el cursor (#3498). Un medidor de tokens graduado muestra dónde está la ventana de contexto (#3499), y un panel de desglose de precios de cache con tema detalla lo que cuestan las lecturas y escrituras de cache (#3502). Las tablas y los gráficos son seguros al encoger: las pistas de pie quedan contenidas, el gráfico diario rellena y etiqueta cada día, y las tarjetas de resumen sueltan sus franjas de tendencia (#3446, #3448). En un crab emparejado la ventana lee el ledger del host detrás de <code>a2a:manage</code> (#3394, #3400).</p>
 <h2 id="navigation"><a class="header" href="#navigation">Navigation</a></h2>
 <div class="table-wrapper">
 <table>

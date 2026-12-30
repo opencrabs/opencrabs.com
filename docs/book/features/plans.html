@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-f874eefc.js";
+            window.path_to_searchindex_js = "../searchindex-45c272e4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-62414bb6.js"></script>
@@ -323,6 +323,9 @@
 </ul>
 <h2 id="type-aware-verification-v0383"><a class="header" href="#type-aware-verification-v0383">Type-Aware Verification (v0.3.83)</a></h2>
 <p>Acceptance criteria are <strong>checked against the plan’s toolchain</strong> (#1133): a Rust task must satisfy cargo-shaped criteria, a Flutter task flutter-shaped ones, and a task whose criteria cannot be verified is marked instead of waved through. Plans also <strong>verify with the project’s own toolchain</strong> rather than always cargo, and locate the project from the folder the session is working in. Checklist plans no longer write a design scaffold <code>.md</code> (#1145).</p>
+<h2 id="per-plan-gate-choice-v070"><a class="header" href="#per-plan-gate-choice-v070">Per-plan gate choice (v0.7.0)</a></h2>
+<p>A plan now records its gate choice at init (#3550). <code>run_gates: false</code> waives the mechanical command gate for that plan alone: an empty command list is a waiver, completion says why it ran nothing, and the task still records an Uncertain belief instead of a Verified one. Receipt binding keeps running because it spawns no build. The global gate under <code>ralph_loop.toml</code> is unchanged; the waiver is per plan, never a silent global off.</p>
+<p>The approval card grows a scope row (#3542), so the plan you approve names what it touches before you approve it. In Slack the same plan renders as a Block Kit card with approval buttons; see <a href="../channels/slack.html#plan-cards-v070">Slack plan cards</a>.</p>
 <h2 id="importing-pre-defined-plans-v0335"><a class="header" href="#importing-pre-defined-plans-v0335">Importing Pre-Defined Plans (v0.3.35)</a></h2>
 <p>Plans can be loaded from JSON files for repeatable workflows:</p>
 <pre><code>plan(operation: "import", file_path: "~/plans/rust-refactor.json")

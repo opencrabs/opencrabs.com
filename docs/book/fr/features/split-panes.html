@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-90100fcc.js";
+            window.path_to_searchindex_js = "../searchindex-c0f7c3a3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-7023440b.js"></script>
@@ -309,6 +309,8 @@
 <p>When a turn produces a deliverable report (audit, comparison, analysis), the report <strong>stays visible</strong> even when the turn folds. Previously, folding a turn would hide the report along with the working-out.</p>
 <h3 id="background-running-indicator-v0378"><a class="header" href="#background-running-indicator-v0378">Background Running Indicator (v0.3.78)</a></h3>
 <p>The “running” indicator is now <strong>cleared before delivering</strong> the final response. Previously, the indicator could linger for a moment after the response appeared, creating a visual glitch.</p>
+<h2 id="volets-divisés-distants-v070"><a class="header" href="#volets-divisés-distants-v070">Volets divisés distants (v0.7.0)</a></h2>
+<p>Dans l’app de bureau, un volet divisé peut contenir la conversation d’un crab appairé (#3402). L’arbre de splits distant est indexé par le crab et garde son propre fichier de layout, donc un volet distant survit à un redémarrage à côté des locaux. <code>Split |</code> et <code>Split _</code> ouvrent un volet distant via le code du panneau distant lui-même, et le parcours local des volets le dispose et le redimensionne comme n’importe quel autre volet (#3407). Les volets appairés sont saisis et déposés via le grip local et la cible de drop (#3416). La conversation distante dessine le bandeau de topics de son hôte (#3408) et met son composer en file pendant que le côté distant travaille (#3365).</p>
 <h2 id="limits"><a class="header" href="#limits">Limits</a></h2>
 <p>There is no hard limit on pane count – you can run as many as your terminal fits. Each pane is a full session with its own token tracking and working directory.</p>
 

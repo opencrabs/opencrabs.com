@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-48d852db.js";
+            window.path_to_searchindex_js = "../searchindex-0c93e345.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3ccb2590.js"></script>
@@ -328,6 +328,8 @@ session_idle_hours = 24.0               # idle timeout for non-owner sessions
 <li><strong>Headings</strong> are rendered as Slack formatting rather than <code>#</code> hashes</li>
 </ul>
 <p>Step-group narration is folded on the character stream rather than on paragraphs, and the final message no longer repeats the step-group narration it already sent (#1010).</p>
+<h2 id="plan-cards-v070"><a class="header" href="#plan-cards-v070">Plan cards (v0.7.0)</a></h2>
+<p>Plan dirender sebagai kartu Block Kit dengan tombol persetujuan (#3459). <code>/execute</code>, <code>/discard</code>, dan <code>/show-plan</code> berfungsi dari channel, kartu dilacak dan disegarkan pada event plan, dan antrean penyelesaian per session menggabungkan penyelesaian latar belakang menjadi satu giliran resume yang dijaga. Tombol Approve hanya ditawarkan di mana persetujuan lolos: cancel token giliran yang selesai dipanen agar tombol tidak macet sebagai sibuk, dan checklist dibatasi 40 baris. Mention Slack di awal dihapus sebelum deteksi perintah, jadi <code>@bot /execute</code> tetap terbaca sebagai perintah.</p>
 <h2 id="socket-mode"><a class="header" href="#socket-mode">Socket Mode</a></h2>
 <p>Slack uses Socket Mode (WebSocket) instead of HTTP webhooks, no public URL or ngrok needed. The connection is outbound from your machine.</p>
 

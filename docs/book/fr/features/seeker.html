@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-90100fcc.js";
+            window.path_to_searchindex_js = "../searchindex-c0f7c3a3.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-7023440b.js"></script>
@@ -243,7 +243,7 @@
 <tr><td>Skill</td><td>A skill from <code>skills/</code>, described in its own words</td></tr>
 <tr><td>User command</td><td>A command from your own <code>commands.toml</code></td></tr>
 <tr><td>Channel</td><td>A messaging channel the agent can be reached on. Picking the row starts its setup</td></tr>
-<tr><td>Docs</td><td>A page on docs.opencrabs.com, opened in your browser</td></tr>
+<tr><td>Docs</td><td>Une page sur docs.opencrabs.com, ouverte dans votre navigateur. À partir de v0.7.0 la recherche du site en direct s’ajoute, avec des deep links au niveau de la section</td></tr>
 <tr><td>Nouvelle session</td><td>The row you get when nothing matched: it starts a fresh session with your typed text as the request</td></tr>
 </tbody>
 </table>
@@ -257,6 +257,7 @@
 <h2 id="the-docs-index"><a class="header" href="#the-docs-index">The docs index</a></h2>
 <p>The documentation rows are not a hand-picked sample. The index is the site’s own table of contents, generated from the published sitemap by <code>scripts/gen-docs-index.py</code>, and a test pins the coverage: a page that ships without a row fails the suite instead of quietly missing from the card.</p>
 <p>The case studies are deliberately left out. With them indexed, the word <code>telegram</code> armed a story above the setup page that answers the question, and a search that lands you on an anecdote is worse than no result.</p>
+<p>À partir de v0.7.0 le tier de docs interroge aussi l’index de recherche mdBook du site en direct lui-même (#3471). L’index est récupéré et mis en cache en arrière-plan, analysé et interrogé avec le même moteur que le site (<code>elasticlunr-rs</code> épinglé pour la parité de requête), et les hits plein texte avec deep links au niveau de la section fusionnent sous le catalogue offline instantané. Le catalogue du sitemap reste le plancher : l’index en direct ajoute de la profondeur, il ne remplace jamais les lignes qui fonctionnent offline.</p>
 <h2 id="related"><a class="header" href="#related">Related</a></h2>
 <ul>
 <li><a href="./desktop-app.html">Desktop app</a> for the window’s own chords</li>

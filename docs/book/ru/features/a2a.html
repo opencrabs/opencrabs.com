@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-64714ffd.js";
+            window.path_to_searchindex_js = "../searchindex-c9b4fd2b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-770b0c21.js"></script>
@@ -276,6 +276,7 @@ port = 18790
 <li><strong><code>session/list</code></strong>: перечисляет сессии агента (v0.6.1).</li>
 <li><strong><code>session/transcript</code></strong>: читает транскрипт сессии (v0.6.1).</li>
 <li><strong>Session writes and <code>session/approval-answer</code></strong> (v0.6.2): create, rename, delete, and manage a session’s topics on the remote crab, plus answering a remote tool approval. Gated behind <code>a2a:manage</code>; see <a href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval</a>.</li>
+<li><strong>Session-scoped co-work</strong> (v0.7.0): <code>connect --sessions</code> сужает сопряжение до выбранных session за scope <code>a2a:cowork</code>, применяется на хосте; см. <a href="#session-scoped-co-work-v070">Session-scoped co-work</a>.</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
 <p>Повторная доставка с тем же <code>messageId</code> отвечает первой задачей вместо создания второй, чтобы повторённая попытка не могла выполнить работу дважды.</p>
@@ -329,6 +330,8 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 </ol>
 <h3 id="сессии-сопряжения"><a class="header" href="#сессии-сопряжения">Сессии сопряжения</a></h3>
 <p>С v0.6.1 peer может передать код сопряжения, и <code>opencrabs connect</code> превращает его в сессию, которая живёт ограниченное время вместо вечности. По умолчанию 30 дней; <code>--ttl 1h</code> создаёт гостевую сессию на час. Флаг существует, чтобы демо, передача или общее окно отладки никогда не оставляли после себя постоянную credential.</p>
+<h3 id="session-scoped-co-work-v070"><a class="header" href="#session-scoped-co-work-v070">Session-scoped co-work (v0.7.0)</a></h3>
+<p>С v0.7.0 сопряжение можно сузить до выбранных session (#3447). <code>opencrabs connect --sessions</code> выпускает код, который несёт выбор session, а scope <code>a2a:cowork</code> охраняет его на хосте: сопряжённый crab видит только session, названные селектором, и это применяется там, где живут session, а не там, где набран код. Селектор выпуска выбирает, что видит другой crab, а селектор session на TUI и десктопе предлагает выбрать-всё и свёртывание topics. Сопряжение по умолчанию <code>read,send</code> по-прежнему загружает вложение (#3476), а send привязывает непривязанный контекст к session, которую он называет (#3375).</p>
 <h2 id="session-writes-and-remote-tool-approval-v062"><a class="header" href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval (v0.6.2)</a></h2>
 <p>A credential minted with <code>opencrabs connect --scopes read,send,manage</code> may write sessions on the remote crab. The default stays <code>read,send</code>, and a keyless loopback gateway never grants <code>a2a:manage</code>.</p>
 <div class="table-wrapper">

@@ -71,7 +71,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-f874eefc.js";
+            window.path_to_searchindex_js = "searchindex-45c272e4.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-62414bb6.js"></script>
@@ -226,7 +226,7 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>OpenCrabs</strong> is a self-hosted, provider-agnostic AI orchestration agent that runs as a single Rust binary. It automates your terminal, browser, channels (Telegram/Discord/Slack/WhatsApp/Trello), and codebase, all while respecting your privacy and keeping you in control.</p>
-<p><strong>14,441 tests</strong> across providers, tools, channels, TUI, self-healing, and browser automation.</p>
+<p><strong>15,527 tests</strong> across providers, tools, channels, TUI, self-healing, and browser automation.</p>
 <h2 id="what-makes-opencrabs-different"><a class="header" href="#what-makes-opencrabs-different">What Makes OpenCrabs Different</a></h2>
 <h3 id="zero-telemetry-not-even-opt-in"><a class="header" href="#zero-telemetry-not-even-opt-in">Zero Telemetry, Not Even Opt-In</a></h3>
 <ul>
@@ -539,6 +539,42 @@
 </li>
 <li>
 <p><strong>Your session titles stay the ones you gave them (v0.6.0)</strong>: drift retitling applies to channel sessions only, because a short hand-picked title is nearly always word-disjoint from the last few turns and applying drift there renamed local sessions against the owner’s will (#2882)</p>
+</li>
+<li>
+<p><strong>A paired crab is a first-class citizen of the desktop (v0.7.0)</strong>: a remote conversation opens in its own split pane, the rail menu and composer act on the host exactly as they do locally, and settings, projects, skills, usage and Mission Control read the crab on screen behind <code>a2a:manage</code> (#3402, #3376, #3365, #3394, #3399, #3400)</p>
+</li>
+<li>
+<p><strong>The rail becomes collapsible crab cards over a Recents list (v0.7.0)</strong>: each crab a collapsible session card, a nested row keeps its facts and sheds its bulk, five doors open over Recents, and the nav fold is saved in the layout (#3338)</p>
+</li>
+<li>
+<p><strong>Usage rebuilt around a bounded dashboard (v0.7.0)</strong>: curated desktop data, period navigation pinned above the ledger, chart colors from the active accent, a day’s tokens and calls on hover, a graduated token meter and a themed cache price breakdown panel (#3435, #3498, #3499, #3502)</p>
+</li>
+<li>
+<p><strong>The Seeker searches the live docs (v0.7.0)</strong>: the live mdBook search index is fetched and cached in the background, parsed and queried with the same engine the site uses, and full-text hits with section-level deep links merge into the docs tier (#3471)</p>
+</li>
+<li>
+<p><strong>Office files and hybrid-vision PDFs open in the reader (v0.7.0)</strong>: pptx reads back through the shared Office text cores, and PDF pages route by <code>mode</code> (<code>hybrid</code> by default, <code>vision</code> or <code>text</code>), a drawing page read through the vision model and the text layer validated before it stands in (#3487)</p>
+</li>
+<li>
+<p><strong>Firecrawl and SerpApi join web search (v0.7.0)</strong>: two more engines in the fan-out, and <code>keenable_search</code> takes an optional objective (#3191, #3192, #3425)</p>
+</li>
+<li>
+<p><strong>Slack plan cards with approval buttons (v0.7.0)</strong>: a Block Kit renderer, <code>/execute</code>, <code>/discard</code> and <code>/show-plan</code> wired, cards tracked and refreshed on plan events, and a per-session completion queue with an atomic resume-turn guard (#3459)</p>
+</li>
+<li>
+<p><strong>Co-work pairing narrows to chosen sessions (v0.7.0)</strong>: <code>connect --sessions</code> mints a narrowed code behind an <code>a2a:cowork</code> scope with a host-side session gate, the mint picker picks what the other crab sees, and a session picker on TUI and desktop offers select-all and topic folding (#3447)</p>
+</li>
+<li>
+<p><strong>macOS notification banners open their session (v0.7.0)</strong>: a failed-turn banner names its session and a click opens it, with <code>opencrabs://</code> URLs registered on the Application builder (#3427)</p>
+</li>
+<li>
+<p><strong>The plan records its gate choice at init (v0.7.0)</strong>: an empty command list waives commands per plan while keeping the receipts and saying why it ran nothing, and the approval card grows a scope row (#3550, #3542)</p>
+</li>
+<li>
+<p><strong>Connect any crab from the settings table (v0.7.0)</strong>: typed and masked rows, the home crab’s own name persisted and painted, paired rows read-only on the wire, a local connect editor on TUI, and both crab menus deep-link the settings modal</p>
+</li>
+<li>
+<p><strong>Auto commands probe and detach (v0.7.0)</strong>: the manager reads a process’s parent and tests descent, runs a command under a probe and detaches past the window, and the vocabulary gate retires (#3360)</p>
 </li>
 <li>
 <p><strong>One switch between your crab and a paired one (v0.6.2)</strong>: the desktop app pairs with a crab on another machine, a swap rereads every store, and an open remote conversation follows its turn live (#3245, #3250)</p>

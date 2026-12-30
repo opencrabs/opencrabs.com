@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-64714ffd.js";
+            window.path_to_searchindex_js = "../searchindex-c9b4fd2b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-770b0c21.js"></script>
@@ -325,6 +325,8 @@
 <li><strong>Cost attribution fix</strong>: costs are now attributed to the provider that actually served the request, not the originally-requested provider (matters when fallback fires mid-turn)</li>
 <li><strong>Provider-reported costs (v0.5.4)</strong>: the ledger prefers the cost the provider actually reported in its usage payload over the calculator estimate (#1707)</li>
 </ul>
+<h2 id="перестройка-десктопного-dashboard-v070"><a class="header" href="#перестройка-десктопного-dashboard-v070">Перестройка десктопного dashboard (v0.7.0)</a></h2>
+<p>Десктопное окно usage перестроено вокруг ограниченного dashboard (#3435): курированные данные десктопа, навигация по периодам закреплена над ledger, а цвета графиков выводятся из активного accent вместо фиксированной палитры. Дневной график читается при наведении, токены и вызовы дня появляются под курсором (#3498). Градуированный счётчик токенов показывает, где находится окно контекста (#3499), а тематическая панель разбивки цен cache расписывает, сколько стоят чтения и записи cache (#3502). Таблицы и графики безопасны при сжатии: подсказки в футере остаются в границах, дневной график заполняет и подписывает каждый день, а карточки сводки сбрасывают полосы трендов (#3446, #3448). На сопряжённом crab окно читает ledger хоста за <code>a2a:manage</code> (#3394, #3400).</p>
 <h2 id="navigation"><a class="header" href="#navigation">Navigation</a></h2>
 <div class="table-wrapper">
 <table>

@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-64714ffd.js";
+            window.path_to_searchindex_js = "../searchindex-c9b4fd2b.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-770b0c21.js"></script>
@@ -328,6 +328,8 @@ session_idle_hours = 24.0               # idle timeout for non-owner sessions
 <li><strong>Headings</strong> are rendered as Slack formatting rather than <code>#</code> hashes</li>
 </ul>
 <p>Step-group narration is folded on the character stream rather than on paragraphs, and the final message no longer repeats the step-group narration it already sent (#1010).</p>
+<h2 id="plan-cards-v070"><a class="header" href="#plan-cards-v070">Plan cards (v0.7.0)</a></h2>
+<p>Plan отображается как карточка Block Kit с кнопками одобрения (#3459). <code>/execute</code>, <code>/discard</code> и <code>/show-plan</code> работают из channel, карточка отслеживается и обновляется по событиям plan, а очередь завершений на session объединяет фоновые завершения в один защищённый ход возобновления. Кнопка Approve предлагается только там, где одобрение проходит: cancel token завершённого хода собирается, чтобы кнопка не зависала как занятая, а checklist ограничена 40 строками. Ведущее упоминание Slack удаляется до обнаружения команды, поэтому <code>@bot /execute</code> всё равно читается как команда.</p>
 <h2 id="socket-mode"><a class="header" href="#socket-mode">Socket Mode</a></h2>
 <p>Slack uses Socket Mode (WebSocket) instead of HTTP webhooks, no public URL or ngrok needed. The connection is outbound from your machine.</p>
 

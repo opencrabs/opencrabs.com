@@ -71,7 +71,7 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-48d852db.js";
+            window.path_to_searchindex_js = "searchindex-0c93e345.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-3ccb2590.js"></script>
@@ -226,7 +226,7 @@
                     <main>
                         <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
 <p><strong>OpenCrabs</strong> adalah agen orkestrasi AI yang di-hosting sendiri dan tidak terikat provider, berjalan sebagai satu biner Rust. Ia mengotomatiskan terminal, browser, channels (Telegram/Discord/Slack/WhatsApp/Trello), dan codebase Anda, sambil menghormati privasi Anda dan menjaga kendali tetap di tangan Anda.</p>
-<p><strong>14,441 tes</strong> di providers, tools, kanal, TUI, penyembuhan mandiri, dan otomasi browser.</p>
+<p><strong>15,527 tes</strong> di providers, tools, kanal, TUI, penyembuhan mandiri, dan otomasi browser.</p>
 <h2 id="apa-yang-membedakan-opencrabs"><a class="header" href="#apa-yang-membedakan-opencrabs">Apa yang Membedakan OpenCrabs</a></h2>
 <h3 id="nol-telemetri-bahkan-tanpa-opt-in"><a class="header" href="#nol-telemetri-bahkan-tanpa-opt-in">Nol Telemetri, Bahkan Tanpa Opt-In</a></h3>
 <ul>
@@ -539,6 +539,42 @@
 </li>
 <li>
 <p><strong>Judul session Anda tetap seperti yang Anda beri (v0.6.0)</strong>: penggantian judul karena drift hanya berlaku untuk session channel, karena judul pendek pilihan tangan hampir selalu tidak berbagi kata dengan beberapa giliran terakhir, dan menerapkan drift di sana mengganti nama session lokal melawan kehendak owner (#2882)</p>
+</li>
+<li>
+<p><strong>Crab yang dipasangkan adalah warga kelas satu desktop (v0.7.0)</strong>: percakapan remote terbuka di panel terbaginya sendiri, menu rail dan composer bertindak pada host persis seperti lokal, dan settings, projects, skills, usage serta Mission Control membaca crab di layar di balik <code>a2a:manage</code> (#3402, #3376, #3365, #3394, #3399, #3400)</p>
+</li>
+<li>
+<p><strong>Rail menjadi kartu crab yang dapat dilipat di atas daftar Recents (v0.7.0)</strong>: setiap crab sebuah kartu session yang dapat dilipat, baris bertingkat mempertahankan faktanya dan membuang volumenya, lima pintu terbuka di atas Recents, dan lipatan navigasi disimpan di layout (#3338)</p>
+</li>
+<li>
+<p><strong>Usage dibangun ulang di sekitar dashboard terbatas (v0.7.0)</strong>: data desktop terkurasi, navigasi periode disematkan di atas ledger, warna grafik dari accent aktif, token dan panggilan sehari saat hover, meter token bertingkat, dan panel rincian harga cache bertema (#3435, #3498, #3499, #3502)</p>
+</li>
+<li>
+<p><strong>Seeker mencari docs langsung (v0.7.0)</strong>: indeks pencarian mdBook situs langsung diambil dan di-cache di latar belakang, diurai dan dikueri dengan mesin yang sama yang dipakai situs, dan hit teks penuh dengan deep link tingkat bagian menyatu ke tier docs (#3471)</p>
+</li>
+<li>
+<p><strong>File Office dan PDF vision hibrida terbuka di pembaca (v0.7.0)</strong>: pptx dibaca melalui inti teks Office bersama, dan halaman PDF dirutekan menurut <code>mode</code> (<code>hybrid</code> bawaan, <code>vision</code> atau <code>text</code>), halaman bergambar dibaca model vision dan lapisan teks divalidasi sebelum menggantikannya (#3487)</p>
+</li>
+<li>
+<p><strong>Firecrawl dan SerpApi bergabung dengan pencarian web (v0.7.0)</strong>: dua mesin lagi di fan-out, dan <code>keenable_search</code> menerima objective opsional (#3191, #3192, #3425)</p>
+</li>
+<li>
+<p><strong>Plan card Slack dengan tombol persetujuan (v0.7.0)</strong>: renderer Block Kit, <code>/execute</code>, <code>/discard</code> dan <code>/show-plan</code> terhubung, kartu dilacak dan disegarkan pada event plan, dan antrean penyelesaian per session dengan guard atomik resume-turn (#3459)</p>
+</li>
+<li>
+<p><strong>Pasangan co-work menyempit ke session terpilih (v0.7.0)</strong>: <code>connect --sessions</code> mencetak kode sempit di balik scope <code>a2a:cowork</code> dengan gate session sisi host, pemilih emisi memilih yang dilihat crab lain, dan pemilih session di TUI dan desktop menawarkan pilih-semua dan pelipatan topics (#3447)</p>
+</li>
+<li>
+<p><strong>Banner notifikasi macOS membuka session-nya (v0.7.0)</strong>: banner giliran gagal menyebut session-nya dan klik membukanya, dengan URL <code>opencrabs://</code> terdaftar di Application builder (#3427)</p>
+</li>
+<li>
+<p><strong>Plan mencatat pilihan gate-nya saat init (v0.7.0)</strong>: daftar perintah kosong membebaskan perintah per plan sambil mempertahankan receipts dan mengatakan mengapa tidak menjalankan apa pun, dan kartu persetujuan mendapat baris scope (#3550, #3542)</p>
+</li>
+<li>
+<p><strong>Hubungkan crab mana pun dari tabel settings (v0.7.0)</strong>: baris bertipe dan bertopeng, nama crab lokal sendiri dipertahankan dan ditampilkan, baris pasangan hanya-baca di wire, editor connect lokal di TUI, dan kedua menu crab melakukan deep-link ke modal settings</p>
+</li>
+<li>
+<p><strong>Perintah auto melakukan probe dan detach (v0.7.0)</strong>: manager membaca parent sebuah proses dan menguji keturunan, menjalankan perintah di bawah probe dan melakukan detach setelah jendela, dan gate kosakata pensiun (#3360)</p>
 </li>
 <li>
 <p><strong>Satu sakelar antara crab kamu dan crab yang dipasangkan (v0.6.2)</strong>: aplikasi desktop berpasangan dengan crab di mesin lain, penukaran membaca ulang semua store, dan percakapan remote yang terbuka mengikuti gilirannya secara langsung (#3245, #3250)</p>

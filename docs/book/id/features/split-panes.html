@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-48d852db.js";
+            window.path_to_searchindex_js = "../searchindex-0c93e345.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-3ccb2590.js"></script>
@@ -309,6 +309,8 @@
 <p>When a turn produces a deliverable report (audit, comparison, analysis), the report <strong>stays visible</strong> even when the turn folds. Previously, folding a turn would hide the report along with the working-out.</p>
 <h3 id="background-running-indicator-v0378"><a class="header" href="#background-running-indicator-v0378">Background Running Indicator (v0.3.78)</a></h3>
 <p>The “running” indicator is now <strong>cleared before delivering</strong> the final response. Previously, the indicator could linger for a moment after the response appeared, creating a visual glitch.</p>
+<h2 id="panel-terbagi-remote-v070"><a class="header" href="#panel-terbagi-remote-v070">Panel terbagi remote (v0.7.0)</a></h2>
+<p>Di app desktop, panel terbagi dapat memuat percakapan crab yang dipasangkan (#3402). Pohon split remote memakai crab sebagai kunci dan menyimpan file layout-nya sendiri, jadi panel remote selamat dari restart di samping panel lokal. <code>Split |</code> dan <code>Split _</code> membuka panel remote melalui kode panel remote itu sendiri, dan penelusuran panel lokal menata dan mengubah ukurannya seperti panel lain (#3407). Panel pasangan diangkat dan dijatuhkan melalui grip lokal dan target drop (#3416). Percakapan remote menggambar strip topic host-nya (#3408) dan mengantrekan composer-nya selama sisi jauh bekerja (#3365).</p>
 <h2 id="limits"><a class="header" href="#limits">Limits</a></h2>
 <p>There is no hard limit on pane count – you can run as many as your terminal fits. Each pane is a full session with its own token tracking and working directory.</p>
 

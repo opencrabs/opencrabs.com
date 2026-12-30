@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-e5a6ddf9.js";
+            window.path_to_searchindex_js = "../searchindex-2dd642eb.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-dfd972fb.js"></script>
@@ -276,6 +276,7 @@ port = 18790
 <li><strong><code>session/list</code></strong>: Lista as sessões do agente (v0.6.1).</li>
 <li><strong><code>session/transcript</code></strong>: Lê a transcrição de uma sessão (v0.6.1).</li>
 <li><strong>Session writes and <code>session/approval-answer</code></strong> (v0.6.2): create, rename, delete, and manage a session’s topics on the remote crab, plus answering a remote tool approval. Gated behind <code>a2a:manage</code>; see <a href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval</a>.</li>
+<li><strong>Session-scoped co-work</strong> (v0.7.0): <code>connect --sessions</code> restringe um emparelhamento a sessions escolhidas atrás de uma scope <code>a2a:cowork</code>, aplicado no host; veja <a href="#session-scoped-co-work-v070">Session-scoped co-work</a>.</li>
 </ul>
 <p>Active tasks are persisted to the database and restored on restart.</p>
 <p>Um reenvio que traga o mesmo <code>messageId</code> responde com a primeira tarefa em vez de criar uma segunda, para uma entrega repetida não poder executar o trabalho duas vezes.</p>
@@ -329,6 +330,8 @@ ssh -L 18791:127.0.0.1:18790 user@your-vps
 </ol>
 <h3 id="sessões-de-emparelhamento"><a class="header" href="#sessões-de-emparelhamento">Sessões de emparelhamento</a></h3>
 <p>Desde a v0.6.1 um par pode entregar um código de emparelhamento, e o <code>opencrabs connect</code> transforma-o numa sessão que vive por tempo limitado em vez de para sempre. O predefinido são 30 dias; <code>--ttl 1h</code> cria uma sessão de estilo convidado por uma hora. A flag existe para uma demo, uma entrega ou uma janela de depuração partilhada nunca deixarem uma credencial permanente para trás.</p>
+<h3 id="session-scoped-co-work-v070"><a class="header" href="#session-scoped-co-work-v070">Session-scoped co-work (v0.7.0)</a></h3>
+<p>A partir da v0.7.0 um emparelhamento pode ser restringido a sessions escolhidas (#3447). <code>opencrabs connect --sessions</code> cunha um código que leva uma seleção de sessions, e a scope <code>a2a:cowork</code> aplica o gate no host: o crab emparelhado vê apenas as sessions que o seletor nomeou, aplicado onde as sessions vivem, não onde o código foi escrito. O seletor de emissão escolhe o que o outro crab vê, e um seletor de session no TUI e desktop oferece selecionar-tudo e fold de topics. Um emparelhamento padrão <code>read,send</code> continua a carregar um anexo (#3476), e um send vincula um contexto não vinculado à session que nomeia (#3375).</p>
 <h2 id="session-writes-and-remote-tool-approval-v062"><a class="header" href="#session-writes-and-remote-tool-approval-v062">Session writes and remote tool approval (v0.6.2)</a></h2>
 <p>A credential minted with <code>opencrabs connect --scopes read,send,manage</code> may write sessions on the remote crab. The default stays <code>read,send</code>, and a keyless loopback gateway never grants <code>a2a:manage</code>.</p>
 <div class="table-wrapper">

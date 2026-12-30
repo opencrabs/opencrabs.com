@@ -71,7 +71,7 @@
             const path_to_root = "../";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "../searchindex-4541355d.js";
+            window.path_to_searchindex_js = "../searchindex-76809f39.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="../toc-19af8cf7.js"></script>
@@ -309,6 +309,8 @@
 <p>When a turn produces a deliverable report (audit, comparison, analysis), the report <strong>stays visible</strong> even when the turn folds. Previously, folding a turn would hide the report along with the working-out.</p>
 <h3 id="background-running-indicator-v0378"><a class="header" href="#background-running-indicator-v0378">Background Running Indicator (v0.3.78)</a></h3>
 <p>The “running” indicator is now <strong>cleared before delivering</strong> the final response. Previously, the indicator could linger for a moment after the response appeared, creating a visual glitch.</p>
+<h2 id="paneles-divididos-remotos-v070"><a class="header" href="#paneles-divididos-remotos-v070">Paneles divididos remotos (v0.7.0)</a></h2>
+<p>En la app de escritorio un panel dividido puede contener la conversación de un crab emparejado (#3402). El árbol de splits remoto está indexado por el crab y guarda su propio archivo de layout, así que un panel remoto sobrevive a un reinicio junto a los locales. <code>Split |</code> y <code>Split _</code> abren un panel remoto mediante el código del propio panel remoto, y el recorrido local de paneles lo organiza y redimensiona como cualquier otro panel (#3407). Los paneles emparejados se agarran y se sueltan mediante el grip local y el destino de drop (#3416). La conversación remota dibuja la barra de topics de su host (#3408) y pone su composer en cola mientras el lado remoto trabaja (#3365).</p>
 <h2 id="limits"><a class="header" href="#limits">Limits</a></h2>
 <p>There is no hard limit on pane count – you can run as many as your terminal fits. Each pane is a full session with its own token tracking and working directory.</p>
 
