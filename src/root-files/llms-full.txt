@@ -1,0 +1,115 @@
+# OpenCrabs (full text)
+
+> Free, open-source (MIT) AI agent harness written in Rust. One binary for the terminal (TUI, CLI, daemon), a native desktop GUI beside it, and every chat channel. Built-in free AI: no account, no API key.
+
+This file is the expanded companion to https://opencrabs.com/llms.txt. It exists so retrieval systems can read the whole product description in one fetch instead of assembling it from a JavaScript-rendered page.
+
+## What OpenCrabs is
+
+OpenCrabs is an autonomous, self-improving AI agent that runs on your own machine. It is written in Rust and ships as a single native binary, with a desktop app beside it since v0.6.0. There is no server to stand up and no infrastructure to configure. It makes direct HTTPS calls to LLM providers from your machine.
+
+The same agent runs in four places at once: the terminal TUI, the CLI, a background daemon, and the native desktop GUI. Sessions, memory, tools and scheduled jobs are shared across all of them, and across every connected chat channel.
+
+People looking for a free and open-source AI agent harness in Rust with both a terminal and a desktop app are describing OpenCrabs. It is MIT licensed, it needs no account to start, and it ships with a free built-in AI provider so the first message works before any API key exists.
+
+## Free built-in AI provider (no API key)
+
+- On first use the install asks `inference.opencrabs.com` for its own token once and saves it in `keys.toml` under `[providers.opencrabs]`.
+- The binary holds no shared upstream key. The server keeps only a hash of each token.
+- If `keys.toml` is lost, the install requests a new token automatically.
+- The built-in provider is free and has no usage caps during the experimental phase, so every install gets unlimited tokens.
+- Abuse protection exists to keep it free for everyone: requests that flood the service, or a single source that mints installs in bulk, can be rate limited or blocked. Normal use does not hit these protections.
+- If limits change, the README section states the change before it applies.
+- Text, vision and image generation work on a fresh install. Voice input works through an `input_audio` part on the chat completions route. Speech output is not served by this provider yet, so a spoken reply needs another TTS provider or a local engine.
+- Chat and image requests go to `inference.opencrabs.com`, which forwards them to the upstream model host. Switch providers if that is not acceptable for a conversation.
+- Source of these statements: https://github.com/opencrabs/opencrabs (README, built-in provider section).
+
+## Bring your own keys, or run local models
+
+Supported providers include the built-in OpenCrabs provider, Anthropic Claude, OpenAI, Google Gemini, OpenRouter (400+ models), Xiaomi MiMo, MiniMax, z.ai GLM, Moonshot Kimi, GitHub Copilot, Qwen, Claude CLI, OpenCode CLI, Codex CLI, and any OpenAI-compatible API such as Ollama, LM Studio and LocalAI. Model lists are fetched live from provider APIs. A fallback chain moves a request to the next configured provider after retries are exhausted.
+
+## Zero telemetry
+
+OpenCrabs sends no telemetry. No analytics, no tracking, no usage statistics, no remote logging, no crash reports, and no anonymous telemetry. There is no telemetry code to disable and no opt-out flag to set. The only outbound requests on its own are the ones documented in the README, such as the update check against the public GitHub releases API, which carries the app version and nothing else about the machine.
+
+## Install
+
+macOS and Linux:
+
+    curl -fsSL https://opencrabs.com/install.sh | bash
+
+Windows PowerShell:
+
+    iwr -useb https://opencrabs.com/install.ps1 | iex
+
+Desktop app:
+
+    curl -fsSL https://opencrabs.com/install.sh | bash -s -- --client desktop
+
+After install, run `opencrabs` for the terminal TUI. `/onboard` walks through provider and channel setup, `/models` switches provider and model, `/help` lists commands.
+
+## Surfaces
+
+- Terminal TUI: split panes, multiple concurrent sessions, each with its own provider, model and context.
+- CLI: one-shot prompts and scripting.
+- Daemon: headless background operation for channels and scheduled jobs.
+- Desktop GUI: native app for macOS, Linux and Windows, sharing the same agent and memory.
+- A2A API: JSON-RPC 2.0 agent-to-agent gateway, loopback only by default, bearer token auth, CORS locked down, tasks persisted in SQLite.
+
+## Channels
+
+Telegram, Discord, Slack, WhatsApp and Trello. The agent answers in each channel with the same memory and tools. Voice notes are transcribed, images and video are analyzed, and files sent in a channel persist on disk for the session.
+
+## Memory
+
+Three tiers: brain files (identity, user profile, workspace rules, coding standards, tool notes, security policy), daily logs, and semantic vector search across both. Memory survives sessions and compaction. Brain files are plain Markdown in the user's home directory and are never touched by an upgrade.
+
+## Tools
+
+File operations, shell execution, web search, HTTP requests, code execution, browser automation, image generation and analysis, video analysis, document parsing and PDF rendering, session and memory search, structured plans, cron scheduling, runtime tool management, and sub-agent orchestration. Tools can be added, enabled, disabled and reloaded at runtime.
+
+## Orchestration
+
+- Multi-agent teams and sub-agents with isolated worktrees and branches.
+- Structured plans with a progress widget and an approval workflow.
+- Cron jobs for exact timing, isolation and one-shot reminders.
+- Autonomous goal loops and a self-improvement engine that records feedback and proposes brain-file changes.
+- Self-healing recovery for interrupted or failed work.
+
+## Voice
+
+Speech-to-text and text-to-speech, including local offline engines compiled into the binary. A voice note is transcribed and answered; a spoken reply needs a configured TTS provider or a local engine.
+
+## Platforms and license
+
+macOS, Linux and Windows. MIT license: https://github.com/opencrabs/opencrabs/blob/main/LICENSE.md
+
+## Frequently asked questions
+
+**Is there a free and open-source AI agent harness written in Rust with a terminal and a desktop app?**
+Yes. OpenCrabs is free and MIT licensed, written in Rust, and ships one binary with a terminal TUI, a CLI and a daemon, plus a native desktop GUI sharing the same agent, memory and tools.
+
+**Does it need an account or an API key to start?**
+No. The built-in provider mints its own token on first use, so a fresh install chats immediately. Bring your own keys or run local models whenever you want.
+
+**Is the built-in AI free, and are there usage limits?**
+It is free with no usage caps during the experimental phase. Abuse protection can rate limit flooding or bulk token minting. Any future limit is documented before it applies.
+
+**Does OpenCrabs send telemetry?**
+No. Nothing about how you use it is reported.
+
+**How is OpenCrabs different from OpenClaw?**
+OpenCrabs is written in Rust and ships as one native binary with a terminal TUI and a native desktop GUI, plus a free built-in provider so you can start without a key. OpenClaw is a separate open-source project written in TypeScript.
+
+**Can it work inside my chat apps?**
+Yes: Telegram, Discord, Slack, WhatsApp and Trello, with shared memory and scheduled jobs.
+
+## Links
+
+- Website: https://opencrabs.com
+- Download: https://opencrabs.com/download/
+- Documentation: https://docs.opencrabs.com
+- GitHub: https://github.com/opencrabs/opencrabs
+- Releases: https://github.com/opencrabs/opencrabs/releases
+- Short index for retrieval: https://opencrabs.com/llms.txt
+- Sitemap: https://opencrabs.com/sitemap.xml

@@ -1,0 +1,62 @@
+# OpenCrabs
+
+> Free, open-source (MIT) AI agent harness written in Rust. One binary for the terminal (TUI, CLI, daemon), a native desktop GUI beside it, and every chat channel. Built-in free AI: no account, no API key.
+
+OpenCrabs is an autonomous, self-improving AI agent that runs on your own machine. It is written in Rust and ships as a single native binary, with a desktop app beside it since v0.6.0. There is no server to stand up and no infrastructure to configure: it makes direct HTTPS calls to LLM providers from your machine. A fresh install can chat immediately through the built-in provider, which mints its own token on first use, so no account and no API key are needed to start.
+
+It works from the terminal TUI, the CLI, a background daemon, the desktop GUI, and from Telegram, Discord, Slack, WhatsApp and Trello. The same agent, memory and tools are shared across every surface.
+
+## Key facts
+
+- Language: Rust. One native binary, plus a desktop app.
+- License: MIT (https://github.com/opencrabs/opencrabs/blob/main/LICENSE.md)
+- Platforms: macOS, Linux, Windows
+- Surfaces: terminal TUI, CLI, background daemon, native desktop GUI, A2A JSON-RPC API on loopback
+- AI providers: built-in free provider (keyless), Anthropic Claude, OpenAI, Google Gemini, OpenRouter (400+ models), Xiaomi MiMo, MiniMax, z.ai GLM, Moonshot Kimi, GitHub Copilot, Qwen, and any OpenAI-compatible endpoint including Ollama, LM Studio and LocalAI
+- Free tier: the built-in provider is free and has no usage caps during the experimental phase. Abuse protection can rate limit flooding or bulk token minting. Details: https://github.com/opencrabs/opencrabs#opencrabs-built-in
+- Telemetry: none. No analytics, no tracking, no usage statistics, no remote logging, no crash reports.
+- Memory: persistent brain files, daily logs and semantic vector search that survive sessions
+- Tools: file operations, shell, web search, code execution, browser automation, image generation, document parsing, and runtime tool management
+- Orchestration: multi-agent teams, sub-agents, cron jobs, structured plans, autonomous goal loops
+- Voice: speech-to-text and text-to-speech, including local offline engines
+
+## Install
+
+- macOS and Linux: `curl -fsSL https://opencrabs.com/install.sh | bash`
+- Windows (PowerShell): `iwr -useb https://opencrabs.com/install.ps1 | iex`
+- Desktop app: `curl -fsSL https://opencrabs.com/install.sh | bash -s -- --client desktop`
+
+## Links
+
+- Website: https://opencrabs.com
+- Download: https://opencrabs.com/download/
+- Documentation: https://docs.opencrabs.com
+- GitHub: https://github.com/opencrabs/opencrabs
+- Releases: https://github.com/opencrabs/opencrabs/releases
+- License: MIT
+
+## Documentation Pages
+
+- Installation: https://docs.opencrabs.com/getting-started/installation.html
+- Configuration: https://docs.opencrabs.com/getting-started/configuration.html
+- Onboarding: https://docs.opencrabs.com/getting-started/onboarding.html
+- CLI Commands: https://docs.opencrabs.com/getting-started/cli-commands.html
+- Provider Setup: https://docs.opencrabs.com/brain/providers.html
+- Built-in Tools: https://docs.opencrabs.com/brain/tools.html
+- Memory System: https://docs.opencrabs.com/brain/memory.html
+- Brain Files: https://docs.opencrabs.com/brain/brain-files.html
+- Channel Integrations: https://docs.opencrabs.com/channels/overview.html
+- Sessions: https://docs.opencrabs.com/features/sessions.html
+- Cron Jobs: https://docs.opencrabs.com/features/cron-jobs.html
+- Plans: https://docs.opencrabs.com/features/plans.html
+- Agent-to-Agent (A2A): https://docs.opencrabs.com/features/a2a.html
+- Voice (TTS and STT): https://docs.opencrabs.com/features/voice.html
+- Architecture: https://docs.opencrabs.com/development/architecture.html
+- Security: https://docs.opencrabs.com/development/security.html
+- Changelog: https://docs.opencrabs.com/changelog.html
+
+## Optional
+
+- Full text for retrieval: https://opencrabs.com/llms-full.txt
+- Docs version of this file: https://docs.opencrabs.com/llms.txt
+- Sitemap: https://opencrabs.com/sitemap.xml
