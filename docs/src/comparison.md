@@ -22,7 +22,7 @@ Most alternatives pick one lane. Terminal coding agents stay in the terminal and
 | Telemetry | None. No analytics, no tracking, no usage statistics, no remote logging, no crash reports. There is no telemetry code to disable |
 | Where state lives | Sessions, memory, configuration and API keys stay in your local workspace |
 | Platforms | macOS 11+, Linux, Windows |
-| Install | `curl -fsSL https://opencrabs.com/install.sh | bash` |
+| Install | `curl -fsSL https://opencrabs.com/install.sh` \| `bash` |
 
 The install command and the platform requirements are in [Installation](./getting-started/installation.md). The provider list is in [Supported Providers](./brain/providers-overview.md).
 

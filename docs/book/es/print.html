@@ -70,10 +70,10 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-76809f39.js";
+            window.path_to_searchindex_js = "searchindex-bd550b4e.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-19af8cf7.js"></script>
+        <script src="toc-306ec999.js"></script>
     <meta name="robots" content="noindex, follow" />
 </head>
     <body>
@@ -861,6 +861,8 @@ cargo install opencrabs --locked
 </code></pre>
 <h2 id="próximos-pasos"><a class="header" href="#próximos-pasos">Próximos Pasos</a></h2>
 <ul>
+<li><a href="#opencrabs-vs-other-open-source-ai-agent-harnesses">OpenCrabs vs other harnesses</a>: how it compares to OpenClaw, Gemini CLI, Codex, Aider, Goose and OpenCode</li>
+<li><a href="#frequently-asked-questions">FAQ</a>: short answers to the questions people search for</li>
 <li><a href="#installation">Instalación</a>: Instala y configura</li>
 <li><a href="#configuration">Configuración</a>: Todas las opciones de config</li>
 <li><a href="#supported-ai-providers">Proveedores</a>: Conecta tus backends LLM</li>
@@ -876,6 +878,172 @@ cargo install opencrabs --locked
 <li><a href="https://buymeacoffee.com/opencrabs">Buy Me a Coffee</a>: apoyo puntual si OpenCrabs te salvó una tarde</li>
 </ul>
 <p>¿Encontraste un bug o quieres una función? Abre un issue en <a href="https://github.com/opencrabs/opencrabs/issues">GitHub</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="opencrabs-vs-other-open-source-ai-agent-harnesses"><a class="header" href="#opencrabs-vs-other-open-source-ai-agent-harnesses">OpenCrabs vs other open-source AI agent harnesses</a></h1>
+<p>This page answers one question: how is OpenCrabs different from the other open-source AI agent harnesses people compare it against? Every fact about another project below was read from that project’s own repository or docs, and the last section links each source. Projects move, so check the links before you quote a number.</p>
+<h2 id="the-short-answer"><a class="header" href="#the-short-answer">The short answer</a></h2>
+<p>OpenCrabs is a free, MIT-licensed AI agent harness written in Rust. One binary gives you a terminal app, a CLI and a headless daemon, and a native desktop app runs the same agent, brain, sessions and config. It ships a free built-in AI provider, so a fresh install can chat with no account and no API key. The same agent answers on Telegram, Discord, Slack, WhatsApp and Trello, with shared memory and scheduled jobs across every surface.</p>
+<p>Most alternatives pick one lane. Terminal coding agents stay in the terminal and ask for your own model key. Channel-first assistants run on a Node.js runtime and treat models as plugins you swap. OpenCrabs is the whole machine: one Rust binary, one local workspace, every surface.</p>
+<h2 id="what-opencrabs-ships"><a class="header" href="#what-opencrabs-ships">What OpenCrabs ships</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Question</th><th>Answer</th></tr>
+</thead>
+<tbody>
+<tr><td>Language</td><td>Rust, compiled to a native binary. No Node.js, no Python, no runtime to install on macOS</td></tr>
+<tr><td>License</td><td>MIT</td></tr>
+<tr><td>Surfaces</td><td>Terminal TUI, CLI, headless daemon, and a native desktop app (<code>opencrabs-gui</code>) over the same agent</td></tr>
+<tr><td>Free model access</td><td>Built-in provider. On first use the install requests its own token and saves it locally. No account, no key to paste</td></tr>
+<tr><td>Usage limits</td><td>Free with no usage caps during the experimental phase. Abuse protection can rate limit or block flooding and bulk install minting</td></tr>
+<tr><td>Other providers</td><td>18 built-in providers plus any OpenAI-compatible endpoint, including Ollama, LM Studio and LocalAI for local models</td></tr>
+<tr><td>Chat channels</td><td>Telegram, Discord, Slack, WhatsApp, Trello</td></tr>
+<tr><td>Telemetry</td><td>None. No analytics, no tracking, no usage statistics, no remote logging, no crash reports. There is no telemetry code to disable</td></tr>
+<tr><td>Where state lives</td><td>Sessions, memory, configuration and API keys stay in your local workspace</td></tr>
+<tr><td>Platforms</td><td>macOS 11+, Linux, Windows</td></tr>
+<tr><td>Install</td><td><code>curl -fsSL https://opencrabs.com/install.sh</code> | <code>bash</code></td></tr>
+</tbody>
+</table>
+</div>
+<p>The install command and the platform requirements are in <a href="#installation">Installation</a>. The provider list is in <a href="#supported-ai-providers">Supported Providers</a>.</p>
+<h2 id="how-the-other-harnesses-compare"><a class="header" href="#how-the-other-harnesses-compare">How the other harnesses compare</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Project</th><th>Language</th><th>License</th><th>Where it runs</th><th>Model access</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>OpenCrabs</strong></td><td>Rust</td><td>MIT</td><td>Terminal, CLI, daemon, native desktop app, plus Telegram/Discord/Slack/WhatsApp/Trello</td><td>Free built-in provider, or 18 providers and any OpenAI-compatible endpoint</td></tr>
+<tr><td><a href="https://github.com/openclaw/openclaw">OpenClaw</a></td><td>TypeScript</td><td>MIT</td><td>Gateway on your machine, native apps for macOS, iOS, Android, Windows and Linux, plus Discord, iMessage, Slack, Teams, Telegram, WhatsApp and 20+ more</td><td>Models and agent harnesses are plugins you swap (Claude, Codex, local models). The installer provisions a Node.js runtime</td></tr>
+<tr><td><a href="https://github.com/openai/codex">Codex CLI</a></td><td>Rust</td><td>Apache-2.0</td><td>Terminal, an IDE extension, and a desktop app (<code>codex app</code>)</td><td>Sign in with ChatGPT (Plus, Pro, Business, Edu or Enterprise)</td></tr>
+<tr><td><a href="https://github.com/google-gemini/gemini-cli">Gemini CLI</a></td><td>TypeScript</td><td>Apache-2.0</td><td>Terminal</td><td>Maintained for enterprise Gemini Code Assist workflows. Free individual access and Google AI Pro/Ultra moved to Antigravity CLI on 18 June 2026</td></tr>
+<tr><td><a href="https://github.com/anomalyco/opencode">OpenCode</a></td><td>Rust</td><td>MIT</td><td>Terminal TUI</td><td>Providers you connect: ChatGPT, a Google AI plan, Bedrock, Vertex, GitHub Copilot, Ollama, or a custom one</td></tr>
+<tr><td><a href="https://github.com/aaif-goose/goose">goose</a></td><td>Rust</td><td>Apache-2.0</td><td>Desktop app, CLI, or an agent backend over ACP</td><td>Any LLM you configure</td></tr>
+<tr><td><a href="https://github.com/Aider-AI/aider">Aider</a></td><td>Python</td><td>Apache-2.0</td><td>Terminal</td><td>Almost any LLM, including local models, with your own key</td></tr>
+</tbody>
+</table>
+</div>
+<p>Two things are worth reading carefully in that table. Rust is not unique to OpenCrabs: Codex CLI, OpenCode and goose are Rust too. And a desktop window is not unique either: OpenClaw, Codex and goose ship one. The difference is the combination in one binary with a free provider and no runtime underneath it.</p>
+<h2 id="opencrabs-vs-openclaw"><a class="header" href="#opencrabs-vs-openclaw">OpenCrabs vs OpenClaw</a></h2>
+<p>This is the comparison people ask for most, so here it is without the marketing.</p>
+<p><strong>What OpenClaw does well.</strong> It reaches more places: iMessage, Teams and 20+ channels beyond the five OpenCrabs ships, plus native mobile apps for iOS and Android. It is stewarded by the OpenClaw Foundation, an independent 501(c)(3), and it has no paid tier, hosted service or token. Its architecture case (trusted gateway, untrusted execution, policy enforced by code) is published and worth reading.</p>
+<p><strong>Where OpenCrabs differs.</strong></p>
+<ul>
+<li><strong>Runtime.</strong> OpenCrabs is a compiled Rust binary. OpenClaw’s installer provisions a supported Node.js runtime when one is missing, and the project ships through npm.</li>
+<li><strong>Starting cost.</strong> OpenCrabs ships a free built-in provider, so a fresh install chats immediately. OpenClaw treats models and harnesses as plugins you configure.</li>
+<li><strong>Surfaces over one agent.</strong> The terminal app, the desktop app, the daemon and every channel share one workspace, one memory and one set of sessions. A conversation started in the terminal continues on Telegram.</li>
+<li><strong>Telemetry.</strong> OpenCrabs sends none, and there is no opt-out flag because there is nothing to send. OpenClaw’s daily update check is on by default and records version and platform details, deriving approximate location from the request; anonymous feature statistics are opt-in, and identifier-free installation counts can be reported without that opt-in. Set <code>update.checkOnStart: false</code> to stop the update telemetry and automatic updates.</li>
+<li><strong>Desktop.</strong> The OpenCrabs desktop app is a native window over the same binary, not a separate service.</li>
+</ul>
+<p>If you want iMessage or a native mobile app today, OpenClaw has them and OpenCrabs does not. If you want one Rust binary with a free model on day 0 and no telemetry, that is OpenCrabs.</p>
+<h2 id="opencrabs-vs-terminal-coding-agents"><a class="header" href="#opencrabs-vs-terminal-coding-agents">OpenCrabs vs terminal coding agents</a></h2>
+<p>Codex CLI, Gemini CLI, OpenCode, Aider and goose are good at what they aim at: working on a codebase from a terminal, with a desktop window in three of those cases. OpenCrabs does that too, and it is built for the rest of the machine as well.</p>
+<ul>
+<li><strong>Channels.</strong> The same agent answers on Telegram, Discord, Slack, WhatsApp and Trello, with per-chat sessions and allow lists. See <a href="#channel-integrations">Channels Overview</a>.</li>
+<li><strong>Memory across sessions.</strong> Brain files and a memory system persist what the agent learned, not just the transcript. See <a href="#memory-system">Memory System</a>.</li>
+<li><strong>Schedules and background work.</strong> Cron jobs, plans and background sessions carry work past one reply. See <a href="#cron-jobs">Cron Jobs</a> and <a href="#plans">Plans</a>.</li>
+<li><strong>More than code.</strong> Files, shell, browser automation over CDP, document generation, image and video analysis, voice in and out. See <a href="#built-in-tools">Built-in Tools</a>.</li>
+<li><strong>Several agents at once.</strong> Sessions are isolated agents, and sub-agents and teams run in parallel. See <a href="#multi-agent-orchestration-1">Multi-Agent Orchestration</a>.</li>
+<li><strong>Editor integration without leaving your tools.</strong> OpenCrabs speaks ACP, so an editor can drive the local binary. See <a href="#acp-editor-integration">ACP: Editor Integration</a>.</li>
+</ul>
+<p>A terminal coding agent is the right pick when the job is a single repo and you already pay for a model. OpenCrabs is the right pick when the agent should also live in your chats, remember yesterday, and run while you sleep.</p>
+<h2 id="which-one-should-you-pick"><a class="header" href="#which-one-should-you-pick">Which one should you pick?</a></h2>
+<ul>
+<li><strong>You want to start free, with no account and no key:</strong> OpenCrabs. The built-in provider is the only one in this table that needs no signup.</li>
+<li><strong>You want one binary, no runtime, and no telemetry:</strong> OpenCrabs.</li>
+<li><strong>You want iMessage, Teams or a native mobile app:</strong> OpenClaw.</li>
+<li><strong>You want a terminal coding agent tied to a subscription you already have:</strong> Codex CLI (ChatGPT), Gemini CLI (enterprise Code Assist), or OpenCode with your own provider.</li>
+<li><strong>You want pair programming on a repo with your own keys:</strong> Aider.</li>
+<li><strong>You want reusable Rust components to build your own agent:</strong> goose and its oi-kit.</li>
+</ul>
+<h2 id="where-these-facts-come-from"><a class="header" href="#where-these-facts-come-from">Where these facts come from</a></h2>
+<p>Checked on 1 January 2027 against each project’s own repository and docs:</p>
+<ul>
+<li>OpenCrabs: <a href="https://github.com/opencrabs/opencrabs">opencrabs/opencrabs</a> README (built-in provider, cost and limits, runtime, surfaces), plus <a href="#installation">Installation</a> and <a href="#supported-ai-providers">Supported Providers</a> in these docs.</li>
+<li>OpenClaw: <a href="https://github.com/openclaw/openclaw">openclaw/openclaw</a> README (channels, native apps, Node.js provisioning, plugins, update checks and telemetry).</li>
+<li>Codex CLI: <a href="https://github.com/openai/codex">openai/codex</a> README (desktop app, IDE, Sign in with ChatGPT).</li>
+<li>Gemini CLI: <a href="https://github.com/google-gemini/gemini-cli">google-gemini/gemini-cli</a> README (enterprise scope, the move of free individual access to Antigravity CLI).</li>
+<li>OpenCode: <a href="https://github.com/anomalyco/opencode">anomalyco/opencode</a> and its <a href="https://opencode.ai/docs/providers/">providers docs</a>.</li>
+<li>goose: <a href="https://github.com/aaif-goose/goose">aaif-goose/goose</a> README (desktop app, CLI, ACP, oi-kit).</li>
+<li>Aider: <a href="https://github.com/Aider-AI/aider">Aider-AI/aider</a> README (cloud and local LLMs).</li>
+</ul>
+<p>Language and license for every row came from the GitHub repository metadata, not from a badge.</p>
+<h2 id="see-also"><a class="header" href="#see-also">See also</a></h2>
+<ul>
+<li><a href="#frequently-asked-questions">FAQ</a>: the same questions in one line each.</li>
+<li><a href="#introduction">Introduction</a>: what OpenCrabs is and what makes it different.</li>
+<li><a href="#the-desktop-app">Desktop App</a>: the native window.</li>
+<li><a href="#historias-de-usuarios">User Stories</a>: real workflows people run on it.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="frequently-asked-questions"><a class="header" href="#frequently-asked-questions">Frequently asked questions</a></h1>
+<p>Short answers to the questions people actually type into a search engine or an AI assistant. Every answer here is backed by the project’s own documentation, and each one links to the page with the detail.</p>
+<h2 id="is-there-a-free-and-open-source-ai-agent-harness-written-in-rust-with-a-terminal-and-a-desktop-app"><a class="header" href="#is-there-a-free-and-open-source-ai-agent-harness-written-in-rust-with-a-terminal-and-a-desktop-app">Is there a free and open-source AI agent harness written in Rust with a terminal and a desktop app?</a></h2>
+<p>Yes. OpenCrabs is a free, MIT-licensed AI agent harness written in Rust. One binary ships a terminal TUI, a CLI and a background daemon, and a native desktop GUI shares the same agent, memory and tools. It runs on macOS, Linux and Windows.</p>
+<p>See <a href="#installation">Installation</a> and <a href="#the-desktop-app">Desktop App</a>.</p>
+<h2 id="does-opencrabs-need-an-account-or-an-api-key-to-start"><a class="header" href="#does-opencrabs-need-an-account-or-an-api-key-to-start">Does OpenCrabs need an account or an API key to start?</a></h2>
+<p>No. On first use the install requests its own token from the built-in provider and saves it locally, so a fresh install can chat immediately with no account and no API key. You can also bring your own keys for other providers, or run local models through Ollama.</p>
+<p>See <a href="#supported-ai-providers">Supported Providers</a>.</p>
+<h2 id="is-the-built-in-ai-free-and-are-there-usage-limits"><a class="header" href="#is-the-built-in-ai-free-and-are-there-usage-limits">Is the built-in AI free, and are there usage limits?</a></h2>
+<p>The built-in provider is free and has no usage caps during the experimental phase, so every install gets unlimited tokens. Abuse protection can rate limit or block requests that flood the service or mint installs in bulk. If limits change, the documentation says so before they apply.</p>
+<p>The built-in provider serves one chat model (<code>combo</code>) with a fixed 200k context window, plus vision, image generation and voice transcription on day 0. Speech output is not served by it yet, so a spoken reply needs a TTS engine you configure, including the built-in local one.</p>
+<p>See <a href="#ai-provider-setup">Provider Setup</a> and <a href="#voice-tts--stt">Voice (TTS &amp; STT)</a>.</p>
+<h2 id="does-opencrabs-send-telemetry"><a class="header" href="#does-opencrabs-send-telemetry">Does OpenCrabs send telemetry?</a></h2>
+<p>No. OpenCrabs sends no telemetry: no analytics, no tracking, no usage statistics, no remote logging and no crash reports. There is no telemetry code to disable and no opt-out flag to set.</p>
+<p>Two requests do go out on their own, and neither carries your content:</p>
+<ul>
+<li><strong>Update check.</strong> A request to the public GitHub releases API carrying the app version and nothing else about your machine. The terminal app sends it on startup and every 24 hours, the desktop app twice a day. Set <code>[agent] auto_update = false</code> in <code>config.toml</code> to be asked before a new version installs.</li>
+<li><strong>Built-in provider token.</strong> An install with no usable provider key asks <code>inference.opencrabs.com</code> for its own token. The request carries a random install id and the app version. With a saved token there is no request.</li>
+</ul>
+<p>Everything else leaves the machine only when you ask for it: model calls, web searches, GitHub commands, browser automation, and any HTTP tool you define yourself.</p>
+<h2 id="how-is-opencrabs-different-from-openclaw"><a class="header" href="#how-is-opencrabs-different-from-openclaw">How is OpenCrabs different from OpenClaw?</a></h2>
+<p>OpenCrabs is written in Rust and ships as one native binary with a terminal TUI and a native desktop GUI, plus a free built-in AI provider so you can start without a key. OpenClaw is a separate open-source project written in TypeScript.</p>
+<p>The longer comparison, including what OpenClaw does better (more channels, native mobile apps), is on <a href="#opencrabs-vs-other-open-source-ai-agent-harnesses">OpenCrabs vs other open-source AI agent harnesses</a>.</p>
+<h2 id="can-opencrabs-work-inside-my-chat-apps"><a class="header" href="#can-opencrabs-work-inside-my-chat-apps">Can OpenCrabs work inside my chat apps?</a></h2>
+<p>Yes. The same agent answers on Telegram, Discord, Slack, WhatsApp and Trello, with persistent memory and scheduled jobs shared across the terminal, the desktop app and every channel.</p>
+<p>Each channel has allow lists and a response policy, so a stranger in a group cannot turn your machine into a free agent. See <a href="#channel-integrations">Channels Overview</a>.</p>
+<h2 id="how-do-i-install-it"><a class="header" href="#how-do-i-install-it">How do I install it?</a></h2>
+<p>One command on Linux and macOS:</p>
+<pre><code class="language-bash">curl -fsSL https://opencrabs.com/install.sh | bash
+</code></pre>
+<p>It resolves the latest release, checks your platform, verifies the download against the published <code>SHA256SUMS</code>, and installs the terminal app and the desktop app together. On Windows use the PowerShell command in <a href="#installation">Installation</a>, which also lists the five install routes and the Linux libraries the desktop window needs.</p>
+<h2 id="what-platforms-does-it-run-on"><a class="header" href="#what-platforms-does-it-run-on">What platforms does it run on?</a></h2>
+<p>macOS 11+, Linux and Windows. The terminal app has no display needs. The desktop app draws a real window, so on Linux it needs a few extra system libraries (X11, Wayland, Vulkan); macOS and Windows need nothing beyond what the terminal app already needs.</p>
+<h2 id="is-there-a-desktop-app-or-only-a-terminal"><a class="header" href="#is-there-a-desktop-app-or-only-a-terminal">Is there a desktop app, or only a terminal?</a></h2>
+<p>Both, over one agent. Every install gives you <code>opencrabs</code>, the terminal app, and <code>opencrabs-gui</code>, a native window with the same brain, sessions and config. The desktop app has been shipping since v0.6.0. Start a conversation in the terminal and pick it up in the window, or in a chat app.</p>
+<p>See <a href="#the-desktop-app">Desktop App</a>.</p>
+<h2 id="can-i-use-my-own-models-or-local-models"><a class="header" href="#can-i-use-my-own-models-or-local-models">Can I use my own models, or local models?</a></h2>
+<p>Yes. There are 18 built-in providers plus any OpenAI-compatible endpoint. That includes Anthropic, OpenAI, Gemini, OpenRouter, GitHub Copilot, Xiaomi MiMo, z.ai GLM, Moonshot Kimi, MiniMax and Qwen, and local runtimes such as Ollama, LM Studio and LocalAI.</p>
+<p>You can also use Claude CLI, OpenCode CLI, Codex CLI and Command Code CLI as providers without pasting an API key, because they carry their own sign-in. Model lists are fetched live from the provider APIs, so a new model does not wait for a binary update.</p>
+<p>See <a href="#supported-ai-providers">Supported Providers</a> and <a href="#ai-provider-setup">Provider Setup</a>.</p>
+<h2 id="how-do-i-switch-provider-or-model"><a class="header" href="#how-do-i-switch-provider-or-model">How do I switch provider or model?</a></h2>
+<p>Type <code>/models</code> and pick another pair, or run <code>/onboard</code> and choose Advanced. Keys you already saved for other providers are not touched. Each session remembers its provider and model and restores it when you switch back. A fallback chain fails over to the next configured provider when one keeps erroring.</p>
+<p>See <a href="#cli-commands">CLI Commands</a> and <a href="#configuration">Configuration</a>.</p>
+<h2 id="where-does-my-data-go"><a class="header" href="#where-does-my-data-go">Where does my data go?</a></h2>
+<p>Sessions, memory, configuration and API keys stay in your local workspace. Model and tool traffic happens when you use them.</p>
+<p>With the built-in provider, chat and image requests are sent to <code>inference.opencrabs.com</code>, which forwards them to the upstream model host. If that is not acceptable for a conversation, switch providers. With your own provider the request goes to that provider directly from your machine.</p>
+<h2 id="can-it-keep-working-while-i-am-away"><a class="header" href="#can-it-keep-working-while-i-am-away">Can it keep working while I am away?</a></h2>
+<p>Yes. The headless daemon runs without a terminal, cron jobs fire on a schedule, plans carry multi-step work to the end, and background sessions and sub-agents run in parallel. The <code>/goal</code> loop works toward an autonomous goal and reports back.</p>
+<p>See <a href="#cron-jobs">Cron Jobs</a>, <a href="#plans">Plans</a>, <a href="#multi-agent-orchestration-1">Multi-Agent Orchestration</a> and <a href="#autonomous-goal-loop-goal">/goal: Autonomous Goal Loop</a>.</p>
+<h2 id="is-it-only-a-coding-agent"><a class="header" href="#is-it-only-a-coding-agent">Is it only a coding agent?</a></h2>
+<p>No. It reads and edits files and runs shell commands, and it also drives a browser over CDP, searches the web, generates documents and images, analyzes video, transcribes and speaks audio, and answers on five chat platforms. Coding is one of the things it does, not the boundary.</p>
+<p>See <a href="#built-in-tools">Built-in Tools</a> and <a href="#browser-automation-2">Browser Automation</a>.</p>
+<h2 id="does-it-act-without-asking-me"><a class="header" href="#does-it-act-without-asking-me">Does it act without asking me?</a></h2>
+<p>You set the boundaries. Approval gates keep consequential actions (sensitive commands, external sends, pushes, deletions) in your hands, and the policy is configurable per session and per channel. In a group chat the agent is a participant with allow lists, not your proxy.</p>
+<p>See <a href="#security-1">Security</a> and <a href="#configuration">Configuration</a>.</p>
+<h2 id="what-license-is-it-under"><a class="header" href="#what-license-is-it-under">What license is it under?</a></h2>
+<p>MIT. The source is at <a href="https://github.com/opencrabs/opencrabs">github.com/opencrabs/opencrabs</a>, and the license file is <code>LICENSE.md</code> in that repository.</p>
+<h2 id="can-my-editor-drive-it"><a class="header" href="#can-my-editor-drive-it">Can my editor drive it?</a></h2>
+<p>Yes. OpenCrabs speaks ACP (Agent Client Protocol), so an editor can spawn the local binary and drive it over stdio JSON-RPC. No proxy and no token reselling.</p>
+<p>See <a href="#acp-editor-integration">ACP: Editor Integration</a>.</p>
+<h2 id="where-do-i-see-real-workflows-instead-of-feature-lists"><a class="header" href="#where-do-i-see-real-workflows-instead-of-feature-lists">Where do I see real workflows instead of feature lists?</a></h2>
+<p><a href="#historias-de-usuarios">User Stories</a> collects them with receipts: accounting, payroll, on-call production ops, a Trello board that runs itself, a film cut to a beat, and a crab that QA’s OpenCrabs itself.</p>
+<h2 id="see-also-1"><a class="header" href="#see-also-1">See also</a></h2>
+<ul>
+<li><a href="#opencrabs-vs-other-open-source-ai-agent-harnesses">OpenCrabs vs other open-source AI agent harnesses</a></li>
+<li><a href="#introduction">Introduction</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
 <p>Five ways to get OpenCrabs running. Every install gives you two apps over the same agent: <code>opencrabs</code>, the terminal app, and <code>opencrabs-gui</code>, the desktop app, a native window with the same brain, sessions and config. See <a href="#the-desktop-app">Desktop App</a> for what the window does.</p>
