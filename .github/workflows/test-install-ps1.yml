@@ -11,9 +11,12 @@ name: test install.ps1
 # Windows machine without Visual Studio then died on a missing DLL (#2260).
 #
 # So the install steps compare the installed directory against the archive's
-# own file list instead of trusting that the run succeeded. The job also runs
-# weekly, because what breaks it is a RELEASE changing the archive layout, and
-# a paths filter cannot see that.
+# own runtime file list (every .exe and .dll) instead of trusting that the run
+# succeeded. Release archives also carry README.txt for manual downloads
+# (opencrabs/opencrabs#3275); the scripted install copies the runtime surface
+# only, so documentation extras are reported, not demanded (#87). The job also
+# runs weekly, because what breaks it is a RELEASE changing the archive layout,
+# and a paths filter cannot see that.
 
 on:
   pull_request:
@@ -82,7 +85,7 @@ jobs:
       # The check for #2260. The runner has the redistributable installed, so a
       # missing DLL still starts here; comparing against the archive is what
       # makes the runner's own state irrelevant.
-      - name: the install has every file the archive ships
+      - name: the install has every runtime file the archive ships
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -100,10 +103,24 @@ jobs:
           "archive ships: $($shipped.Name -join ', ')"
           "install has:   $($installed.Name -join ', ')"
 
-          $diff = @(Compare-Object -ReferenceObject @($shipped.Name) -DifferenceObject @($installed.Name))
+          # The installer copies the runtime surface: every .exe and .dll the
+          # archive ships, minus the other client's exe when -Client picks one.
+          # Archives also carry README.txt for manual downloads
+          # (opencrabs/opencrabs#3275); demanding it here turned this job red for
+          # four weeks while every runtime file was present (#87). Compare what
+          # the installer is built to copy, which is exactly the #2260 failure
+          # class, and list the rest so a new kind of archive file is still
+          # visible in the log.
+          $runtime = @($shipped | Where-Object { $_.Extension -ieq '.exe' -or $_.Extension -ieq '.dll' })
+          $extras = @($shipped | Where-Object { $_.Extension -ine '.exe' -and $_.Extension -ine '.dll' })
+          if ($extras.Count -gt 0) {
+            "archive extras the installer does not copy: $($extras.Name -join ', ')"
+          }
+
+          $diff = @(Compare-Object -ReferenceObject @($runtime.Name) -DifferenceObject @($installed.Name))
           $missing = @($diff | Where-Object { $_.SideIndicator -eq '<=' } | ForEach-Object { $_.InputObject })
           if ($missing.Count -gt 0) {
-            throw "the install is missing files the archive ships: $($missing -join ', ')"
+            throw "the install is missing runtime files the archive ships: $($missing -join ', ')"
           }
 
           $dlls = @($installed | Where-Object { $_.Extension -ieq '.dll' })
