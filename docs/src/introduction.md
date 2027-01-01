@@ -332,6 +332,8 @@ Auto-update enabled by default. Disable with `[agent] auto_update = false` in `~
 
 ## Next Steps
 
+- [OpenCrabs vs other harnesses](comparison.md): how it compares to OpenClaw, Gemini CLI, Codex, Aider, Goose and OpenCode
+- [FAQ](faq.md): short answers to the questions people search for
 - [Installation](getting-started/installation.md): Install and configure
 - [Configuration](getting-started/configuration.md): All config options
 - [Providers](brain/providers-overview.md): Connect your LLM backends

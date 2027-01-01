@@ -2,6 +2,11 @@
 
 [Introduction](./introduction.md)
 
+# Compare
+
+- [OpenCrabs vs other harnesses](./comparison.md)
+- [FAQ](./faq.md)
+
 # Getting Started
 
 - [Installation](./getting-started/installation.md)
