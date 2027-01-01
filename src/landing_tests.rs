@@ -764,3 +764,232 @@ fn every_locale_has_exactly_the_keys_the_landing_uses() {
     }
     assert_eq!(used, expected, "locale keys and landing usage differ");
 }
+
+// ── Prerendered shell ───────────────────────────────────────────────────────
+//
+// The landing is a CSR wasm app: a crawler that never runs JavaScript used to
+// read a title and an empty body. scripts/prerender_landing.py writes a static
+// shell between the prerender markers, and main.rs removes it before it mounts
+// so a human still gets one page. These pin the shell to the copy the
+// components render, so the crawlable text cannot drift from the live text.
+
+const INDEX: &str = include_str!("../index.html");
+const PRERENDER_START: &str = "<!-- prerender:start -->";
+const PRERENDER_END: &str = "<!-- prerender:end -->";
+const SHELL_ID: &str = "prerender-shell";
+
+fn prerender_shell() -> &'static str {
+    between(INDEX, PRERENDER_START, PRERENDER_END)
+}
+
+/// The escaping the generator applies (Python `html.escape(quote=True)`), so a
+/// copy assertion compares the same bytes the shell carries.
+fn escape_html(value: &str) -> String {
+    value
+        .replace('&', "&amp;")
+        .replace('<', "&lt;")
+        .replace('>', "&gt;")
+        .replace('"', "&quot;")
+        .replace('\'', "&#x27;")
+}
+
+/// A marked block, markers included, the way the chrome crate writes it.
+fn marked_block(page: &str, start: &str, end: &str) -> String {
+    format!("{start}{}{end}", between(page, start, end))
+}
+
+/// The text a reader sees: no script bodies, no tags, no attributes.
+fn visible_text(markup: &str) -> String {
+    let mut without_scripts = String::new();
+    let mut rest = markup;
+    while let Some(at) = rest.find("<script") {
+        without_scripts.push_str(&rest[..at]);
+        let tail = &rest[at..];
+        match tail.find("</script>") {
+            Some(end) => rest = &tail[end + "</script>".len()..],
+            None => {
+                rest = "";
+                break;
+            }
+        }
+    }
+    without_scripts.push_str(rest);
+
+    let mut text = String::new();
+    let mut in_tag = false;
+    for c in without_scripts.chars() {
+        match c {
+            '<' => in_tag = true,
+            '>' => {
+                in_tag = false;
+                text.push(' ');
+            }
+            _ if !in_tag => text.push(c),
+            _ => {}
+        }
+    }
+    text
+}
+
+#[test]
+fn prerendered_shell_carries_the_copy_the_components_render() {
+    let source = landing_source();
+    let sections = source
+        .split_once("// ── Product-led landing")
+        .expect("the section components follow the product-led marker")
+        .1;
+    let english: serde_json::Value =
+        serde_json::from_str(include_str!("../locales/en.json")).expect("valid en locale");
+    let shell = prerender_shell();
+
+    let mut keys = BTreeSet::new();
+    for prefix in ["t!(i18n, ", "t_string!(i18n, "] {
+        let mut rest = sections;
+        while let Some(at) = rest.find(prefix) {
+            let tail = &rest[at + prefix.len()..];
+            let key: String = tail
+                .chars()
+                .take_while(|c| c.is_ascii_alphanumeric() || *c == '_')
+                .collect();
+            assert!(!key.is_empty(), "unreadable translation key near {tail}");
+            keys.insert(key);
+            rest = tail;
+        }
+    }
+    assert!(keys.len() > 50, "the section copy is more than a handful of keys");
+
+    for key in keys {
+        let value = english[key.as_str()]
+            .as_str()
+            .unwrap_or_else(|| panic!("en locale has no string for {key}"));
+        assert!(
+            shell.contains(&escape_html(value)),
+            "the prerendered shell is missing the English copy for {key}: {value:?}. \
+             Run: python3 scripts/prerender_landing.py"
+        );
+    }
+}
+
+#[test]
+fn prerendered_shell_is_removed_before_the_app_mounts() {
+    let main = between(landing_source(), "fn main() {", "\n}");
+    let remove = main
+        .find("remove_prerender_shell();")
+        .expect("main must drop the static shell");
+    let mount = main
+        .find("mount_to_body(App);")
+        .expect("main must mount the app");
+    assert!(
+        remove < mount,
+        "mount_to_body appends to the body, it does not clear it: the shell has \
+         to go first or every human reads the page twice"
+    );
+    assert!(
+        landing_source().contains(&format!("get_element_by_id(\"{SHELL_ID}\")")),
+        "the removal must target the id the generator writes"
+    );
+    assert!(
+        prerender_shell().contains(&format!("id=\"{SHELL_ID}\"")),
+        "the shell must carry the id main.rs removes"
+    );
+}
+
+#[test]
+fn prerendered_shell_reuses_the_generated_chrome() {
+    let download = include_str!("root-files/download/index.html");
+    let shell = prerender_shell();
+    for (start, end) in [
+        (chrome::NAV_START, chrome::NAV_END),
+        (chrome::FOOTER_START, chrome::FOOTER_END),
+    ] {
+        assert_eq!(
+            marked_block(shell, start, end),
+            marked_block(download, start, end),
+            "the shell must carry the generated chrome byte for byte, not a hand copy"
+        );
+    }
+}
+
+#[test]
+fn prerendered_shell_answers_the_faq_markup() {
+    let shell = prerender_shell();
+    let mut faqs = 0;
+    let mut rest = INDEX;
+    let open = "<script type=\"application/ld+json\">";
+    while let Some(at) = rest.find(open) {
+        let tail = &rest[at + open.len()..];
+        let (raw, after) = tail.split_once("</script>").expect("closed JSON-LD block");
+        rest = after;
+        let data: serde_json::Value = serde_json::from_str(raw).expect("valid JSON-LD");
+        if data["@type"] != "FAQPage" {
+            continue;
+        }
+        faqs += 1;
+        let questions = data["mainEntity"]
+            .as_array()
+            .expect("FAQPage carries mainEntity");
+        assert!(!questions.is_empty(), "an empty FAQPage answers nothing");
+        for question in questions {
+            for text in [
+                question["name"].as_str().expect("question name"),
+                question["acceptedAnswer"]["text"]
+                    .as_str()
+                    .expect("answer text"),
+            ] {
+                assert!(
+                    shell.contains(&escape_html(text)),
+                    "the structured data claims an answer the page never shows: {text:?}"
+                );
+            }
+        }
+    }
+    assert_eq!(faqs, 1, "the landing carries one FAQPage block");
+}
+
+#[test]
+fn prerendered_shell_is_a_readable_page() {
+    let shell = prerender_shell();
+    assert_eq!(shell.matches("<h1>").count(), 1, "one page, one h1");
+    for id in [
+        "workflow",
+        "features",
+        "integrations",
+        "testimonials",
+        "quickstart",
+        "faq",
+        "community",
+    ] {
+        assert!(
+            shell.contains(&format!("id=\"{id}\"")),
+            "the shell is missing the #{id} section the nav links to"
+        );
+    }
+    assert!(
+        shell.contains("curl -fsSL https://opencrabs.com/install.sh | bash"),
+        "the install command is the one thing a crawler must not miss"
+    );
+    let words = visible_text(shell).split_whitespace().count();
+    assert!(
+        words >= 400,
+        "the shell carries only {words} words: an empty body is the bug this fixes"
+    );
+}
+
+#[test]
+fn chrome_waits_for_the_shell_to_go_before_it_binds() {
+    let script = include_str!("../chrome/chrome.js");
+    assert!(
+        script.contains("!document.getElementById(\"prerender-shell\")"),
+        "chrome.js must not settle on the prerendered header: main.rs removes it, \
+         and the height observer would watch a detached node"
+    );
+    let settled = between(script, "function chromeSettled() {", "\n  }");
+    assert!(
+        settled.contains("data-chrome-section"),
+        "the settled check still has to wait for the wasm navigation to exist"
+    );
+    assert!(
+        script.contains("if (!chromeSettled()) {"),
+        "the observer is installed from the settled check, not from a bare query"
+    );
+}

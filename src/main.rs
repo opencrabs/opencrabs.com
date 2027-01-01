@@ -71,7 +71,24 @@ async fn fetch_caller_count() -> Option<u64> {
     Some(snap.totals.unique_ips)
 }
 
+/// Drops the prerendered shell before the app mounts.
+///
+/// index.html carries a static copy of the page between the prerender markers
+/// (scripts/prerender_landing.py writes it) so a crawler that never runs
+/// JavaScript can read what the product is. `mount_to_body` appends to the
+/// body, it does not clear it, so leaving the shell in place would paint the
+/// whole page twice for every human.
+fn remove_prerender_shell() {
+    let shell = window()
+        .and_then(|win| win.document())
+        .and_then(|doc| doc.get_element_by_id("prerender-shell"));
+    if let Some(shell) = shell {
+        shell.remove();
+    }
+}
+
 fn main() {
+    remove_prerender_shell();
     mount_to_body(App);
 }
 

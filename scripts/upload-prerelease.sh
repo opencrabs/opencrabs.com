@@ -271,8 +271,8 @@ cat > "$STAGE/index.html" <<HTML
 <meta name="robots" content="noindex">
 <title>OpenCrabs Pre-release Builds</title>
 <link rel="icon" href="/public/favicon.ico?v=3" sizes="48x48" />
-<link rel="stylesheet" href="/chrome.css?v=cbc60bf91d" />
-<script src="/chrome.js?v=cbc60bf91d" defer></script>
+<link rel="stylesheet" href="/chrome.css?v=3d06f52315" />
+<script src="/chrome.js?v=3d06f52315" defer></script>
 <style>
   /* Base layer copied from the site's real pages (download page): the fixed
      nav needs 112px of body padding, and .container must be a centred

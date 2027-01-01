@@ -188,10 +188,16 @@
   });
 
   // The shared script can finish before the wasm landing mounts its chrome.
-  // Observe only until that first navigation exists, then disconnect.
-  if (!document.querySelector("[data-chrome-section]")) {
+  // The landing also ships a prerendered shell so crawlers can read it, and
+  // main.rs removes that shell just before it mounts: binding to the shell's
+  // header would leave the height observer watching a detached node. Wait
+  // until the navigation exists and the shell is gone, then disconnect.
+  function chromeSettled() {
+    return document.querySelector("[data-chrome-section]") && !document.getElementById("prerender-shell");
+  }
+  if (!chromeSettled()) {
     var navObserver = new MutationObserver(function () {
-      if (!document.querySelector("[data-chrome-section]")) return;
+      if (!chromeSettled()) return;
       navObserver.disconnect();
       scheduleNavigation();
       updateNavHeight();

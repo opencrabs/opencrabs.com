@@ -3,18 +3,20 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OpenCrabs: Your AI Agent, Already at Work</title>
-    <meta name="description" content="Free, open-source AI agent for your terminal, desktop and chat apps. Start without an account or API key. Real tools, persistent memory and control over every boundary." />
-    <meta name="keywords" content="free AI agent, open source AI agent, self-hosted AI agent, AI agent Telegram, AI agent Discord, AI agent Slack, AI agent WhatsApp, AI coding agent, no API key, AI agent without setup, OpenClaw alternative, terminal AI, CLI AI, terminal coding agent, autonomous coding agent, Rust AI agent" />
+    <title>OpenCrabs: Free Open-Source Rust AI Agent, Terminal + Desktop</title>
+    <meta name="description" content="Free, open-source (MIT) AI agent harness in Rust. Terminal TUI, native desktop GUI and chat apps, with built-in free AI. No account, no API key." />
+    <meta name="keywords" content="free AI agent, open source AI agent, AI harness, open source AI harness, Rust AI harness, free AI tokens, keyless AI, no API key, self-hosted AI agent, AI agent Telegram, AI agent Discord, AI agent Slack, AI agent WhatsApp, AI coding agent, AI agent without setup, OpenClaw alternative, terminal AI, CLI AI, TUI AI agent, desktop AI agent, GUI AI agent, terminal coding agent, autonomous coding agent, Rust AI agent, MIT license" />
     <meta name="author" content="OpenCrabs" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://opencrabs.com/" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
+    <link rel="alternate" type="text/plain" href="/llms-full.txt" title="LLM-readable full text" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://opencrabs.com/" />
-    <meta property="og:title" content="OpenCrabs: Your AI Agent, Already at Work" />
-    <meta property="og:description" content="Your AI agent, already at work. OpenCrabs brings real tools, persistent memory and your chat apps into one open-source workspace." />
+    <meta property="og:title" content="OpenCrabs: Free Open-Source Rust AI Agent, Terminal + Desktop" />
+    <meta property="og:description" content="Free, open-source (MIT) AI agent harness in Rust. Terminal TUI, native desktop GUI and chat apps, with built-in free AI. No account, no API key." />
     <meta property="og:image" content="https://opencrabs.com/public/og/home-v0.7.0.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -25,8 +27,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="OpenCrabs: Your AI Agent, Already at Work" />
-    <meta name="twitter:description" content="Your AI agent, already at work. OpenCrabs brings real tools, persistent memory and your chat apps into one open-source workspace." />
+    <meta name="twitter:title" content="OpenCrabs: Free Open-Source Rust AI Agent, Terminal + Desktop" />
+    <meta name="twitter:description" content="Free, open-source (MIT) AI agent harness in Rust. Terminal TUI, native desktop GUI and chat apps, with built-in free AI. No account, no API key." />
     <meta name="twitter:image" content="https://opencrabs.com/public/og/home-v0.7.0.jpg" />
     <meta name="twitter:image:alt" content="OpenCrabs: your AI agent, already at work" />
 
@@ -50,11 +52,11 @@
     "@type": "SoftwareApplication",
     "name": "OpenCrabs",
     "url": "https://opencrabs.com",
-    "description": "Free, open-source AI agent for your terminal, desktop and chat apps. Start without an account or API key. Real tools, persistent memory and control over every boundary.",
+    "description": "Free, open-source (MIT) AI agent harness in Rust. Terminal TUI, native desktop GUI and chat apps, with built-in free AI. No account, no API key.",
     "applicationCategory": "DeveloperApplication",
     "applicationSubCategory": "AI Agent",
     "operatingSystem": "macOS, Linux, Windows",
-    "softwareVersion": "0.6.2",
+    "softwareVersion": "0.7.0",
     "offers": {
         "@type": "Offer",
         "price": "0",
@@ -70,7 +72,9 @@
         "Scheduled jobs and autonomous goal loops",
         "Self-healing recovery and recursive self-improvement",
         "Runs on macOS, Linux, and Windows as a single binary",
-        "Open source and self-hosted"
+        "Open source and self-hosted",
+        "Written in Rust, MIT licensed",
+        "Zero telemetry: no analytics, tracking, usage stats or remote logging"
     ],
     "sameAs": [
         "https://github.com/opencrabs/opencrabs",
@@ -82,7 +86,66 @@
         "name": "OpenCrabs",
         "url": "https://github.com/opencrabs/opencrabs"
     },
-    "license": "https://github.com/opencrabs/opencrabs/blob/main/LICENSE"
+    "license": "https://github.com/opencrabs/opencrabs/blob/main/LICENSE.md"
+}
+    </script>
+
+    <!-- FAQ: the questions people actually ask AI answer engines. The answers
+         mirror the visible FAQ section on the page and the README claims. -->
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+        {
+            "@type": "Question",
+            "name": "Is there a free and open-source AI agent harness written in Rust with a terminal and a desktop app?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. OpenCrabs is a free, MIT-licensed AI agent harness written in Rust. One binary ships a terminal TUI, a CLI and a background daemon, and a native desktop GUI shares the same agent, memory and tools. It runs on macOS, Linux and Windows."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does OpenCrabs need an account or an API key to start?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. On first use the install requests its own token from the built-in provider and saves it locally, so a fresh install can chat immediately with no account and no API key. You can also bring your own keys for other providers, or run local models through Ollama."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Is the built-in AI free, and are there usage limits?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The built-in provider is free and has no usage caps during the experimental phase, so every install gets unlimited tokens. Abuse protection can rate limit or block requests that flood the service or mint installs in bulk. If limits change, the documentation says so before they apply."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Does OpenCrabs send telemetry?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. OpenCrabs sends no telemetry: no analytics, no tracking, no usage statistics, no remote logging and no crash reports. There is no telemetry code to disable and no opt-out flag to set."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "How is OpenCrabs different from OpenClaw?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "OpenCrabs is written in Rust and ships as one native binary with a terminal TUI and a native desktop GUI, plus a free built-in AI provider so you can start without a key. OpenClaw is a separate open-source project written in TypeScript."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Can OpenCrabs work inside my chat apps?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The same agent answers on Telegram, Discord, Slack, WhatsApp and Trello, with persistent memory and scheduled jobs shared across the terminal, the desktop app and every channel."
+            }
+        }
+    ]
 }
     </script>
 
@@ -95,8 +158,8 @@
          script is copied verbatim because the static pages load the same URL. -->
     <link data-trunk rel="copy-file" href="chrome/chrome.css" />
     <link data-trunk rel="copy-file" href="chrome/chrome.js" />
-    <link rel="stylesheet" href="/chrome.css?v=cbc60bf91d" />
-    <script src="/chrome.js?v=cbc60bf91d" defer></script>
+    <link rel="stylesheet" href="/chrome.css?v=3d06f52315" />
+    <script src="/chrome.js?v=3d06f52315" defer></script>
     <link data-trunk rel="css" href="style.css" />
     <link data-trunk rel="css" href="sections.css" />
     <link data-trunk rel="copy-dir" href="src/public" />
@@ -124,5 +187,133 @@
     </script>
 </head>
 <body>
+<!-- prerender:start -->
+<div id="prerender-shell">
+<!-- chrome:nav -->
+<nav class="site-nav">
+    <div class="container nav-shell">
+        <a href="/" class="nav-brand" aria-label="OpenCrabs home">
+            <span class="nav-brand-mark"><img class="crab-icon" src="/public/opencrabs-logo.png" alt="" /></span>
+            <span class="nav-wordmark">OpenCrabs</span>
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li class="nav-row">
+                <a href="/#features" data-chrome-section="features">
+                    <span class="nav-link-index" aria-hidden="true">01</span>
+                    <span>Features</span>
+                </a>
+            </li>
+            <li class="nav-row">
+                <a href="/#integrations" data-chrome-section="integrations">
+                    <span class="nav-link-index" aria-hidden="true">02</span>
+                    <span>Integrations</span>
+                </a>
+            </li>
+            <li class="nav-row">
+                <a href="https://docs.opencrabs.com" target="_blank" rel="noopener">
+                    <span class="nav-link-index" aria-hidden="true">03</span>
+                    <span>Docs</span>
+                    <span class="nav-external" aria-hidden="true">↗</span>
+                </a>
+            </li>
+            <li class="nav-panel-only nav-panel-utility">
+                <a href="https://github.com/opencrabs/opencrabs" class="btn-github" target="_blank" rel="noopener" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+                    <span class="nav-panel-label">GitHub</span>
+                    <span class="github-stars" data-chrome-stars></span>
+                </a>
+            </li>
+            <li class="nav-panel-only nav-panel-utility">
+                <a href="/stats/" class="nav-callers" data-chrome-callers hidden aria-label="callers">
+                    <span class="nav-panel-label">callers</span>
+                    <span class="chrome-num" data-chrome-callers-num></span>
+                </a>
+            </li>
+            <li class="nav-panel-only nav-panel-install">
+                <a href="/download/" class="nav-panel-download" data-chrome-download>
+                    <span>Download</span><span aria-hidden="true">→</span>
+                </a>
+            </li>
+        </ul>
+        <div class="nav-actions">
+            <a href="https://github.com/opencrabs/opencrabs" class="btn-github nav-desktop" target="_blank" rel="noopener" aria-label="GitHub">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+                <span class="github-stars" data-chrome-stars></span>
+            </a>
+            <a href="/stats/" class="nav-callers nav-desktop" data-chrome-callers hidden aria-label="callers">
+                <span class="chrome-num" data-chrome-callers-num></span>
+            </a>
+            <div class="nav-language"><span aria-hidden="true">◎</span><select class="lang-switcher lang-switcher-compact" aria-label="Language"><option value="en" title="English" selected>EN</option><option value="pt-PT" title="Português">PT</option><option value="es" title="Español">ES</option><option value="fr" title="Français">FR</option><option value="ru" title="Русский">RU</option><option value="id" title="Indonesia">ID</option></select></div>
+            <a href="/download/" class="nav-download nav-desktop" data-chrome-download>
+                <span>Download</span><span aria-hidden="true">→</span>
+            </a>
+            <button class="nav-toggle" aria-label="Menu" aria-expanded="false">
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </div>
+</nav>
+<!-- /chrome:nav -->
+<section class="hero hero-product"><div class="container hero-layout"><div class="hero-copy"><p class="hero-kicker"><img src="public/opencrabs-logo.png" alt="" /><span>OPEN SOURCE · BUILT IN RUST · YOUR MACHINE</span></p><h1><span>Your AI agent.</span><span class="hero-title-accent">Already at work.</span></h1><p class="hero-description">Free AI. No setup. Try it in 3 seconds. Stay because it knows you 🦀. Works while you sleep.</p><div class="hero-cta"><a href="/download/" class="btn-primary">Get OpenCrabs</a><a href="#workflow" class="btn-secondary">See how it works</a></div><div class="install-command"><code><span class="install-prompt" aria-hidden="true">$</span>curl -fsSL https://opencrabs.com/install.sh <span class="install-tail">| bash</span></code><button type="button" class="install-copy" data-copy="curl -fsSL https://opencrabs.com/install.sh | bash" aria-label="Copy the install command">Copy</button></div><p class="hero-note">No account or API key to start · MIT license · macOS / Linux / Windows</p></div><figure class="hero-product-shot"><div class="product-window"><div class="product-window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="product-window-title">OpenCrabs / agent session</span><span class="product-local">LOCAL</span></div><img src="public/opencrabs-agent-at-work.png" alt="OpenCrabs terminal app planning a release from the repository commit history" width="1600" height="801" /></div><figcaption><span>REAL PRODUCT. REAL WORK.</span><p>Planning a release from real commits in the actual terminal app.</p></figcaption></figure></div></section><section id="workflow" class="workflow"><div class="container"><header class="section-heading"><p class="section-kicker">THE WORKING LOOP</p><h2>You bring the goal. It brings the follow-through.</h2><p>One agent from first instruction to finished work, with you in control of the boundaries.</p></header><div class="workflow-steps"><article class="workflow-step"><span class="step-number">01</span><h3>Ask</h3><p>Start in the terminal, on the desktop or from a chat you already use.</p></article><article class="workflow-step"><span class="step-number">02</span><h3>Work</h3><p>Read files, run commands, search the web and use the tools the task needs.</p></article><article class="workflow-step"><span class="step-number">03</span><h3>Approve</h3><p>Configurable gates keep sensitive commands and external actions in your hands.</p></article><article class="workflow-step"><span class="step-number">04</span><h3>Keep going</h3><p>Memory, schedules and background sessions carry the work beyond one reply.</p></article></div></div></section><section id="features" class="capabilities"><div class="container"><header class="section-heading section-heading-wide"><p class="section-kicker">WHAT IT DOES</p><h2>Less chatting. More shipped.</h2><p>A working system for real tasks, not another collection of AI promises.</p></header><article class="capability-story"><div class="capability-copy"><span class="capability-number">01</span><h3>One agent. Every place you work.</h3><p>Start in the terminal or desktop app, then pick up the conversation in Telegram, Discord, Slack, WhatsApp or Trello. Pair a crab on another machine and work it like a local one, sessions and settings included. One agent, one local workspace, no separate service to babysit.</p></div><div class="surface-map" aria-label="Terminal, desktop and chat, powered by one agent"><span>TERMINAL</span><span>DESKTOP</span><span>CHAT</span><small>ONE AGENT · ONE LOCAL WORKSPACE</small></div></article><article class="capability-story capability-reverse"><figure class="capability-screenshot"><img src="public/opencrabs-sessions.png" alt="OpenCrabs terminal showing saved sessions, model choices and context usage" width="1400" height="684" loading="lazy" /><figcaption>Saved sessions, model choices and context in the real terminal UI.</figcaption></figure><div class="capability-copy"><span class="capability-number">02</span><h3>Built to finish the task.</h3><p>Files, shell, browser, memory, schedules and parallel agents work together. It can prepare the work, show its progress and pick up where the last session stopped.</p></div></article><article class="capability-story capability-control"><div class="capability-copy"><span class="capability-number">03</span><h3>Power without giving away the keys.</h3><p>Sessions, memory, configuration and API keys stay in your local workspace. Model and tool traffic happens when you use them. Approval gates keep consequential actions in your hands.</p></div><div class="control-list"><div><span>LOCAL WORKSPACE</span><strong>Sessions, memory and keys</strong></div><div><span>PROVIDER CHOICE</span><strong>Built-in, cloud or local</strong></div><div><span>APPROVAL GATES</span><strong>You set the boundaries</strong></div></div></article></div></section><section id="integrations" class="integrations"><div class="container integrations-layout"><header class="section-heading"><p class="section-kicker">COMPATIBILITY</p><h2>Your stack is already invited.</h2><p>Bring the chat apps, models and tools you already use. Keep everything in one working loop.</p><a href="https://docs.opencrabs.com/channels/overview.html" target="_blank" rel="noopener" class="text-link">View all integrations →<span aria-hidden="true"> ↗</span></a></header><div class="integration-index"><div class="integration-group"><h3>Channels</h3><p>Telegram · Discord · Slack · WhatsApp · Trello</p></div><div class="integration-group"><h3>Models and providers</h3><p>Anthropic · OpenAI · Gemini · OpenRouter · GitHub Copilot · Xiaomi MiMo · z.ai GLM · Ollama · LM Studio · MiniMax · Claude CLI · OpenCode CLI · Codex CLI</p></div><div class="integration-group"><h3>Tools and services</h3><p>GitHub CLI · Gmail · Calendar · Twitter/X · Instagram · LinkedIn · Brave Search · Local STT/TTS · Docker · Browser (CDP)</p></div></div></div></section><section id="testimonials" class="testimonials proof"><div class="container"><header class="section-heading proof-heading"><div><p class="section-kicker">FIELD NOTES</p><h2>What People Say</h2></div><a href="https://docs.opencrabs.com/user-stories.html" target="_blank" rel="noopener" class="text-link">See the user stories, real workflows, real receipts<span aria-hidden="true"> ↗</span></a></header><div class="testimonials-grid"><blockquote class="testimonial-card"><p>“I&#x27;ve been an openclaw user since launch (still am), but opencrabs definitely feels polished, lightweight, and stable. It treats Telegram as a first-class channel: TG support means I am using my agent on every device I have.”</p><footer><a class="testimonial-author" href="https://x.com/arfonzo/status/2094934506796916828" target="_blank" rel="noopener">@arfonzo</a></footer></blockquote><blockquote class="testimonial-card"><p>“I tested OpenCrabs with OpenRouter and a random Nvidia free model, and right off the bat I like it more than the alternatives. Setup was a lot easier.”</p><footer><a class="testimonial-author" href="https://x.com/mariodian/status/2031545206559170847" target="_blank" rel="noopener">@mariodian</a></footer></blockquote><blockquote class="testimonial-card"><p>“Outperforms Hermes because it&#x27;s in Rust and very tight use case wise. Reminds me of what I hoped OpenClaw would be.”</p><footer><a class="testimonial-author" href="https://x.com/5fakb48/status/2069564004104561125" target="_blank" rel="noopener">@5fakb48</a></footer></blockquote></div></div></section><section id="quickstart" class="quickstart"><div class="container quickstart-layout"><div class="quickstart-copy"><p class="section-kicker">GET STARTED</p><h2>Your first session is one command away.</h2><p>The installer sets up the terminal and desktop apps together. Choose a different install route whenever you need one.</p></div><div class="quickstart-action"><div class="install-command"><code><span class="install-prompt" aria-hidden="true">$</span>curl -fsSL https://opencrabs.com/install.sh <span class="install-tail">| bash</span></code><button type="button" class="install-copy" data-copy="curl -fsSL https://opencrabs.com/install.sh | bash" aria-label="Copy the install command">Copy</button></div><p class="quickstart-platform">macOS / Linux / Windows</p><div class="quickstart-links"><a href="/download/" class="btn-primary">Get OpenCrabs</a><a href="https://docs.opencrabs.com/getting-started/installation.html" target="_blank" rel="noopener" class="text-link">All installation options<span aria-hidden="true"> ↗</span></a></div></div></div></section><section id="faq" class="faq"><div class="container"><header class="section-heading"><p class="section-kicker">FAQ</p><h2>Free, open source, Rust: the questions people ask</h2></header><div class="faq-list"><article class="faq-item"><h3>Is there a free and open-source AI agent harness written in Rust with a terminal and a desktop app?</h3><p>Yes. OpenCrabs is a free, MIT-licensed AI agent harness written in Rust. One binary ships a terminal TUI, a CLI and a background daemon, and a native desktop GUI shares the same agent, memory and tools. It runs on macOS, Linux and Windows.</p></article><article class="faq-item"><h3>Does OpenCrabs need an account or an API key to start?</h3><p>No. On first use the install requests its own token from the built-in provider and saves it locally, so a fresh install can chat immediately with no account and no API key. You can also bring your own keys for other providers, or run local models through Ollama.</p></article><article class="faq-item"><h3>Is the built-in AI free, and are there usage limits?</h3><p>The built-in provider is free and has no usage caps during the experimental phase, so every install gets unlimited tokens. Abuse protection can rate limit or block requests that flood the service or mint installs in bulk. If limits change, the documentation says so before they apply.</p></article><article class="faq-item"><h3>Does OpenCrabs send telemetry?</h3><p>No. OpenCrabs sends no telemetry: no analytics, no tracking, no usage statistics, no remote logging and no crash reports. There is no telemetry code to disable and no opt-out flag to set.</p></article><article class="faq-item"><h3>How is OpenCrabs different from OpenClaw?</h3><p>OpenCrabs is written in Rust and ships as one native binary with a terminal TUI and a native desktop GUI, plus a free built-in AI provider so you can start without a key. OpenClaw is a separate open-source project written in TypeScript.</p></article><article class="faq-item"><h3>Can OpenCrabs work inside my chat apps?</h3><p>Yes. The same agent answers on Telegram, Discord, Slack, WhatsApp and Trello, with persistent memory and scheduled jobs shared across the terminal, the desktop app and every channel.</p></article></div></div></section><section id="community" class="closing"><div class="container closing-layout"><div class="closing-copy"><p class="section-kicker">Join the Colony</p><h2>Give your next goal to an agent that shows up.</h2><p>Free to start. Open source. Ready in your terminal, on your desktop and in the chat apps you already use.</p></div><div class="closing-actions"><a href="/download/" class="btn-primary">Get OpenCrabs</a><nav class="closing-links" aria-label="Join the Colony"><a href="https://github.com/opencrabs/opencrabs" target="_blank" rel="noopener">GitHub</a><a href="https://docs.opencrabs.com" target="_blank" rel="noopener">Docs</a><a href="https://t.me/opencrabs" target="_blank" rel="noopener">Telegram</a><a href="https://discord.gg/dJwCRawb6h" target="_blank" rel="noopener">Discord</a></nav></div></div></section>
+<!-- chrome:footer -->
+<footer>
+    <div class="container">
+        <div class="footer-main">
+            <div class="footer-identity">
+                <a href="/" class="footer-brand" aria-label="OpenCrabs home">
+                    <span class="footer-brand-mark"><img class="crab-icon" src="/public/opencrabs-logo.png" alt="" /></span>
+                    <span class="footer-wordmark">OpenCrabs</span>
+                </a>
+                <p class="footer-pitch">A free, open-source AI agent for your terminal, desktop and chat apps.</p>
+                <div class="footer-ctas">
+                    <a href="https://github.com/opencrabs/opencrabs" class="footer-star-cta" target="_blank" rel="noopener" data-chrome-star-cta data-filled="0" data-chrome-star-count="★ {n} stars on GitHub, give us one more!">★ Star us on GitHub!</a>
+                    <a href="/stats/" class="footer-callers" data-chrome-callers hidden><span class="chrome-num" data-chrome-callers-num></span> <span class="chrome-word">callers</span></a>
+                </div>
+            </div>
+            <nav class="footer-columns" aria-label="Footer">
+                <div class="footer-column">
+                    <h3 class="footer-column-title">Product</h3>
+                    <a href="/download/">Download</a>
+                    <a href="https://docs.opencrabs.com/user-stories.html" target="_blank" rel="noopener">User Stories</a>
+                    <a href="/stats/">Stats</a>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-column-title">Resources</h3>
+                    <a href="https://docs.opencrabs.com" target="_blank" rel="noopener">Docs</a>
+                    <a href="https://github.com/opencrabs/opencrabs">GitHub</a>
+                    <a href="https://github.com/opencrabs/opencrabs/blob/main/CHANGELOG.md">Changelog</a>
+                    <a href="https://github.com/opencrabs/opencrabs/blob/main/LICENSE">MIT License</a>
+                </div>
+                <div class="footer-column">
+                    <h3 class="footer-column-title">Community</h3>
+                    <a href="https://t.me/opencrabs" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>Telegram</a>
+                    <a href="https://discord.gg/dJwCRawb6h" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Discord</a>
+                    <a href="https://github.com/sponsors/adolfousier" target="_blank" rel="noopener noreferrer">Sponsor</a>
+                    <a href="https://buymeacoffee.com/opencrabs" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+                </div>
+            </nav>
+        </div>
+        <div class="footer-base">
+            <p class="footer-tagline">
+                Built with 🦀 by <a href="https://github.com/adolfousier">Adolfo Usier</a> & the OpenCrabs community.
+            </p>
+            <p class="footer-license"><a href="https://github.com/opencrabs/opencrabs" target="_blank" rel="noopener">github.com/opencrabs/opencrabs</a></p>
+        </div>
+    </div>
+</footer>
+<!-- /chrome:footer -->
+<script>(function () {
+  var shell = document.getElementById("prerender-shell");
+  if (!shell) return;
+  shell.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-copy]");
+    if (!button) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(button.getAttribute("data-copy"));
+    button.textContent = "Copied";
+  });
+})();</script>
+</div>
+<!-- prerender:end -->
 </body>
 </html>

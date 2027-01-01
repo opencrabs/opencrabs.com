@@ -107,6 +107,7 @@ fi
 if [ "$DRY_RUN" = 1 ]; then
     echo "+ python3 scripts/og_landing.py --check"
     echo "+ python3 docs/scripts/og_previews.py --check"
+    echo "+ python3 scripts/prerender_landing.py --check"
 else
     python3 scripts/og_landing.py --check || {
         echo "deploy: the landing previews are stale, run: python3 scripts/og_landing.py" >&2
@@ -114,6 +115,13 @@ else
     }
     python3 docs/scripts/og_previews.py --check || {
         echo "deploy: the docs previews are stale, run: bash docs/build-all.sh" >&2
+        exit 1
+    }
+    # The landing is a wasm app, so a crawler that never runs JavaScript reads
+    # only what index.html carries in its body. This refuses to ship an empty
+    # or stale shell: the copy the components render has to be in the HTML.
+    python3 scripts/prerender_landing.py --check || {
+        echo "deploy: the landing body is empty or stale, run: python3 scripts/prerender_landing.py" >&2
         exit 1
     }
 fi

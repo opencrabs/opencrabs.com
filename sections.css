@@ -193,6 +193,22 @@
     text-underline-offset: 5px;
 }
 
+/* FAQ. The prerendered shell renders this section from the FAQPage JSON-LD in
+   index.html, so the answers a crawler reads and the answers the structured
+   data claims are the same text by construction. */
+
+.faq { background: var(--bg-primary); border-top: 1px solid var(--border); }
+.faq-list { display: grid; gap: 0 56px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.faq-item { border-top: 1px solid var(--border); padding: 26px 0 28px; }
+.faq-item h3 {
+    color: var(--text-primary);
+    font-size: 1.02rem;
+    font-weight: 650;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+.faq-item p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75; }
+
 /* Hover and responsive behavior */
 
 @media (hover: hover) {
@@ -234,6 +250,7 @@
     .integrations .section-heading { margin-bottom: 0; }
     .proof-heading { align-items: flex-start; flex-direction: column; }
     .testimonials-grid { grid-template-columns: 1fr; }
+    .faq-list { grid-template-columns: 1fr; }
     .testimonial-card { max-width: 680px; }
     .quickstart-layout { grid-template-columns: 1fr; }
     .quickstart-copy { max-width: 650px; }
