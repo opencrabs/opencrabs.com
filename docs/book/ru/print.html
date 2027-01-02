@@ -70,10 +70,10 @@
             const path_to_root = "";
             const default_light_theme = "ayu";
             const default_dark_theme = "ayu";
-            window.path_to_searchindex_js = "searchindex-cae4f895.js";
+            window.path_to_searchindex_js = "searchindex-a3a76a82.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-b7992d97.js"></script>
+        <script src="toc-53cb4305.js"></script>
     <meta name="robots" content="noindex, follow" />
 </head>
     <body>
@@ -8434,6 +8434,27 @@ node dist/cli.js linkedin comment &lt;post-url&gt; "text" # Comment on post
 </a>
 </div>
 
+<div class="story-card" data-group="devops-infra" id="story-the-dock-said-live">
+<a class="story-link" href="#the-dock-said-live-youtube-had-two-frames">
+<div class="story-meta">
+<p>Live stream · DevOps</p>
+</div>
+
+<div class="story-title">
+<p>The dock said LIVE. YouTube had two frames.</p>
+</div>
+
+<div class="story-excerpt">
+<p>Four platforms, one broadcast, and three of them showed a spinner while OBS insisted every target was live and had been for minutes. The crab found the cause in the encoder logs: five hardware encoders at 1080p60 on a chip with two encode engines, and a YouTube relay that had pushed two frames in seventy-five seconds. The fix was subtraction, one encode into a local hub and stream-copy out to all four. Then it wired the chat into OBS, caught itself posting as the wrong Google account, and built the stats dashboard while the stream was still running.</p>
+</div>
+
+<div class="story-author">
+<p>Adolfo Usier · создатель</p>
+</div>
+
+</a>
+</div>
+
 </div>
 
 <div class="stories-share">
@@ -9128,6 +9149,46 @@ node dist/cli.js linkedin comment &lt;post-url&gt; "text" # Comment on post
 <p>Скопировано</p>
 </div>
 
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="the-dock-said-live-youtube-had-two-frames"><a class="header" href="#the-dock-said-live-youtube-had-two-frames">The dock said LIVE. YouTube had two frames.</a></h1>
+<div class="story-meta">
+<p><em>X · Incident</em> <strong>DevOps · Infra</strong></p>
+</div>
+
+<p>Four platforms, one broadcast, and three of them showed a spinner while OBS insisted every target was live and had been for minutes. The crab found the cause in the encoder logs: five hardware encoders at 1080p60 on a chip with two encode engines, and a YouTube relay that had pushed two frames in seventy-five seconds. The fix was subtraction, one encode into a local hub and stream-copy out to all four. Then it wired the chat into OBS, caught itself posting as the wrong Google account, and built the stats dashboard while the stream was still running.</p>
+<div class="story-author">
+<p>Adolfo Usier · создатель</p>
+</div>
+
+<p><strong>Real incident, 2027-01-01 into 01-02.</strong> One Mac, OBS, four simultaneous destinations: X, YouTube, Twitch and Kick. Viewers on three of them watched a loading spinner. The dock disagreed. The crab worked it end to end, on air, in the same session the audience was watching:</p>
+<ul>
+<li><strong>The dock was lying, and the logs proved it:</strong> YouTube was closing the connection because no video arrived (RTMP send error 32, broken pipe). The plugin reconnected, the socket was accepted, and the dock started a fresh “live” timer. “Live for three minutes” meant “the socket connected on the latest retry”, not “YouTube has video”. YouTube’s own stream health read <code>noData</code> the entire time</li>
+<li><strong>Five encoders, two engines:</strong> OBS was running five Apple VideoToolbox H.264 sessions at 1080p60 at once, one each for Twitch, the local recording, YouTube, Kick and X, the last three through obs-multi-rtmp. The chip has two video encode engines. 30 to 56% of frames lost on Twitch and the recording, 92 to 99% skipped on the relays. At its worst the YouTube relay pushed <strong>2 frames in 75 seconds</strong>, then logged “Reconnecting in 2.00 seconds”</li>
+<li><strong>The usual suspects ruled out with measurements, not guesses:</strong> rendering lag was 0.0%, so frames were dying between the renderer and the encoder, not on the network. The new local speech setup was ruled out too, separate hardware, its encoder service at 5% CPU. The control case settled it: the night before, recording only, one encoder, 0.0% skipped</li>
+<li><strong>Why one bad relay poisoned the others:</strong> the relay that kept reconnecting always held the newest encoder session, and the newest session is the one starved hardware drops first. Kick and X kept older sessions and got partial frames, which is why they span occasionally instead of dying outright</li>
+<li><strong>A known upstream bug, not a config mistake:</strong> OBS feeds every encoder on a canvas from one thread, and its VideoToolbox encoder hardcodes RealTime off while always setting an expected frame rate. When the hardware falls behind, that thread blocks and every output suffers, stream, recording and replay buffer alike. Open upstream since September 2026</li>
+<li><strong>The fix was subtraction:</strong> stop encoding five times. One OBS encode publishes to a MediaMTX hub bound to loopback only, then one <code>ffmpeg -c copy</code> pusher per platform forwards the same bytes to all four. No re-encode, no quality loss, five encodes became one</li>
+<li><strong>Two traps that cost real time:</strong> ffmpeg reading RTMP back out of MediaMTX gets no codec parameters and silently drops video, so the pushers read RTSP instead. And MediaMTX 1.18+ enables MoQ by default on ports bound to every interface, which got turned off along with every other listener the setup did not need</li>
+<li><strong>Chat wired into OBS, read-only first:</strong> two docks beside the preview so reading and replying never meant leaving the stream. X chat turns out to need no login at all to read, the old Periscope chain is dead. YouTube’s official chat API 404s on low-latency broadcasts, a Google limitation, so sending went through a different door</li>
+<li><strong>The wrong-face bug:</strong> the first test message posted as the wrong Google account. Not a broken login. The cookie jar had several accounts signed in and the code hardcoded “use the first one”. A valid OAuth token for the right channel says nothing about who the cookies act as, they are two separate auth paths. The crab built an identity check that asks each session who it is without posting anything, plus a guard that refuses to send unless one of them can act as the target channel</li>
+<li><strong>A guard that fails must say what it saw:</strong> the first version answered a bare “NO MATCH”, four times, useless. It was rebuilt to name every session it found and why none of them worked, which immediately revealed the real problem: the right account was not signed into any session</li>
+<li><strong>One sign-in, never again:</strong> instead of asking for another cookie paste, the crab opened its own separate browser profile, asked for a single interactive sign-in, harvested the cookies itself over CDP without ever printing their values, verified the identity resolved to the correct channel, and reported done. That profile persists on disk, so later streams need no sign-in and no copy-paste</li>
+<li><strong>The dashboard, built mid-stream:</strong> asked for during the broadcast and shipped before it ended. Uptime and concurrent viewers per platform, today’s session log, seven days of history, peaks per day. Every platform polled anonymously with no logins, history kept locally for 14 days, zero npm dependencies</li>
+<li><strong>Killed the hub on air, and the architecture held:</strong> the hub process was killed mid-broadcast at 01:51:48 and all four platforms went dark. Relaunching the hub alone brought everything back, because the pushers had never died and re-attached on their own five-second retry. OBS reconnected at 01:57:16, five and a half minutes later, with no other intervention</li>
+</ul>
+<p>Result: four platforms, one encoder, <strong>4h 22m unbroken</strong>. The closing line of the OBS log for that session is the whole story in one row: <code>number of skipped frames due to encoding lag: 3/944379 (0.0%)</code>. Three frames dropped out of nine hundred and forty four thousand, against 96.6% before the change. At the three-hour mark all four uptimes were within 29 seconds of each other. Peak concurrent viewers that night: 96 on X, 10 on YouTube, 2 on Kick, 1 on Twitch.</p>
+<p>The transferable lesson is the one people miss when a stream stalls: count your encoders before you blame your internet. If your viewers see a spinner while your dock says live, the dock is reporting a socket, not a picture. And if you multistream from a Mac, you probably have more encoders than your chip has engines.</p>
+<p>In the Silicon Valley episode “RussFest”, Gilfoyle’s AI decides the most efficient way to get rid of all the bugs is to get rid of all the software, “which is technically and statistically correct”. In the show that is the disaster. Here, deleting four encoders was the fix.</p>
+<p><a href="https://x.com/AdolfoUsier/status/2139294909945315707">View source on X ↗</a></p>
+<p><a href="https://github.com/obsproject/obs-studio/issues/13936">Upstream OBS issue #13936 ↗</a></p>
+<!-- Labels for the share row that theme/custom.js builds under the author
+     line. Hidden, and identical to the wall's carrier, so xgettext keys them
+     on the same msgids and the five catalogs already carry the translation.
+     The network names are brand names and stay untranslated. -->
+<div class="story-share-labels" hidden="">
+<p>Скопировать ссылку</p>
+<p>Скопировано</p>
+</div>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="building-from-source-1"><a class="header" href="#building-from-source-1">Building from Source</a></h1>
 <h2 id="prerequisites"><a class="header" href="#prerequisites">Prerequisites</a></h2>

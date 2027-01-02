@@ -53,7 +53,7 @@
   </url>
   <url>
     <loc>https://docs.opencrabs.com/user-stories.html</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.9</priority>
     <changefreq>weekly</changefreq>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/user-stories.html" />
@@ -327,6 +327,18 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://docs.opencrabs.com/ru/stories/the-crab-that-qa-s-opencrabs-itself.html" />
     <xhtml:link rel="alternate" hreflang="id" href="https://docs.opencrabs.com/id/stories/the-crab-that-qa-s-opencrabs-itself.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://docs.opencrabs.com/stories/the-crab-that-qa-s-opencrabs-itself.html" />
+  </url>
+  <url>
+    <loc>https://docs.opencrabs.com/stories/the-dock-said-live.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/stories/the-dock-said-live.html" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/stories/the-dock-said-live.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://docs.opencrabs.com/es/stories/the-dock-said-live.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://docs.opencrabs.com/fr/stories/the-dock-said-live.html" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://docs.opencrabs.com/ru/stories/the-dock-said-live.html" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://docs.opencrabs.com/id/stories/the-dock-said-live.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://docs.opencrabs.com/stories/the-dock-said-live.html" />
   </url>
   <url>
     <loc>https://docs.opencrabs.com/stories/the-repo-manager.html</loc>
@@ -942,7 +954,7 @@
   </url>
   <url>
     <loc>https://docs.opencrabs.com/toc.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.3</priority>
     <xhtml:link rel="alternate" hreflang="en" href="https://docs.opencrabs.com/toc.html" />
     <xhtml:link rel="alternate" hreflang="pt-PT" href="https://docs.opencrabs.com/pt-PT/toc.html" />
