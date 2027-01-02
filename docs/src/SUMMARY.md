@@ -92,6 +92,7 @@
 - [Dead VPS? The crab wrote the provider ticket](./stories/dead-vps-the-crab-wrote-the-provider-ticket.md)
 - [The repo manager](./stories/the-repo-manager.md)
 - [The 12-hour Airbnb product](./stories/the-12-hour-airbnb-product.md)
+- [The dock said LIVE. YouTube had two frames.](./stories/the-dock-said-live.md)
 
 # Development
 

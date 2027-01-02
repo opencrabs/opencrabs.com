@@ -736,6 +736,36 @@ Gaspare Russo · estimertravaux.com
 </a>
 </div>
 
+<div class="story-card" data-group="devops-infra" id="story-the-dock-said-live">
+<a class="story-link" href="./stories/the-dock-said-live.html">
+
+<div class="story-meta">
+
+Live stream · DevOps
+
+</div>
+
+<div class="story-title">
+
+The dock said LIVE. YouTube had two frames.
+
+</div>
+
+<div class="story-excerpt">
+
+Four platforms, one broadcast, and three of them showed a spinner while OBS insisted every target was live and had been for minutes. The crab found the cause in the encoder logs: five hardware encoders at 1080p60 on a chip with two encode engines, and a YouTube relay that had pushed two frames in seventy-five seconds. The fix was subtraction, one encode into a local hub and stream-copy out to all four. Then it wired the chat into OBS, caught itself posting as the wrong Google account, and built the stats dashboard while the stream was still running.
+
+</div>
+
+<div class="story-author">
+
+Adolfo Usier · Creator
+
+</div>
+
+</a>
+</div>
+
 </div>
 
 <div class="stories-share">
